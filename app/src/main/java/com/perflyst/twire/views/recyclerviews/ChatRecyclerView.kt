@@ -34,23 +34,26 @@ class ChatRecyclerView : RecyclerView {
     }
 
     val isScrolled: Boolean
-        get() = amountScrolled > 1 && adapter!!.itemCount > 0
+        get() = amountScrolled > 1 && (adapter?.itemCount ?: 0) > 0
 
     fun setChatPaused(chatPaused: TextView) {
         this.chatPaused = chatPaused
         chatPaused.setOnClickListener { v: View? ->
-            smoothScrollToPosition(
-                this.adapter!!.itemCount - 1
-            )
+            // There is nothing to scroll to while the chat is still empty
+            val lastPosition = (this.adapter?.itemCount ?: 0) - 1
+            if (lastPosition >= 0) smoothScrollToPosition(lastPosition)
         }
+        // The label starts out invisible, and must not catch taps until it is shown
+        chatPaused.isClickable = false
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
 
-        if (!this.isScrolled && newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE) scrollToPosition(
-            adapter!!.itemCount - 1
-        )
+        val lastPosition = (adapter?.itemCount ?: 0) - 1
+        if (!this.isScrolled && lastPosition >= 0 && newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            scrollToPosition(lastPosition)
+        }
     }
 
     private fun setScrolledListener() {
@@ -67,6 +70,7 @@ class ChatRecyclerView : RecyclerView {
                 val scrolled: Boolean = chatRecyclerView.isScrolled
                 if (scrolled != lastScrolled) {
                     chatPaused!!.animate().alpha((if (scrolled) 1 else 0).toFloat()).start()
+                    chatPaused!!.isClickable = scrolled
                     lastScrolled = scrolled
                 }
             }
