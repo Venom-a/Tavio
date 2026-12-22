@@ -32,8 +32,6 @@ class StreamerInfoViewHolder(v: View) : ElementsViewHolder(v) {
 
     override val previewView: ImageView get() = vProfileLogoImage
 
-    override val targetsKey: CharSequence get() = vDisplayName.getText()
-
     override val elementWrapper: View get() = vCard
 }
 
@@ -94,6 +92,8 @@ class ChannelsAdapter(
         viewHolder.previewView.transitionName = element.userId
     }
 
+    override val previewsChange: Boolean get() = false
+
     override val layoutResource: Int get() = R.layout.cell_channel
 
     override val cornerRadiusResource: Int get() = R.dimen.subscription_card_corner_radius
@@ -128,7 +128,7 @@ class ChannelsAdapter(
     override fun refreshPreview(element: ChannelInfo, context: Context?, callback: Runnable) {
         Execute.background {
             val mChannelInfo = Service.getStreamerInfoFromUserId(element.userId)
-            if (mChannelInfo != null && element.logoURL !== mChannelInfo.logoURL && mChannelInfo.logoURL != null) {
+            if (mChannelInfo != null && element.logoURL.toString() != mChannelInfo.logoURL.toString() && mChannelInfo.logoURL != null) {
                 element.logoURL = mChannelInfo.logoURL
                 Execute.ui(callback)
 

@@ -98,8 +98,11 @@ class ChannelInfo(
 
         Timber.d("Fetching followers for $userId")
 
-        val followers =
-            TwireApplication.helix.getChannelFollowers(null, userId, null, 1, null).execute()
-        return followers.total
+        return try {
+            TwireApplication.helix.getChannelFollowers(null, userId, null, 1, null).execute().total
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to fetch followers")
+            null
+        }
     }
 }

@@ -113,8 +113,6 @@
     <!-- Stream Card -->
     <string name="default_stream_title">%1$s playing %2$s</string>
     <string name="stream_live_badge">Live</string>
-    <string name="stream_follow">Follow</string>
-    <string name="stream_following">Following</string>
     <string name="preview_stream_title">Stream title</string>
     <string name="preview_stream_display_name">Name</string>
     <string name="preview_stream_game_and_viewers">1337 viewers - Game title</string>

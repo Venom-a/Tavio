@@ -22,19 +22,22 @@ abstract class LazyMainFragment<T> : MainFragment<T>(), LazyFetchingFragment<T> 
 
     override var cursor: String? = null
     override var limit: Int = 20
-    override var maxElementsToFetch: Int = 500
+    override var maxElementsToFetch: Int = DEFAULT_MAX_ELEMENTS
 
     /**
      * Refreshes the Activity's visual elements by clearing the adapter and setting the cursor to null.
      * After the adapter is finished clearing, new elements will be loaded and added.
      */
     override fun refreshElements() {
+        hideErrorView()
         val duration = mAdapter.clear()
 
         // Fetch new elements after the adapter animations are done
         // ToDo: These elements should be loaded while the animations are running. But not be added until the animations are done.
         Handler().postDelayed({
             cursor = null
+            // An earlier empty result sets this to 0, which would block the refresh
+            maxElementsToFetch = DEFAULT_MAX_ELEMENTS
             recyclerView.scrollToPosition(0)
             mOnScrollListener.resetAndFetch(recyclerView)
         }, duration.toLong())
@@ -107,6 +110,8 @@ abstract class LazyMainFragment<T> : MainFragment<T>(), LazyFetchingFragment<T> 
     }
 
     override fun notifyUserNoElementsAdded() {
+        if (mAdapter.itemCount == 0) shouldShowErrorView()
+
         /*
         We don´t want to notify the user when no elements are added
         if (mAdapter.getItemCount() == 0 && mAdapter.getItemCount() != getMaxElementsToFetch()) {
@@ -136,5 +141,9 @@ abstract class LazyMainFragment<T> : MainFragment<T>(), LazyFetchingFragment<T> 
 
     override fun stopRefreshing() {
         mSwipeRefreshLayout.isRefreshing = false
+    }
+
+    private companion object {
+        const val DEFAULT_MAX_ELEMENTS = 500
     }
 }

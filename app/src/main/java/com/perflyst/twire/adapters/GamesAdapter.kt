@@ -41,8 +41,6 @@ class GameViewHolder(v: View) : ElementsViewHolder(v) {
 
     override val previewView: ImageView get() = this.gamePreview
 
-    override val targetsKey: CharSequence get() = gameTitle.getText()
-
     override val elementWrapper: View get() = this.card
 }
 
@@ -131,6 +129,8 @@ class GamesAdapter(
         }
          */
     }
+
+    override val previewsChange: Boolean get() = false
 
     override val layoutResource: Int get() = R.layout.cell_game
 

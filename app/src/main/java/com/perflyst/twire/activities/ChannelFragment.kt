@@ -1,12 +1,9 @@
 package com.perflyst.twire.activities
 
-import android.animation.Animator
-import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
@@ -14,16 +11,12 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.view.animation.AccelerateInterpolator
-import android.view.animation.OvershootInterpolator
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.annotation.DrawableRes
 import androidx.appcompat.widget.Toolbar
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
 import androidx.palette.graphics.Palette
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -37,7 +30,6 @@ import com.bumptech.glide.request.transition.Transition
 import com.github.twitch4j.helix.domain.Clip
 import com.github.twitch4j.helix.domain.Video
 import com.google.android.material.appbar.AppBarLayout
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayoutMediator
@@ -52,13 +44,13 @@ import com.perflyst.twire.databinding.FragmentChannelDescriptionBinding
 import com.perflyst.twire.databinding.FragmentChannelVodsBinding
 import com.perflyst.twire.fragments.BindingFragment
 import com.perflyst.twire.fragments.ChatFragment.Companion.getInstance
-import com.perflyst.twire.misc.FollowHandler
 import com.perflyst.twire.misc.LazyFetchingOnScrollListener
 import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.misc.setupToolbar
 import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.model.Panel
+import com.perflyst.twire.model.UserInfo
 import com.perflyst.twire.model.VideoOnDemand
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.isDarkTheme
@@ -68,10 +60,10 @@ import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.VODAutoSpanBehaviour
 import com.rey.material.widget.ProgressView
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 class ChannelFragment :
     BindingFragment<ActivityStreamerInfoBinding>(ActivityStreamerInfoBinding::inflate) {
-    private val showFabDelay = 300
     private lateinit var info: ChannelInfo
     private lateinit var streamerImage: ImageView
     private lateinit var toolbar: Toolbar
@@ -79,9 +71,7 @@ class ChannelFragment :
     private lateinit var mViewPager2: ViewPager2
     private lateinit var mTabLayout: TabLayout
     private lateinit var mAppBar: AppBarLayout
-    private lateinit var mFab: FloatingActionButton
-    private var colorFadeDuration = 0
-    private lateinit var mFollowHandler: FollowHandler
+    private val colorFadeDuration = 800
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -95,34 +85,47 @@ class ChannelFragment :
         mViewPager2 = binding.streamerInfoViewPager2
         mTabLayout = binding.streamerInfoTabLayout
         mAppBar = binding.appbar
-        mFab = binding.fab
 
         setupToolbar(toolbar)
 
-        // Get the StreamerInfo object sent with the intent to open this activity
-        val intent = arguments
-        info =
-            intent?.getParcelable(getString(R.string.channel_info_intent_object))!!
+        val key = getString(R.string.channel_info_intent_object)
+        val userInfo: UserInfo? = arguments?.getParcelable(key)
+        if (userInfo == null) {
+            popBackStack()
+            return
+        }
 
-        postponeEnterTransition()
+        postponeEnterTransition(500, TimeUnit.MILLISECONDS)
 
-        streamerInfoName.text = info.displayName
-        info.getFollowers({ followers: Int? ->
-            Utils.setNumber(
-                streamerFollowers,
-                followers!!.toLong()
-            )
-        }, 0)
+        streamerInfoName.text = userInfo.displayName
         streamerImage.transitionName = getString(R.string.streamerInfo_transition)
-        setUpTabs()
-        initStreamerImageAndColors()
-        initiateFAB()
+
+        if (userInfo is ChannelInfo) {
+            showChannel(userInfo, streamerFollowers)
+            return
+        }
+
+        // Pages like the stream only know the basics about the channel, so get the rest first
+        Execute.background({
+            Service.getStreamerInfoFromUserId(userInfo.userId)
+        }, { channelInfo: ChannelInfo? ->
+            if (view == null) return@background
+
+            if (channelInfo != null) arguments?.putParcelable(key, channelInfo)
+            showChannel(
+                channelInfo ?: ChannelInfo(userInfo, null, -1, null, null, null),
+                streamerFollowers
+            )
+        })
     }
 
-    override fun onResume() {
-        colorFadeDuration = 800
-        initiateFAB()
-        super.onResume()
+    private fun showChannel(channelInfo: ChannelInfo, followersView: TextView) {
+        info = channelInfo
+        info.getFollowers({ followers: Int? ->
+            Utils.setNumber(followersView, followers!!.toLong())
+        }, 0)
+        setUpTabs()
+        initStreamerImageAndColors()
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -135,7 +138,7 @@ class ChannelFragment :
     }
 
     private fun setUpTabs() {
-        mViewPager2.setAdapter(ChannelStateAdapter(requireActivity()))
+        mViewPager2.setAdapter(ChannelStateAdapter(this))
 
         val tabTitles = intArrayOf(
             R.string.streamerInfo_desc_tab,
@@ -175,7 +178,7 @@ class ChannelFragment :
 
         Glide.with(this@ChannelFragment)
             .asBitmap()
-            .load(info.logoURL.toString())
+            .load(info.logoURL?.toString())
             .into<Target<Bitmap?>?>(mTarget)
     }
 
@@ -300,7 +303,6 @@ class ChannelFragment :
                         Service.getBackgroundColorFromView(mAppBar, defaultDarkColor),
                         colorFadeDuration
                     )
-                    mFab.backgroundTintList = ColorStateList.valueOf(compositeNewColor)
                     mTabLayout.setSelectedTabIndicatorColor(compositeNewColor)
 
                     val window = requireActivity().window
@@ -319,93 +321,6 @@ class ChannelFragment :
                 startPostponedEnterTransition()
             }
         }
-
-    private fun initiateFAB() {
-        mFollowHandler = FollowHandler(
-            info,
-            requireContext(),
-            (FollowHandler.Delegate { mFab.hide() })
-        )
-
-        // If the channel got imported from Twitch, then hide the Follow/Unfollow Button
-        if (mFollowHandler.isStreamerTwitch()) {
-            hideFAB()
-        } else {
-            mFab.setOnClickListener { v: View? ->
-                if (mFollowHandler.isStreamerFollowed()) {
-                    mFollowHandler.unfollowStreamer()
-                } else {
-                    mFollowHandler.followStreamer()
-                }
-                hideFAB()
-                Handler().postDelayed({
-                    updateFABIcon(mFollowHandler.isStreamerFollowed())
-                    showFAB()
-                }, showFabDelay.toLong())
-            }
-            updateFABIcon(mFollowHandler.isStreamerFollowed())
-        }
-    }
-
-    private fun updateFABIcon(isFollowing: Boolean) {
-        @DrawableRes val imageRes = if (isFollowing)
-            R.drawable.ic_heart_broken
-        else
-            R.drawable.ic_favorite
-        mFab.setImageResource(imageRes)
-    }
-
-    private fun hideFAB() {
-        val hideFabDuration = 200
-        mFab.animate()
-            .translationY(
-                resources.getDimension(R.dimen.streamerInfo_fab_size) + resources.getDimension(
-                    R.dimen.streamerInfo_fab_margin
-                )
-            )
-            .setDuration(hideFabDuration.toLong())
-            .setInterpolator(AccelerateInterpolator())
-            .setListener(object : Animator.AnimatorListener {
-                override fun onAnimationStart(animation: Animator) {
-                    mFab.isClickable = false
-                }
-
-                override fun onAnimationEnd(animation: Animator) {
-                    mFab.visibility = View.INVISIBLE
-                }
-
-                override fun onAnimationCancel(animation: Animator) {
-                }
-
-                override fun onAnimationRepeat(animation: Animator) {
-                }
-            })
-            .start()
-    }
-
-    private fun showFAB() {
-        val showFabDuration = 300
-        mFab.animate()
-            .translationY(0f)
-            .setDuration(showFabDuration.toLong())
-            .setInterpolator(OvershootInterpolator())
-            .setListener(object : Animator.AnimatorListener {
-                override fun onAnimationStart(animation: Animator) {
-                    mFab.visibility = View.VISIBLE
-                }
-
-                override fun onAnimationEnd(animation: Animator) {
-                    mFab.isClickable = true
-                }
-
-                override fun onAnimationCancel(animation: Animator) {
-                }
-
-                override fun onAnimationRepeat(animation: Animator) {
-                }
-            })
-            .start()
-    }
 
     abstract class ChannelFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGroup?, Boolean) -> T) :
         BindingFragment<T>(inflate) {
@@ -552,7 +467,7 @@ class ChannelFragment :
             if (mAdapter.itemCount > 0) return
 
             Execute.ui {
-                if (mErrorEmote != null && mErrorText != null) {
+                if (isAdded && mErrorEmote != null && mErrorText != null) {
                     showError()
                     showError = true
                 }
@@ -679,7 +594,7 @@ class ChannelFragment :
             if (mAdapter.itemCount > 0) return
 
             Execute.ui {
-                if (mErrorEmote != null && mErrorText != null) {
+                if (isAdded && mErrorEmote != null && mErrorText != null) {
                     showError()
                     showError = true
                 }
@@ -716,37 +631,18 @@ class ChannelFragment :
         }
     }
 
-    private inner class ChannelStateAdapter(fa: FragmentActivity) : FragmentStateAdapter(fa) {
-        private val tabFragments: Array<Fragment>
-
-        init {
-            val mDescriptionFragment: ChannelFragment<*> = InfoFragment.newInstance(info)
-            val mBroadcastsFragment: ChannelFragment<*> =
-                VodFragment.newInstance(true, info)
-            val mHighlightsFragment: ChannelFragment<*> =
-                VodFragment.newInstance(false, info)
-            val mClipsFragment: ChannelFragment<*> = ClipFragment.newInstance(info)
-
-            val chatBundle = Bundle()
-            chatBundle.putParcelable(getString(R.string.stream_fragment_streamerInfo), info)
-            val mChatFragment = getInstance(chatBundle)
-
-            tabFragments = arrayOf(
-                mDescriptionFragment,
-                mBroadcastsFragment,
-                mHighlightsFragment,
-                mClipsFragment,
-                mChatFragment
-            )
+    private inner class ChannelStateAdapter(fragment: Fragment) : FragmentStateAdapter(fragment) {
+        override fun createFragment(position: Int): Fragment = when (position) {
+            0 -> InfoFragment.newInstance(info)
+            1 -> VodFragment.newInstance(true, info)
+            2 -> VodFragment.newInstance(false, info)
+            3 -> ClipFragment.newInstance(info)
+            else -> getInstance(Bundle().apply {
+                putParcelable(getString(R.string.stream_fragment_streamerInfo), info)
+            })
         }
 
-        override fun createFragment(position: Int): Fragment {
-            return tabFragments[position]
-        }
-
-        override fun getItemCount(): Int {
-            return tabFragments.size
-        }
+        override fun getItemCount(): Int = 5
     }
 
     companion object {

@@ -39,7 +39,6 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.annotation.DrawableRes
 import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -89,7 +88,6 @@ import com.perflyst.twire.databinding.FragmentStreamBinding
 import com.perflyst.twire.databinding.QualityItemBinding
 import com.perflyst.twire.databinding.StreamProfilePreviewBinding
 import com.perflyst.twire.databinding.StreamSettingsBinding
-import com.perflyst.twire.misc.FollowHandler
 import com.perflyst.twire.misc.ResizeHeightAnimation
 import com.perflyst.twire.misc.ResizeWidthAnimation
 import com.perflyst.twire.misc.Utils
@@ -436,6 +434,12 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                 controllerFuture,
                 object : FutureCallback<MediaController?> {
                     override fun onSuccess(result: MediaController?) {
+                        // The user already left the stream
+                        if (!isAdded || view == null) {
+                            result?.release()
+                            return
+                        }
+
                         player = result
                         player?.let { player ->
                             callback.run()
@@ -1452,7 +1456,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
         val mNameView = profileBinding.twitchName
         val mFollowers = profileBinding.txtFollowers
-        val mFollowButton = profileBinding.followUnfollowIcon
         val mFullProfileButton = profileBinding.fullProfileIcon
         val mPanelsRecyclerView = profileBinding.panelRecyclerview
 
@@ -1468,7 +1471,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                         followers!!.toLong()
                     )
                 }, 0)
-                setupFollowButton(mFollowButton, channelInfo)
             })
 
         mFullProfileButton.setOnClickListener { view: View? ->
@@ -1484,42 +1486,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         }
 
         setupPanels(mPanelsRecyclerView)
-    }
-
-    private fun setupFollowButton(imageView: ImageView, channelInfo: ChannelInfo) {
-        val mFollowHandler = FollowHandler(
-            channelInfo,
-            context
-        ) { imageView.setVisibility(View.GONE) }
-        updateFollowIcon(imageView, mFollowHandler.isStreamerFollowed())
-
-        imageView.setOnClickListener { view: View? ->
-            val isFollowed = mFollowHandler.isStreamerFollowed()
-            if (isFollowed) {
-                mFollowHandler.unfollowStreamer()
-            } else {
-                mFollowHandler.followStreamer()
-            }
-
-            val animationDuration = 240
-
-            imageView.animate()
-                .setDuration(animationDuration.toLong())
-                .alpha(0f)
-                .start()
-            Handler().postDelayed({
-                updateFollowIcon(imageView, !isFollowed)
-                imageView.animate().alpha(1f).setDuration(animationDuration.toLong()).start()
-            }, animationDuration.toLong())
-        }
-    }
-
-    private fun updateFollowIcon(imageView: ImageView, isFollowing: Boolean) {
-        @DrawableRes val imageRes = if (isFollowing)
-            R.drawable.ic_heart_broken
-        else
-            R.drawable.ic_favorite
-        imageView.setImageResource(imageRes)
     }
 
     private fun setupPanels(recyclerView: RecyclerView) {

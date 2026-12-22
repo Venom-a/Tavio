@@ -14,6 +14,7 @@ import com.perflyst.twire.service.Settings.generalTwitchUserUpdatedDate
 import com.perflyst.twire.service.Settings.isLoggedIn
 import com.perflyst.twire.utils.Execute
 import java.lang.ref.WeakReference
+import timber.log.Timber
 
 /**
  * Created by SebastianRask on 03-11-2015.
@@ -25,8 +26,14 @@ class HandlerUserLoginTask(mLoginActivity: LoginFragment?) : Runnable {
     override fun run() {
         // the User is fetched by the Bearer token
         isLoggedIn = true
-        val users = TwireApplication.helix.getUsers(null, null, null).execute()
-        val user = users.users[0]
+        val user = try {
+            TwireApplication.helix.getUsers(null, null, null).execute().users[0]
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to fetch the logged in user")
+            isLoggedIn = false
+            Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.handleNoInternet() }
+            return
+        }
 
         generalTwitchDisplayName = user.displayName
         generalTwitchName = user.login
@@ -46,6 +53,6 @@ class HandlerUserLoginTask(mLoginActivity: LoginFragment?) : Runnable {
         // Now that we have the user, update the credential
         TwireApplication.updateCredential()
 
-        Execute.ui { mLoginActivity.get()!!.handleLoginSuccess() }
+        Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.handleLoginSuccess() }
     }
 }

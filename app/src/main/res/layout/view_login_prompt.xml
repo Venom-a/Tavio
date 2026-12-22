@@ -30,7 +30,7 @@
         android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:layout_marginTop="20dp"
-        android:background="@drawable/bg_button_follow"
+        android:background="@drawable/bg_button_accent"
         android:clickable="true"
         android:focusable="true"
         android:fontFamily="@string/font_roboto_medium"

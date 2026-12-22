@@ -13,6 +13,8 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.commit
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withStarted
 import androidx.transition.Transition
 import androidx.transition.TransitionInflater
 import com.perflyst.twire.R
@@ -28,6 +30,7 @@ import java.nio.charset.StandardCharsets
 import java.text.NumberFormat
 import java.util.Locale
 import java.util.Stack
+import kotlinx.coroutines.launch
 
 object Utils {
     val systemLanguage: String
@@ -123,7 +126,9 @@ fun Fragment.navigate(
     sharedElement: View? = null,
     sharedName: String? = null
 ) {
-    requireActivity().navigate(
+    // The page may already be gone when an animation or request that leads here finishes
+    val activity = activity ?: return
+    activity.navigate(
         fragment,
         args,
         enterAnim,
@@ -145,6 +150,16 @@ fun FragmentActivity.navigate(
     sharedElement: View? = null,
     sharedName: String? = null
 ) {
+    if (isFinishing || isDestroyed) return
+
+    // Pages can't be changed while the app is in the background, so wait until it is visible again
+    if (supportFragmentManager.isStateSaved) {
+        lifecycleScope.launch {
+            withStarted { navigate(fragment, args, enterAnim, exitAnim, backStack, single) }
+        }
+        return
+    }
+
     supportFragmentManager.commit {
         setReorderingAllowed(true)
         if (sharedElement != null) {
@@ -215,7 +230,8 @@ fun Fragment.navigateToLogin() {
 }
 
 fun Fragment.popBackStack() {
-    requireActivity().supportFragmentManager.popBackStack()
+    val fragmentManager = activity?.supportFragmentManager ?: return
+    if (!fragmentManager.isStateSaved) fragmentManager.popBackStack()
 }
 
 inline fun <reified T> Bundle.optional(key: String): T? {

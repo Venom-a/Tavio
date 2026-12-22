@@ -20,9 +20,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="12dp"
             android:adjustViewBounds="true"
+            android:background="?attr/chipBackgroundColor"
             android:contentDescription="@string/content_desc_twitchLogo_imageView"
-            app:roundPercent="0" />
+            app:roundPercent="1" />
 
         <TextView
             android:id="@+id/displayName"

@@ -7,8 +7,6 @@ import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
-import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -22,7 +20,6 @@ import com.perflyst.twire.activities.ChannelFragment
 import com.perflyst.twire.adapters.MentionAdapter
 import com.perflyst.twire.adapters.MentionAdapter.MentionAdapterDelegate
 import com.perflyst.twire.databinding.ActivityStreamBinding
-import com.perflyst.twire.misc.FollowHandler
 import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.model.ChannelInfo
@@ -125,9 +122,10 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
         streamInfo.streamInfoGame.text = game
         streamInfo.streamInfoGame.isVisible = !game.isNullOrBlank()
 
+        var channel: UserInfo = userInfo
         streamInfo.root.setOnClickListener {
             val channelArgs = Bundle()
-            channelArgs.putParcelable(getString(R.string.channel_info_intent_object), userInfo)
+            channelArgs.putParcelable(getString(R.string.channel_info_intent_object), channel)
             navigate(
                 ChannelFragment::class.java,
                 channelArgs,
@@ -142,40 +140,13 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
             // The user may have left the stream in the meantime
             if (channelInfo == null || view == null) return@background
 
+            channel = channelInfo
+
             Glide.with(this)
                 .load(channelInfo.logoURL?.toString())
                 .placeholder(R.drawable.ic_profile_template_300p)
                 .into(streamInfo.streamInfoAvatar)
-            setupFollowButton(streamInfo.streamInfoFollow, channelInfo)
         })
-    }
-
-    private fun setupFollowButton(button: TextView, channelInfo: ChannelInfo) {
-        button.visibility = View.VISIBLE
-        val followHandler = FollowHandler(channelInfo, requireContext()) {
-            button.visibility = View.GONE
-        }
-        updateFollowButton(button, followHandler.isStreamerFollowed())
-
-        button.setOnClickListener {
-            val isFollowed = followHandler.isStreamerFollowed()
-            if (isFollowed) followHandler.unfollowStreamer() else followHandler.followStreamer()
-            updateFollowButton(button, !isFollowed)
-        }
-    }
-
-    private fun updateFollowButton(button: TextView, isFollowed: Boolean) {
-        button.setText(if (isFollowed) R.string.stream_following else R.string.stream_follow)
-        button.setBackgroundResource(
-            if (isFollowed) R.drawable.bg_button_following else R.drawable.bg_button_follow
-        )
-        button.setTextColor(
-            if (isFollowed) Service.getColorAttribute(
-                R.attr.textColor,
-                R.color.black_text,
-                requireContext()
-            ) else ContextCompat.getColor(requireContext(), R.color.white)
-        )
     }
 
     override fun onStop() {
