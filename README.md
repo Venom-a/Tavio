@@ -26,6 +26,12 @@ Tavio is in early testing, so there are only test builds for now:
 
 New test builds install over older ones.
 
+## Donate
+
+Tavio is free and open source. If you like it, you can support its development on Ko-fi:
+
+[![Donate on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/venom21)
+
 ## Build it yourself
 
 You need JDK 17 and the Android SDK, or a recent version of [Android Studio](https://developer.android.com/studio).
