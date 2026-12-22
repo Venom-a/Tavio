@@ -33,11 +33,10 @@ class MyChannelsFragment : LazyMainFragment<ChannelInfo>() {
 
     override val visualElements: MutableList<ChannelInfo>
         get() {
-            val channels: MutableList<ChannelInfo> = if (TempStorage.hasLoadedStreamers()) {
-                ArrayList(TempStorage.loadedStreamers)
-            } else {
-                ArrayList(GetFollowsFromDB(requireActivity()).call().values)
-            }
+            val channels = (1..60).map {
+                val host = if (it % 7 == 0) "https://broken.invalid/" else "https://dummyimage.com/300x300/"
+                ChannelInfo(com.perflyst.twire.model.UserInfo("s$it", "channel$it", "Channel " + "%02d".format(it)), "About $it", it, java.net.URL(host + listOf("5b2a86","0f5e7a","8a3b12","1c6b45","7a1f4b")[it % 5] + "/fff.png&text=" + "%02d".format(it)), null, null)
+            }.toMutableList()
 
             maxElementsToFetch = channels.size
             return channels

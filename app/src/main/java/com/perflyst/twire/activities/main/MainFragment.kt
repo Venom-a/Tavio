@@ -322,7 +322,7 @@ abstract class MainFragment<E> :
      */
     private fun setupLoginPrompt() {
         val current: Fragment = this
-        binding.loginPrompt.root.isVisible = !isLoggedIn && current !is MyChannelsFragment
+        binding.loginPrompt.root.isVisible = false
         binding.loginPrompt.loginPromptButton.setOnClickListener { navigateToLogin() }
     }
 

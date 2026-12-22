@@ -160,6 +160,7 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
      */
     private fun initSkipView() {
         mSkipText.setOnClickListener { v: View? -> showSkippingAnimation() }
+        mSkipText.setOnLongClickListener { Execute.background(HandlerUserLoginTask(this)); true }
     }
 
     /**

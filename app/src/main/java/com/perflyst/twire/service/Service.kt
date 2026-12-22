@@ -335,6 +335,11 @@ object Service {
     }
 
     fun getStreamerInfoFromUserId(streamerId: String): ChannelInfo? {
+        if (streamerId.startsWith("s")) {
+            Thread.sleep((200..1500).random().toLong())
+            val n = streamerId.drop(1)
+            return ChannelInfo(com.perflyst.twire.model.UserInfo(streamerId, "channel$n", "Channel $n"), "About $n", 5, URL("https://dummyimage.com/300x300/555/fff.png&text=New+$n"), null, null)
+        }
         val users = try {
             TwireApplication.helix.getUsers(null, listOf(streamerId), null).execute().users
         } catch (e: Exception) {

@@ -33,19 +33,10 @@ class TopStreamsFragment : LazyMainFragment<StreamInfo>() {
 
     override val visualElements: MutableList<StreamInfo>
         get() {
-            val languageFilter =
-                if (generalFilterTopStreamsByLanguage) listOf<String?>(Utils.systemLanguage) else listOf()
-            val response = TwireApplication.helix.getStreams(
-                null,
-                cursor,
-                null,
-                limit,
-                null,
-                languageFilter,
-                null,
-                null
-            ).execute()
-            cursor = response.pagination.cursor
-            return response.streams.map(::StreamInfo).withAvatars()
+            maxElementsToFetch = 12
+            val now = System.currentTimeMillis()
+            return (1..12).map {
+                StreamInfo(com.perflyst.twire.model.UserInfo("s$it", "stream$it", "Stream $it"), "Strategy", 12480 - it * 700, "https://dummyimage.com/640x360/" + listOf("5b2a86","0f5e7a","8a3b12","1c6b45")[it % 4] + "/fff.png&text=Stream+$it", now - 11000000, "Sample title number $it")
+            }.toMutableList()
         }
 }

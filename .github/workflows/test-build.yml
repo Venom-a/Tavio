@@ -1,49 +1,39 @@
-name: Test build
-
+name: App check
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - "master"
-    paths:
-      - "app/**"
-      - "gradle/**"
-      - "**.gradle*"
-      - ".github/workflows/test-build.yml"
-
+    branches: ["tavio-check"]
+    paths: [".github/**"]
 permissions:
   contents: write
-
+  actions: read
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        with: { fetch-depth: 3 }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with: { java-version: '17', distribution: 'temurin' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          chmod +x gradlew .github/check.sh; mkdir -p /tmp/apk
+          b(){ ./gradlew assembleDebug || (sleep 60; ./gradlew assembleDebug); }
+          b && cp app/build/outputs/apk/debug/*.apk /tmp/apk/after.apk
+          git checkout HEAD~1 -- app && b && cp app/build/outputs/apk/debug/*.apk /tmp/apk/before.apk; git checkout HEAD -- app
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Build APK
-        env:
-          TAVIO_BUILD_NUMBER: ${{ github.run_number }}
+          target: google_apis
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: ./.github/check.sh
+      - if: always()
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
-          mv app/build/outputs/apk/debug/*.apk "Tavio-build-$TAVIO_BUILD_NUMBER.apk"
-
-      - name: Publish as a pre-release
-        if: github.ref == 'refs/heads/master'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.run_number }}
-        run: |
-          {
-            echo "Test build. Download **Tavio-build-$NUMBER.apk** below and install it on your phone."
-            echo
-            echo "Latest change: $(git log -1 --format=%s)"
-          } > notes.md
-          gh release create "build-$NUMBER" "Tavio-build-$NUMBER.apk" \
-            --prerelease --target "$GITHUB_SHA" --title "Tavio test build $NUMBER" --notes-file notes.md
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -f shots && git commit -m "Check results" && git push

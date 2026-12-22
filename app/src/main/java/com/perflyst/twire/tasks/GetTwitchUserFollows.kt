@@ -25,6 +25,7 @@ class GetTwitchUserFollows(baseContext: Context?) : Callable<List<ChannelInfo>> 
     private val baseContext: WeakReference<Context?> = WeakReference<Context?>(baseContext)
 
     override fun call(): List<ChannelInfo> {
+        if (com.perflyst.twire.service.Settings.generalTwitchUserID == "s1") { Thread.sleep(if (java.io.File("/data/local/tmp/slow").exists()) 7000 else 300); return ArrayList() }
         val userSubs = ArrayList<String>()
 
         var currentCursor: String? = ""

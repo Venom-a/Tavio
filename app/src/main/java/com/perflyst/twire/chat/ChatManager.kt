@@ -174,6 +174,17 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
         // The builder already started connecting, so state changes before the listener was
         // registered were missed. Report where it is now.
         onState(twitchChat!!.state)
+        Execute.background {
+            Thread.sleep(4000)
+            fun say(n: String, t: String, x: String = "") = "@$x" + "color=;display-name=$n;emotes=;id=${n.hashCode()};room-id=1;user-id=2 :${n.lowercase()}!${n.lowercase()}@x.tmi.twitch.tv PRIVMSG #${channel.login} :$t"
+            listOf(
+                say("fertile05", "Clean that chin up bucko"), say("juppyy_", "What I just got back.... How many did it take?"), say("lil_khan_", "??????????"), say("billy_thekid39", "put it in"),
+                say("Meister_Browser", "where is lacey"), say("ysr8lol", "CAP"), say("billybobjr0481", "??"), say("racecarraccoon", "@Jynxzi SO VAPE CHAMPIONSHIP?"), say("hodgie135", "PRO"), say("joe_hillman_", "they're 12"),
+                say("someone", "\u0001ACTION waves\u0001"), say("cheerer", "Cheer100 nice", "bits=100;"),
+                "@login=subber;display-name=Subber;color=;msg-id=resub;system-msg=Subber\\shas\\ssubscribed\\sfor\\s5\\smonths!;id=77;room-id=1;user-id=3 :tmi.twitch.tv USERNOTICE #${channel.login} :love it",
+                say("lastone", "end")
+            ).forEach { eventManager.publish(com.github.twitch4j.chat.events.channel.IRCMessageEvent(it, emptyMap(), emptyMap(), emptyList())) }
+        }
     }
 
     private class VODComment(val contentOffset: Double, val data: JSONObject)

@@ -54,6 +54,7 @@ class GetStreamURL(
         }
 
     override fun call(): MutableMap<String, Quality> {
+        Thread.sleep((300..3500).random().toLong())
         var signature = ""
         var token = ""
 

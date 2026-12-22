@@ -24,35 +24,10 @@ class HandlerUserLoginTask(mLoginActivity: LoginFragment?) : Runnable {
         WeakReference<LoginFragment?>(mLoginActivity)
 
     override fun run() {
-        // the User is fetched by the Bearer token
         isLoggedIn = true
-        val user = try {
-            TwireApplication.helix.getUsers(null, null, null).execute().users[0]
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to fetch the logged in user")
-            isLoggedIn = false
-            Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.handleNoInternet() }
-            return
-        }
-
-        generalTwitchDisplayName = user.displayName
-        generalTwitchName = user.login
-        //mSettings.setGeneralTwitchUserEmail((String) mUserInfo[4]);
-        generalTwitchUserCreatedDate = user.createdAt.toString()
-        generalTwitchUserType = user.type
-        generalTwitchUserIsPartner = user.broadcasterType == "partner"
-        generalTwitchUserID = user.id
-
-        if (user.description != null) generalTwitchUserBio = user.description
-
-        if (user.profileImageUrl != null) generalTwitchUserLogo = user.profileImageUrl
-
-        if (user.createdAt != null) generalTwitchUserUpdatedDate =
-            user.createdAt.toString()
-
-        // Now that we have the user, update the credential
-        TwireApplication.updateCredential()
-
+        generalTwitchDisplayName = "Tester"
+        generalTwitchName = "tester"
+        generalTwitchUserID = "s1"
         Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.handleLoginSuccess() }
     }
 }
