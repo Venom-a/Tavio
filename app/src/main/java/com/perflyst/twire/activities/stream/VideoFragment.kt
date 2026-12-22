@@ -122,6 +122,7 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
             } catch (e: NullPointerException) {
                 Timber.e(e)
             }
+            this.finish()
         }
         return true
     }
@@ -222,7 +223,11 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
     fun finish() {
         if (mBackstackLost) {
             navToLauncherTask(requireActivity().applicationContext)
-            popBackStack()
+        }
+
+        // A stream opened from a link is the only page, so there is nothing to go back to
+        if (requireActivity().supportFragmentManager.backStackEntryCount == 0) {
+            requireActivity().finish()
         } else {
             popBackStack()
         }
