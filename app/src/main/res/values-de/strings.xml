@@ -184,14 +184,11 @@
     <string name="chat_message_option_block">Block</string>
     <string name="stream_external_play_using">Wiedergabe mit…</string>
     <string name="stream_seek_dialog_title">Versuchen</string>
-    <string name="changelog_show_after_update">Änderungsprotokoll nach einer Aktualisierung anzeigen</string>
-    <string name="changelog_title">Änderungsprotokoll</string>
     <string name="router_channel_error">Fehler beim Laden des Channels.</string>
     <string name="router_vod_error">Fehler beim Laden des VoD.</string>
     <string name="router_error_dialog_title">URL-Fehler</string>
     <string name="router_unknown_error">Ein unbekannter Fehler ist aufgetreten.</string>
     <string name="router_activity_label">Mit Tavio abspielen</string>
-    <string name="gen_open_changelog">Änderungsprotokoll anzeigen</string>
     <string name="gen_language_filter">Top Streams nach Sprache filtern</string>
     <string name="stream_forward">10 Sekunden vorwärts</string>
     <string name="stream_backward">10 Sekunden rückwärts</string>

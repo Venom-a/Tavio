@@ -12,7 +12,6 @@
     <string name="chat_status_connected">Redo att chatta</string>
     <string name="stream_sleep_timer_started_minutes_only">Sovtimern startade. Strömmen kommer att vara pausad i %d minuter.</string>
     <string name="stream_sleep_timer_started">Sovtimern startade. Strömmen kommer att vara pausad i %1$d timmar och %2$d minuter.</string>
-    <string name="changelog_title">Ändringslogg</string>
     <string name="router_channel_error">Lyckades inte ladda kanalen.</string>
     <string name="router_nonexistent_user">Den användaren finns inte.</string>
     <string name="chat_message_option_block">Blockera</string>
@@ -120,7 +119,6 @@
     <string name="chat_landscape_width_dialog">Chattens bredd</string>
     <string name="chat_landscape_width">Chattens bredd i liggande läge</string>
     <string name="chat_landscape_enable">Chatten i liggande läge</string>
-    <string name="gen_open_changelog">Öppna ändringsloggen</string>
     <string name="gen_language_filter">Filtrera toppströmmar efter språk</string>
     <string name="gen_dialog_login_or_out_content">Vill du logga in på ett annat konto eller logga ut som %s\?</string>
     <string name="settings_stream_player_name">Strömspelare</string>
@@ -146,7 +144,6 @@
     <string name="chat_message_option_mention">Omnämn</string>
     <string name="chat_message_option_duplicate">Duplicera meddelande</string>
     <string name="stream_external_play_using">Spela upp med…</string>
-    <string name="changelog_show_after_update">Visa ändringslogg efter uppdatering</string>
     <string name="tip_navigate">Klicka för att navigera</string>
     <string name="streams_tab">STRÖMMAR</string>
     <string name="content_desc_twitchProfileBanner_imageView">Användarens specificerade profilbanderoll</string>

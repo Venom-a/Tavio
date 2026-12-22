@@ -188,15 +188,12 @@
     <string name="chat_message_option_duplicate">Mensaje duplicado</string>
     <string name="chat_message_option_block">Bloquear</string>
     <string name="stream_external_play_using">Reproducir usando…</string>
-    <string name="changelog_show_after_update">Mostrar la lista de cambios tras cada actualización</string>
-    <string name="changelog_title">Lista de cambios</string>
     <string name="router_channel_error">No se ha podido cargar el canal.</string>
     <string name="router_nonexistent_user">Este usuario no existe.</string>
     <string name="router_vod_error">No se pudieron cargar los videos almacenados.</string>
     <string name="router_error_dialog_title">Error de URL</string>
     <string name="router_unknown_error">Ocurrió un error desconocido.</string>
     <string name="router_activity_label">Reproducir con Tavio</string>
-    <string name="gen_open_changelog">Abrir la lista de cambios</string>
     <string name="gen_language_filter">Filtrar los directos populares por idioma</string>
     <string name="title_activity_streamer_info">Canal</string>
     <string name="login_invalid_token_text_line_two">Necesita acceder de nuevo</string>

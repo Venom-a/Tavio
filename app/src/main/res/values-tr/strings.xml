@@ -47,8 +47,6 @@
     <string name="done">OLDU</string>
     <string name="drawer_open">Aç</string>
     <string name="minutes_short">dk</string>
-    <string name="changelog_show_after_update">Güncellemeden sonra değişim günlüğünü göster</string>
-    <string name="changelog_title">Değişim günlüğü</string>
     <string name="router_channel_error">Kanal yüklenemedi.</string>
     <string name="router_nonexistent_user">Bu kullanıcı mevcut değil.</string>
     <string name="router_vod_error">VOD yüklenemedi.</string>
@@ -102,7 +100,6 @@
     <string name="chat_landscape_swipe">Sohbeti yatay olarak göstermek için sürükle</string>
     <string name="chat_message_size">Mesaj boyutu</string>
     <string name="chat_emote_size">İfade boyutu</string>
-    <string name="gen_open_changelog">Değişim kaydını aç</string>
     <string name="gen_language_filter">Üst yayınları dile göre filtrele</string>
     <string name="gen_tips_have_been_reset">Öğretici ipuçlar sıfırlandı</string>
     <string name="gen_reset_tips">Öğretici ipuçları sıfırla</string>

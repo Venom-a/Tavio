@@ -69,11 +69,9 @@
     <string name="chat_size_small">小</string>
     <string name="chat_message_size">訊息大小</string>
     <string name="chat_emote_size">表情符號大小</string>
-    <string name="gen_open_changelog">打開更新日誌</string>
     <string name="gen_tips_have_been_reset">導覽提示已重設</string>
     <string name="gen_reset_tips">重設導覽提示</string>
     <string name="router_activity_label">以Tavio播放</string>
-    <string name="changelog_show_after_update">每次更新後顯示更新日誌</string>
     <string name="stream_playback_failed">影片播放失敗，請嘗試其他影片質素。</string>
     <string name="vod_playback_failed">隨選視訊播放失敗。請嘗試其他影片質素。</string>
     <string name="stream_fullscreen">全螢幕</string>
@@ -101,7 +99,6 @@
     <string name="router_error_dialog_title">網址錯誤</string>
     <string name="router_nonexistent_user">此用家並不存在。</string>
     <string name="router_channel_error">頻道載入失敗。</string>
-    <string name="changelog_title">更新日誌</string>
     <string name="streamerInfo_highlights_tab">精彩重溫</string>
     <string name="quality_auto">自動</string>
     <string name="available_qualities">影片質素設定</string>

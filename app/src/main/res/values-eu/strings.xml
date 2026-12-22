@@ -43,8 +43,6 @@
     <string name="preview_stream_game_and_viewers">1337 ikusle - Jokoaren izenburua</string>
     <string name="no_elements_added_notice">Ezin izan dira %s aurkitu</string>
     <string name="content_desc_twitchProfileBanner_imageView">Erabiltzaileak ezarritako profileko bannerra</string>
-    <string name="changelog_show_after_update">Erakutsi eguneraketen aldaketak</string>
-    <string name="changelog_title">Azken aldaketak</string>
     <string name="router_channel_error">Kanala kargatzeak huts egin du.</string>
     <string name="router_vod_error">Ezin izan dira gordetako bideoak kargatu.</string>
     <string name="router_error_dialog_title">URL errorea</string>
@@ -72,7 +70,6 @@
     <string name="chat_landscape_enable">Txata horizontalean</string>
     <string name="chat_message_size">Mezuen tamaina</string>
     <string name="chat_emote_size">Emotikonoen tamaina</string>
-    <string name="gen_open_changelog">Ikusi azken aldaketak</string>
     <string name="gen_reset_tips">Tutoriala berriro hasi</string>
     <string name="gen_start_page">Hasierako orrialdea</string>
     <string name="gen_twitch_name">Twitcheko erabiltzaile izena</string>

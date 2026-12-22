@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="changelog_show_after_update">Vis endringslogg i nye versjoner</string>
-    <string name="changelog_title">Endringslogg</string>
     <string name="router_channel_error">Klarte ikke å laste inn kanal.</string>
     <string name="router_nonexistent_user">Brukeren finnes ikke.</string>
     <string name="router_vod_error">Klarte ikke å laste inn VOD.</string>
@@ -48,7 +46,6 @@
     <string name="chat_size_small">Liten</string>
     <string name="chat_landscape_width_dialog">Sludringsbredde</string>
     <string name="chat_message_size">Meldingsstørrelse</string>
-    <string name="gen_open_changelog">Åpne endringslogg</string>
     <string name="gen_language_filter">Filtrer toppstrømmer etter språk</string>
     <string name="gen_tips_have_been_reset">Veiledningstips tilbakestilt</string>
     <string name="gen_reset_tips">Tilbakestill veiledningstips</string>

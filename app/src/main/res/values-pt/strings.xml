@@ -3,8 +3,6 @@
     <string name="login_user_cancel">Precisa fazer o login para usar o Tavio, no entanto…</string>
     <string name="streams_tab">STREAMS</string>
     <string name="router_channel_error">Falha ao carregar o canal.</string>
-    <string name="changelog_title">Histórico de atualização</string>
-    <string name="changelog_show_after_update">Mostrar histórico de atualizações após uma atualização</string>
     <string name="done">FEITO</string>
     <string name="start">INICIAR</string>
     <string name="stop">PARAR</string>
@@ -126,7 +124,6 @@
     <string name="gen_reset_tips">Resetar dicas do tutorial</string>
     <string name="gen_tips_have_been_reset">As dicas do tutorial foram resetadas</string>
     <string name="gen_language_filter">Filtrar streams em alta por idioma</string>
-    <string name="gen_open_changelog">Abrir histórico de atualização</string>
     <string name="gen_dialog_wipe_follows_content">Deseja limpar todos os seguidores\?</string>
     <string name="gen_dialog_wipe_follows_action">Limpar</string>
     <string name="gen_dialog_export_follows_content">Deseja exportar todos os seguidores\?</string>

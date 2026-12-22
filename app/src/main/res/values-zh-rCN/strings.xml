@@ -66,8 +66,6 @@
     <string name="stream_sleep_timer_title">定时停止播放</string>
     <string name="stream_sleep_timer_started_minutes_only">已开启定时停止播放，将于 %d 分钟后暂停播放。</string>
     <string name="stream_sleep_timer_started">已开启定时停止播放，将于 %1$d 小时 %2$d 分钟后暂停播放。</string>
-    <string name="changelog_show_after_update">每次更新后显示更新日志</string>
-    <string name="changelog_title">更新日志</string>
     <string name="router_channel_error">频道加载失败。</string>
     <string name="router_nonexistent_user">此用户不存在。</string>
     <string name="router_vod_error">视频加载失败。</string>
@@ -119,7 +117,6 @@
     <string name="chat_landscape_enable">横屏时显示聊天窗口</string>
     <string name="chat_message_size">消息字体大小</string>
     <string name="chat_emote_size">表情大小</string>
-    <string name="gen_open_changelog">打开更新日志</string>
     <string name="gen_language_filter">以语言过滤热门直播</string>
     <string name="gen_tips_have_been_reset">页面提示已重置</string>
     <string name="gen_reset_tips">重置页面提示</string>

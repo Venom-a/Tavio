@@ -24,14 +24,12 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import androidx.transition.Fade
 import androidx.transition.Slide
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import com.perflyst.twire.BuildConfig
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.SearchFragment
 import com.perflyst.twire.adapters.MainActivityAdapter
 import com.perflyst.twire.adapters.StreamsAdapter
 import com.perflyst.twire.databinding.ActivityMainBinding
 import com.perflyst.twire.fragments.BindingFragment
-import com.perflyst.twire.fragments.ChangelogDialogFragment
 import com.perflyst.twire.fragments.NavigationDrawerFragment
 import com.perflyst.twire.misc.TooltipWindow
 import com.perflyst.twire.misc.UniversalOnScrollListener
@@ -43,8 +41,6 @@ import com.perflyst.twire.service.AnimationService
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.isLoggedIn
 import com.perflyst.twire.service.Settings.isTipsShown
-import com.perflyst.twire.service.Settings.lastVersionCode
-import com.perflyst.twire.service.Settings.showChangelogs
 import com.perflyst.twire.tasks.ScrollToStartPositionTask
 import com.perflyst.twire.utils.AnimationListenerAdapter
 import com.perflyst.twire.utils.Execute
@@ -197,7 +193,6 @@ abstract class MainFragment<E> :
         Service.increaseNavigationDrawerEdge(binding.followedChannelsDrawerLayout)
 
         checkForTip()
-        checkForUpdate()
         customizeActivity()
         setupNavigation()
         setupLoginPrompt()
@@ -442,17 +437,6 @@ abstract class MainFragment<E> :
             } catch (e: Exception) {
                 Timber.e(e, "Failed to Show ToolTip")
             }
-        }
-    }
-
-    private fun checkForUpdate() {
-        val versionCode = BuildConfig.VERSION_CODE
-
-        if (lastVersionCode != versionCode && showChangelogs) {
-            ChangelogDialogFragment().show(
-                requireActivity().supportFragmentManager,
-                "ChangelogDialog"
-            )
         }
     }
 

@@ -16,7 +16,6 @@ import com.perflyst.twire.R
 import com.perflyst.twire.activities.setup.LoginFragment
 import com.perflyst.twire.databinding.ActivitySettingsGeneralBinding
 import com.perflyst.twire.fragments.BindingFragment
-import com.perflyst.twire.fragments.ChangelogDialogFragment
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.misc.setupToolbar
@@ -72,9 +71,6 @@ class SettingsGeneralFragment :
         }
         binding.languageFilterButton.setOnClickListener { v: View? ->
             this.onClickFiltersStreamsByLanguageEnable()
-        }
-        binding.changelogButton.setOnClickListener { v: View? ->
-            this.onClickOpenChangelog()
         }
         binding.imageProxyButton.setOnClickListener { v: View? ->
             this.onClickImageProxy()
@@ -196,10 +192,6 @@ class SettingsGeneralFragment :
     fun onClickFiltersStreamsByLanguageEnable() {
         generalFilterTopStreamsByLanguage = !generalFilterTopStreamsByLanguage
         initFilterTopsStreamsByLanguage()
-    }
-
-    fun onClickOpenChangelog() {
-        ChangelogDialogFragment().show(parentFragmentManager, "ChangelogDialog")
     }
 
     // Database Stuff below

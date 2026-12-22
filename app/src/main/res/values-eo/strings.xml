@@ -95,7 +95,6 @@
     <string name="gen_dialog_login_or_out_login_action">SALUTI</string>
     <string name="gen_dialog_login_or_out_logout_action">ADIAŬI</string>
     <string name="gen_twitch_name">Salutnomo ĉe Twitch</string>
-    <string name="gen_open_changelog">Montri ŝanĝojn</string>
     <string name="settings_general_image_proxy">Uzi perilon por bildoj</string>
     <string name="settings_general_image_proxy_url_example">Ekzempla perilo: https://external-content.duckduckgo.com/iu/\?u=</string>
     <string name="chat_message_size">Grando de mesaĝoj</string>
@@ -118,8 +117,6 @@
     <string name="navigation_drawer_my_streams_title">Miaj dissendoj</string>
     <string name="navigation_drawer_logged_in_textview">Salutinta kiel %s</string>
     <string name="navigation_drawer_not_logged_in">Ne salutinta</string>
-    <string name="changelog_title">Ŝanĝoj</string>
-    <string name="changelog_show_after_update">Montri ŝanĝoj post ĝisdatigo</string>
     <string name="router_nonexistent_user">Tiu uzanto ne ekzistas.</string>
     <string name="router_channel_error">Malsukcesis ŝargi la kanalon.</string>
 </resources>

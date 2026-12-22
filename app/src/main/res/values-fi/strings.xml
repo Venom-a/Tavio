@@ -30,8 +30,6 @@
     <string name="settings_general_name">Yleiset</string>
     <string name="confirm_text_line_two">Haemme seuraamasi kanavat Twitchistä.</string>
     <string name="confirm_text_line_one">Hetki vain!</string>
-    <string name="changelog_show_after_update">Näytä muutosloki päivityksen jälkeen</string>
-    <string name="changelog_title">Muutosloki</string>
     <string name="router_channel_error">Kanavan lataaminen epäonnistui.</string>
     <string name="router_nonexistent_user">Käyttäjää ei ole olemassa.</string>
     <string name="router_vod_error">Tallenteen lataaminen epäonnistui.</string>
@@ -101,7 +99,6 @@
     <string name="chat_landscape_enable">Chat sivuttain käännettynä</string>
     <string name="chat_message_size">Viestin koko</string>
     <string name="chat_emote_size">Hymiön koko</string>
-    <string name="gen_open_changelog">Avaa muutosloki</string>
     <string name="gen_language_filter">Suodata suosituimmat lähetykset kielen perusteella</string>
     <string name="gen_reset_tips">Nollaa opasvinkit</string>
     <string name="gen_start_page">Aloitussivu</string>

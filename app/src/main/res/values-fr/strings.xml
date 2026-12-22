@@ -183,15 +183,12 @@
     <string name="chat_message_option_duplicate">Dupliquer le message</string>
     <string name="chat_message_option_block">Bloquer</string>
     <string name="stream_external_play_using">Regarder en utilisant…</string>
-    <string name="changelog_show_after_update">Afficher le journal des modifications après une mise à jour</string>
-    <string name="changelog_title">Journal des modifications</string>
     <string name="router_channel_error">Échec du chargement de la chaîne.</string>
     <string name="router_nonexistent_user">Cet utilisateur n’existe pas.</string>
     <string name="router_vod_error">Impossible de charger la VàD.</string>
     <string name="router_error_dialog_title">Erreur d\'URL</string>
     <string name="router_unknown_error">Une erreur inconnue s’est produite.</string>
     <string name="router_activity_label">Lire avec Tavio</string>
-    <string name="gen_open_changelog">Ouvrir le journal des modifications</string>
     <string name="stream_backward">Reculer de 10 secondes</string>
     <string name="stream_forward">Avancer de 10 secondes</string>
     <string name="stream_show_chat">Afficher la discussion</string>

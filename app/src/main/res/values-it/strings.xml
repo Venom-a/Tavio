@@ -182,15 +182,12 @@
     <string name="chat_message_option_duplicate">Duplica messaggio</string>
     <string name="chat_message_option_block">Blocco</string>
     <string name="stream_external_play_using">Riproduci con…</string>
-    <string name="changelog_show_after_update">Mostra Ultime Modifiche dopo un Aggiornamento</string>
-    <string name="changelog_title">Ultime modifiche</string>
     <string name="router_channel_error">Impossibile caricare il canale.</string>
     <string name="router_nonexistent_user">L\'utente non esiste.</string>
     <string name="router_vod_error">Impossibile riprodurre VOD.</string>
     <string name="router_error_dialog_title">Errore URL</string>
     <string name="router_unknown_error">Si è verificato un errore sconosciuto.</string>
     <string name="router_activity_label">Riproduci con Tavio</string>
-    <string name="gen_open_changelog">Apri ultime modifiche</string>
     <string name="gen_language_filter">Filtra migliori stream per lingua</string>
     <string name="stream_backward">Indietro 10 secondi</string>
     <string name="stream_forward">Avanti 10 secondi</string>
