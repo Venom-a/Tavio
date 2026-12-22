@@ -252,12 +252,16 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
             check(parentFragment is SearchFragment) { "This fragment can only be used with SearchActivity" }
 
             val activityQuery = (parentFragment as SearchFragment).query
-            if (activityQuery != null && activityQuery != query) {
+            if (activityQuery != null) {
                 reset(activityQuery)
             }
         }
 
         open fun reset(searchQuery: String?) {
+            // The pager only creates a tab once it is opened. Until then there is nothing to reset,
+            // and checkForQuery() picks up the current search when the tab's view is created.
+            if (view == null) return
+
             query = searchQuery
             cursor = null
             mAdapter.clearNoAnimation()

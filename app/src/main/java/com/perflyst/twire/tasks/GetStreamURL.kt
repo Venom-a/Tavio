@@ -69,7 +69,6 @@ class GetStreamURL(
 
             if (isClip) return handleClip(token, signature, dataObject)
 
-            Timber.tag("ACCESS_TOKEN_STRING").d(token)
         } catch (e: JSONException) {
             e.printStackTrace()
         }

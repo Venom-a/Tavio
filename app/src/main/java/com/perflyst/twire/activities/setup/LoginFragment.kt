@@ -339,7 +339,7 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
                 }
 
                 override fun shouldOverrideUrlLoading(view: WebView, url: kotlin.String): Boolean {
-                    Timber.d("shouldOverrideUrlLoading - %s", url)
+                    // Never log this url: after logging in it contains the access token
 
                     // The user has successfully logged in
                     // Example:
@@ -348,7 +348,7 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
                     // r6z9er061caeq4sjq75ncv7goh27p8
                     if (url.contains("access_token") && url.contains("oauth_authorizing")) {
                         val mAccessToken = getAccessTokenFromURL(url)
-                        Timber.d("Access token received - %s", mAccessToken)
+                        Timber.d("Access token received")
                         if (isWebViewShown) {
                             hideLoginView()
                         }
