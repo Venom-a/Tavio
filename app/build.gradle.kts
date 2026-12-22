@@ -17,8 +17,10 @@ android {
         applicationId = "app.tavio.player"
         minSdk = 21
         targetSdk = 35
-        versionCode = 538
-        versionName = "2.12.3"
+        // Raise both for every release: GitHub publishes a new version when versionName changes, and
+        // phones only install an update when versionCode is not lower than before
+        versionCode = 539
+        versionName = "0.0.1"
 
         vectorDrawables.useSupportLibrary = true
 
@@ -26,8 +28,8 @@ android {
     }
 
     signingConfigs {
-        // Shared by all test builds so they install over each other. This key is public:
-        // use a private one for a real release.
+        // Shared by all builds so they install over each other. This key is public, so anyone can
+        // sign with it: use a private one before publishing in an app store.
         getByName("debug") {
             storeFile = file("test-builds.keystore")
             storePassword = "android"
@@ -50,10 +52,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            // Set by the GitHub build, so every test build can be told apart
-            val buildNumber = System.getenv("TAVIO_BUILD_NUMBER")
-            versionNameSuffix = if (buildNumber != null) "-build$buildNumber" else "-DEBUG"
-            resValue("string", "app_name", "Tavio Debug")
+            resValue("string", "app_name", "Tavio")
         }
     }
 
