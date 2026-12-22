@@ -4,8 +4,6 @@
     <string name="gen_dialog_login_or_out_content">Чи бажаєте ви зайти в нову обліковку, чи вийти з %s\?</string>
     <string name="confirm_text_line_two">Нам треба знайти усі ваші підписки на Twitch.</string>
     <string name="chat_status_reconnecting">Повторне з\'єднання…</string>
-    <string name="changelog_show_after_update">Показувати список змін після оновлення</string>
-    <string name="changelog_title">Список змін</string>
     <string name="router_channel_error">Не вдалося відкрити канал.</string>
     <string name="router_nonexistent_user">Цей користувач не існує.</string>
     <string name="router_vod_error">Не вдалося отримати запис.</string>
@@ -57,7 +55,6 @@
     <string name="chat_landscape_enable">Горизонтальний чат</string>
     <string name="chat_message_size">Розмір повідомлень</string>
     <string name="chat_emote_size">Розмір образків</string>
-    <string name="gen_open_changelog">Відкрити список змін</string>
     <string name="gen_language_filter">Цідити популярні трансляції за мовою</string>
     <string name="gen_tips_have_been_reset">Повчаючі підказки скинуто</string>
     <string name="gen_start_page">Початкова сторінка</string>

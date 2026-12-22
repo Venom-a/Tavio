@@ -79,8 +79,6 @@ object Settings {
     private const val CHAT_EMOTE_FFZ = "chatEmoteFFZ"
     private const val CHAT_EMOTE_SEVENTV = "chatEmoteSEVENTV"
     private const val NOTIFY_LIVE = "notifyUserLive"
-    private const val LAST_START_UP_VERSION_CODE = "lastStartUpVersionCode"
-    private const val SHOW_CHANGELOGS = "showChangelogs"
 
     @SuppressLint("StaticFieldLeak")
     @JvmStatic
@@ -148,19 +146,6 @@ object Settings {
             type
         ) else defaultValue
     }
-
-    /**
-     * Get and set the version code for last startup
-     */
-    @JvmStatic
-    var lastVersionCode: Int
-        get() = getValue(LAST_START_UP_VERSION_CODE, Int::class.java, 0)
-        set(code) = setValue(LAST_START_UP_VERSION_CODE, code)
-
-    @JvmStatic
-    var showChangelogs: Boolean
-        get() = getValue(SHOW_CHANGELOGS, Boolean::class.java, true)
-        set(state) = setValue(SHOW_CHANGELOGS, state)
 
     /**
      * Get/set list of users that the user have disabled notifications for.

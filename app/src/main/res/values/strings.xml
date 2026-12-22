@@ -213,7 +213,6 @@
     <string name="gen_reset_tips">Reset tutorial tips</string>
     <string name="gen_tips_have_been_reset">Tutorial tips have been reset</string>
     <string name="gen_language_filter">Filter top streams by language</string>
-    <string name="gen_open_changelog">Open changelog</string>
     <string name="gen_dialog_wipe_follows_content">Do you want to wipe all follows?</string>
     <string name="gen_dialog_wipe_follows_action">Wipe</string>
     <string name="gen_dialog_export_follows_content">Do you want to export all follows?</string>
@@ -330,10 +329,6 @@
     <string name="router_nonexistent_user">That user doesn\'t exist.</string>
     <string name="router_channel_error">Failed to load the channel.</string>
 
-    <!-- Changelog -->
-    <string name="changelog_title">Changelog</string>
-    <string name="changelog_show_after_update">Show changelog after an update</string>
-
     <!-- Error Reporting -->
     <string name="report_error_never">Never</string>
     <string name="report_error_always">Always</string>
@@ -341,161 +336,4 @@
     <string name="report_error_description">Yikes, an error has occurred! If you would like us to fix this error, consider reporting this error to us. Along with the error, we will send your app version and Android version. No personal information is sent.</string>
     <string name="report_error_title">Report Errors</string>
 
-    <!-- The first letter of each line of the changelog denotes if it's about a new Version, Addition, Fix or Change and should not be translated. Only the last 10 versions will be kept. -->
-    <string name="changelog_lines">"
-        V 2.12.3
-        F Fix compatibility on older versions of Android
-        F Fix low latency parser not properly handling null values
-        F Fix message box stuck under keyboard
-        F Fix auto quality
-
-        V 2.12.2
-        F Fix crash on older versions of Android
-        F Fix player being used before it's ready
-        F Fix some exception handling
-        F Fix emotes and follows not being fetched in chunks
-        F Fix search searching when there's no query
-        F Fix streams being fetched when there's no stream results
-        F Fix fetching viewers for offline streams
-
-        V 2.12.0 / 2.12.1
-        A Add support for clips.
-        A Add edge to edge support.
-        A Add opt-in error reporting.
-        A Add play when locked setting.
-        F Fix 7tv not working.
-        F Fix VODs not starting where you left off.
-        F Fix image proxy not being applied everywhere.
-        F Fix Twitch follows not being removed after unfollowing on Twitch.
-        F Fix up some potential memory leaks with AsyncTasks.
-        F Fix VODs not updating their watched duration in the UI.
-        F Don't show empty VOD messages.
-        C Remove featured streams.
-        C Remove channel view counts.
-
-        V 2.11.0
-        A Add background playback when the screen is locked.
-        A Add support for proxies, which can be used to block ads.
-        F Fix usher requests not using https.
-
-        V 2.10.9
-        F Fix empty "My Streams" page
-        F Get followers from new Twitch API
-        C Remove viewer count from channel page
-        A Allow the minute and second pickers to wrap around
-        F Make the chat status bar hide completely
-        F Fix stream title color
-
-        V 2.10.8
-        A Add rudimentary emote autocomplete.
-        F Video comments should load without needing to reconnect.
-        F Fix badges not loading and causing a crash.
-        C Bump minimum Android version to Android Lollipop 5.0.
-        C Reduce minimum chat size threshold for large tablets.
-        C Close stream on navigation back if initial orientation is landscape.
-
-        V 2.10.7
-        F Fix VOD chat only displaying one page of comments.
-        A Add chat notifications (subs, gifts, etc).
-        F Fix pagination not resetting in some results.
-        F Fix missing pagination in some results.
-        F Fix starting a new VOD when already watching one.
-        C Make chat messages not text selectable to improve performance. Text can be selected after clicking on the message.
-        F Fix messages not displaying if badges were broken.
-
-        V 2.10.6
-        F Fix streams and VODs not playing.
-        A Open chat from channel profile.
-        F Fix 7TV emotes.
-        F Fix FFZ emotes and badges.
-        F Fix orientation lock with the fullscreen button.
-        F Fix media session.
-        F Fix going back from setup process.
-        F Make stream count localized.
-        F Make placeholder translatable.
-
-        V 2.10.5
-        F Fix VOD chat locking up.
-        A Handle timeouts and deleted messages.
-        A Add media player notification.
-        A Show stream title while watching stream.
-        A Add indicator when chat is paused due to scrolling.
-        A Other media will now pause when starting content.
-        A Add themed app icon.
-        C Hide message options that don\'t apply to VODs.
-        C Implement better fullscreen toggle.
-        F Fix stream UI not fading out.
-        F Fix the navigation bar not being hidden in fullscreen.
-        C Enable SSL by default.
-        C Keep screen awake when \'Chat Only\' enabled.
-        C Lower max messages to 150.
-
-        V 2.10.4
-        F Fix crash on devices not running Android Oreo.
-        C Don\'t go into PIP mode when paused.
-        C Don\'t keep screen on when there is nothing to play.
-        C Remove login requirement for startup pages.
-        F Fix chat only mode crashing.
-        F Fix crash when a followed streamer couldn\'t be found.
-        F Fix chat width being displayed incorrectly in settings.
-        F Fix exception when fetching follows.
-        C Update Korean, French, Italian, Polish, German, Chinese (Simplified), Czech, and Norwegian Bokmål translations.
-
-        V 2.10.3
-        A Add low latency support.
-        C Make landscape chat visible by default.
-        C Improve app performance. (especially during VODs)
-        A Add animated 7TV Emotes.
-        F Fix VOD chat not loading.
-        C Make broadcasts and highlights load much faster.
-        C Improve picture in picture transition.
-        F Fix game search not working.
-        F Fix 7TV settings not being saved.
-        C Share the current quality to the external player.
-        F Fix refreshing animation playing when nothing is refreshing.
-        F Fix followed streamer\'s profiles getting out of date.
-        F Fix being able to partially move landscape chat.
-        C Update Korean, French, Finnish, Portuguese (Brazil), Swedish, Turkish, Ukrainian, Italian, Polish, German, Russian, and Czech translations.
-
-        V 2.10.2
-        C Migrate to the new Twitch API.
-        A Add local follows.
-        F Fix gap in VOD progress bar.
-        F Fix main activities requesting data twice.
-        F Fix FFZ badges being put on the wrong users.
-        C Update French, Finnish, Portuguese (Brazil), Swedish, Turkish, Polish, German, Russian, Spanish, and Chinese (Traditional) translations.
-
-        V 2.10.1
-        A Add 7TV emotes.
-        A Add skip silence feature.
-        F Fix recent emotes crash and support emote themes.
-        A Add source quality for VODs.
-        F Fix room state icons not showing correctly.
-        F Fix crash when chat room state changes.
-        F Fix preview image scaling.
-        C Update Hungarian, French, Portuguese (Brazil), Turkish, Basque, Esperanto, Italian, Polish, German, Russian and Chinese (Simplified) translations.
-
-        V 2.10.0
-        A Add playback speed control.
-        A Add SSL connection to chat.
-        A Add runtime label to stream cards and stream view.
-        A Add a sharing menu.
-        A Add an option to join chat anonymously.
-        A Add an option for image proxies.
-        C Improve the emote menu performance.
-        F Fix emotes not loading in the emote menu.
-        F Fix new emotes not being parsed correctly.
-        F Fix audio-only mode.
-        F Fix the character limit for sending messages.
-        F Fix the dates displayed for VODs.
-        F Fix the keyboard not closing when clicking on the background.
-        F Fix followed streamers not being cached.
-        C Remove streamer panels since the API has been removed.
-        F Fix the app crashing if a stream can\'t be loaded.
-        A Add an option for the player-type.
-        F Fix the emote keyboard not closing correctly.
-        F Fix crashes on older versions of Android.
-        A Add Korean translation.
-        C Update French, Finnish, Arabic, Portuguese (Brazil), Swedish, Turkish, Esperanto, Italian, Ukrainian, Polish, German, Russian, Spanish, Persian, Japanese, Chinese (Simplified), Norwegian Bokmål translations.
-    "</string>
 </resources>

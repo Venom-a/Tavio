@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="changelog_show_after_update">アップデート後に更新履歴を表示</string>
-    <string name="changelog_title">更新履歴</string>
     <string name="router_channel_error">チャンネルの読み込みに失敗しました。</string>
     <string name="router_nonexistent_user">そのユーザーは存在しません。</string>
     <string name="router_vod_error">VOD の読み込みに失敗しました。</string>
@@ -53,7 +51,6 @@
     <string name="chat_landscape_enable">横画面時のチャット</string>
     <string name="chat_message_size">メッセージのサイズ</string>
     <string name="chat_emote_size">エモートのサイズ</string>
-    <string name="gen_open_changelog">更新履歴を開く</string>
     <string name="gen_language_filter">人気のストリームを言語でフィルターする</string>
     <string name="gen_tips_have_been_reset">チュートリアルをリセットしました</string>
     <string name="gen_reset_tips">チュートリアルをリセット</string>

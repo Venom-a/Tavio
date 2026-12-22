@@ -167,34 +167,6 @@
                 app:mrl_rippleDelayClick="false">
 
                 <RelativeLayout
-                    android:id="@+id/changelog_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
-
-                    <TextView
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/gen_open_changelog"
-                        android:textAppearance="@style/text_settings_title" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
                     android:id="@+id/image_proxy_button"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/settings_small_item_height"

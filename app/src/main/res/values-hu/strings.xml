@@ -99,7 +99,6 @@
     <string name="gen_reset_tips">Útmutató tippek visszaállítása</string>
     <string name="gen_tips_have_been_reset">Az útmutató tippek visszaállításra kerültek</string>
     <string name="gen_language_filter">Legnépszerűbb streamek szűrése nyelv alapján</string>
-    <string name="gen_open_changelog">Változásnapló megnyitása</string>
     <string name="chat_emote_size">Emote-ok mérete</string>
     <string name="chat_message_size">Üzenetek mérete</string>
     <string name="chat_landscape_enable">Chat fekvő helyzetben</string>
@@ -147,8 +146,6 @@
     <string name="router_vod_error">VOD betöltése nem sikerült.</string>
     <string name="router_nonexistent_user">Ez a felhasználó nem létezik.</string>
     <string name="router_channel_error">Csatorna betöltése nem sikerült.</string>
-    <string name="changelog_title">Változásnapló</string>
-    <string name="changelog_show_after_update">Változásnapló megjelenítése frissítések után</string>
     <string name="action_settings">Beállítások</string>
     <string name="drawer_close">Bezárás</string>
     <string name="yesterday">Tegnap</string>

@@ -36,7 +36,6 @@
     <string name="chat_landscape_enable">Czat w trybie poziomym</string>
     <string name="chat_message_size">Rozmiar wiadomości</string>
     <string name="chat_emote_size">Rozmiar emotek</string>
-    <string name="gen_open_changelog">Otwórz listę zmian</string>
     <string name="gen_language_filter">Filtruj najpopularniejsze transmisje według języka</string>
     <string name="gen_tips_have_been_reset">Zresetowano wskazówki z tutoriala</string>
     <string name="gen_reset_tips">Zresetuj wskazówki z tutoriala</string>
@@ -107,8 +106,6 @@
     <string name="welcome_text_line_two">Tavio</string>
     <string name="card_style_minimal">Zmniejszone</string>
     <string name="stream_seek_dialog_title">Przeszukaj do</string>
-    <string name="changelog_show_after_update">Wyświetlać listę zmian po aktualizacji</string>
-    <string name="changelog_title">Lista zmian</string>
     <string name="router_channel_error">Nie udało się załadować kanału.</string>
     <string name="router_nonexistent_user">Ten użytkownik nie istnieje.</string>
     <string name="router_vod_error">Nieudało się odtworzyć VOD.</string>

@@ -15,21 +15,17 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import com.perflyst.twire.BuildConfig
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.ThemeActivity
 import com.perflyst.twire.adapters.MainActivityAdapter
 import com.perflyst.twire.adapters.StreamsAdapter
 import com.perflyst.twire.databinding.ActivityMainBinding
-import com.perflyst.twire.fragments.ChangelogDialogFragment
 import com.perflyst.twire.fragments.NavigationDrawerFragment
 import com.perflyst.twire.misc.TooltipWindow
 import com.perflyst.twire.misc.UniversalOnScrollListener
 import com.perflyst.twire.service.AnimationService
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.isTipsShown
-import com.perflyst.twire.service.Settings.lastVersionCode
-import com.perflyst.twire.service.Settings.showChangelogs
 import com.perflyst.twire.tasks.ScrollToStartPositionTask
 import com.perflyst.twire.utils.AnimationListenerAdapter
 import com.perflyst.twire.utils.Execute
@@ -181,7 +177,6 @@ abstract class MainActivity<E> : ThemeActivity() {
         Service.increaseNavigationDrawerEdge(binding.followedChannelsDrawerLayout)
 
         checkForTip()
-        checkForUpdate()
         customizeActivity()
 
         // Handle insets
@@ -360,14 +355,6 @@ abstract class MainActivity<E> : ThemeActivity() {
             } catch (e: Exception) {
                 Timber.e(e, "Failed to Show ToolTip")
             }
-        }
-    }
-
-    private fun checkForUpdate() {
-        val versionCode = BuildConfig.VERSION_CODE
-
-        if (lastVersionCode != versionCode && showChangelogs) {
-            ChangelogDialogFragment().show(supportFragmentManager, "ChangelogDialog")
         }
     }
 
