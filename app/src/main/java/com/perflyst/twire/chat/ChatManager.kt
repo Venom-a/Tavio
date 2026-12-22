@@ -181,7 +181,7 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
                 say("fertile05", "Clean that chin up bucko"), say("juppyy_", "What I just got back.... How many did it take?"), say("lil_khan_", "??????????"), say("billy_thekid39", "put it in"),
                 say("Meister_Browser", "where is lacey"), say("ysr8lol", "CAP"), say("billybobjr0481", "??"), say("racecarraccoon", "@Jynxzi SO VAPE CHAMPIONSHIP?"), say("hodgie135", "PRO"), say("joe_hillman_", "they're 12"),
                 say("someone", "\u0001ACTION waves\u0001"), say("cheerer", "Cheer100 nice", "bits=100;"),
-                "@login=subber;display-name=Subber;color=;msg-id=resub;system-msg=Subber\\shas\\ssubscribed\\sfor\\s5\\smonths!;id=77;room-id=1;user-id=3 :tmi.twitch.tv USERNOTICE #${channel.login} :love it",
+                "@login=subber;display-name=Subber;color=;msg-id=resub;msg-param-cumulative-months=5;msg-param-sub-plan=1000;msg-param-multimonth-duration=0;msg-param-multimonth-tenure=0;system-msg=Subber\\shas\\ssubscribed\\sfor\\s5\\smonths!;id=77;room-id=1;user-id=3 :tmi.twitch.tv USERNOTICE #${channel.login} :love it",
                 say("lastone", "end")
             ).forEach { eventManager.publish(com.github.twitch4j.chat.events.channel.IRCMessageEvent(it, emptyMap(), emptyMap(), emptyList())) }
         }
