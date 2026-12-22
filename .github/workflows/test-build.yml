@@ -4,7 +4,13 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - "master"
       - "tavio"
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "**.gradle*"
+      - ".github/workflows/test-build.yml"
 
 permissions:
   contents: read

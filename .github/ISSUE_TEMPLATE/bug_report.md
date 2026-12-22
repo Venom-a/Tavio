@@ -23,7 +23,7 @@ A clear and concise description of what you expected to happen.
 **Smartphone (please complete the following information):**
  - Device: [e.g. Google Pixel 6]
  - Android Version: [e.g. Android 12]
- - Twire Version: [e.g. 2.10.3]
+ - Tavio Version: [e.g. 2.10.3]
 
 **Additional context / screenshots**
 Add any other context about the problem here.

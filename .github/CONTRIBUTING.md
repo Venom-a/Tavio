@@ -1,5 +1,5 @@
-# Contributing to Twire
-Thanks for contributing, contributions are highly appreciated. This document should help give information if you want to contribute to any part of Twire.
+# Contributing to Tavio
+Thanks for contributing, contributions are highly appreciated. This document should help give information if you want to contribute to any part of Tavio.
 
 ## Problems
 Notice something wrong or have an idea for how something can be better? Check the following things before submitting an issue so that we can effectively tackle the problem.
@@ -12,8 +12,5 @@ Be sure to check that you're running the very latest version, as we may have alr
 ### Is this better for multiple issues?
 Consider if it would be better to have multiple issues for the problem. Discussions can get messy when multiple things are being discussed on the same issue.
 
-## Localization
-All localization is done over on [Weblate](https://hosted.weblate.org/engage/twire/).
-
 ## Development
-It's recommended to use [Android Studio](https://developer.android.com/studio/) when developing Twire.  JDK 11 is required but should be included with the latest versions of Android Studio. Setting up should be as simple as cloning this repository and opening it up in Android Studio.
+It's recommended to use [Android Studio](https://developer.android.com/studio/) when developing Tavio.  JDK 17 is required but should be included with the latest versions of Android Studio. Setting up should be as simple as cloning this repository and opening it up in Android Studio.
