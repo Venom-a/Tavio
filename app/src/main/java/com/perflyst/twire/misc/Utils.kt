@@ -1,15 +1,20 @@
 package com.perflyst.twire.misc
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.format.DateUtils
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.annotation.FloatRange
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.net.toUri
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
@@ -20,7 +25,6 @@ import androidx.transition.Transition
 import androidx.transition.TransitionInflater
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.StartUpActivity
-import androidx.core.os.bundleOf
 import com.perflyst.twire.activities.setup.LoginFragment
 import com.perflyst.twire.utils.RoundTransition
 import java.io.UnsupportedEncodingException
@@ -32,6 +36,7 @@ import java.text.NumberFormat
 import java.util.Locale
 import java.util.Stack
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 object Utils {
     val systemLanguage: String
@@ -230,6 +235,19 @@ fun Fragment.navigateToLogin() {
         LoginFragment::class.java,
         bundleOf(getString(R.string.login_intent_part_of_setup) to false)
     )
+}
+
+/**
+ * Opens the page where people can support the development of the app
+ */
+fun Fragment.openDonatePage() {
+    val context = context ?: return
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, getString(R.string.donate_url).toUri()))
+    } catch (e: ActivityNotFoundException) {
+        Timber.e(e, "No app can open the donation page")
+        Toast.makeText(context, R.string.donate_no_browser, Toast.LENGTH_LONG).show()
+    }
 }
 
 fun Fragment.popBackStack() {

@@ -518,6 +518,7 @@ abstract class MainFragment<E> :
 
         val animationListener: Animation.AnimationListener = object : AnimationListenerAdapter() {
             override fun onAnimationEnd(animation: Animation?) {
+                if (!isAdded) return
                 isTransitioned = true
                 navigate(
                     aIntent,

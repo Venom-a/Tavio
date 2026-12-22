@@ -33,6 +33,7 @@ import com.perflyst.twire.databinding.FragmentNavigationDrawerBinding
 import com.perflyst.twire.misc.TooltipWindow
 import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.navigate
+import com.perflyst.twire.misc.openDonatePage
 import com.perflyst.twire.service.Settings.generalTwitchDisplayName
 import com.perflyst.twire.service.Settings.isLoggedIn
 import com.perflyst.twire.service.Settings.isTipsShown
@@ -171,6 +172,10 @@ class NavigationDrawerFragment :
             SettingsFragment::class.java,
             Slide(Gravity.END)
         )
+        binding.donateContainer.setOnClickListener {
+            openDonatePage()
+            mDrawerLayout.closeDrawer(containerView)
+        }
     }
 
     private fun setInstantOnClick(

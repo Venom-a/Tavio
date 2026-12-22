@@ -60,6 +60,7 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
     private var nextCommentOffset = 0.0
     private var vodOffset = 0
 
+    @Volatile
     private var isStopping = false
 
     // Data about the user and how to display his/hers message
@@ -120,7 +121,6 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
     }
 
     override fun run() {
-        isStopping = false
         Timber.d("Trying to start chat %s", channel.login)
         mEmoteManager.loadCustomEmotes {
             Execute.ui {
@@ -136,6 +136,9 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
             readBadges(TwireApplication.helix.getChannelChatBadges(null, channel.userId))
         readFFZBadges()
 
+        // The user left while the emotes and badges were loading
+        if (isStopping) return
+
         if (vodId == null) {
             connect()
         } else {
@@ -144,11 +147,11 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
     }
 
     private fun onMessage(message: ChatMessage) {
-        Execute.ui { callback.onMessage(message) }
+        Execute.ui { if (!isStopping) callback.onMessage(message) }
     }
 
     private fun onState(state: WebsocketConnectionState) {
-        Execute.ui { callback.onConnectionChanged(state) }
+        Execute.ui { if (!isStopping) callback.onConnectionChanged(state) }
     }
 
     /**
@@ -185,6 +188,8 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
                 say("lastone", "end")
             ).forEach { eventManager.publish(com.github.twitch4j.chat.events.channel.IRCMessageEvent(it, emptyMap(), emptyMap(), emptyList())) }
         }
+
+        if (isStopping) twitchChat!!.close()
     }
 
     private class VODComment(val contentOffset: Double, val data: JSONObject)
@@ -349,7 +354,7 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
 
             onState(WebsocketConnectionState.LOST)
             SystemClock.sleep(2500)
-            processVodChat()
+            if (!isStopping) processVodChat()
         }
 
         currentProgress = -1.0
@@ -365,7 +370,7 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
      */
     @EventSubscriber
     private fun handleRoomState(event: ChannelStatesEvent) {
-        Execute.ui { callback.onRoomStateChange(event) }
+        Execute.ui { if (!isStopping) callback.onRoomStateChange(event) }
     }
 
     /**
@@ -421,12 +426,12 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
     // The callbacks change the list of messages on the screen, which only the UI thread may do
     @EventSubscriber
     private fun handleClearChat(event: ClearChatEvent?) {
-        Execute.ui { callback.onClear(null) }
+        Execute.ui { if (!isStopping) callback.onClear(null) }
     }
 
     @EventSubscriber
     private fun handleClearMessage(event: DeleteMessageEvent) {
-        Execute.ui { callback.onClear(event.msgId) }
+        Execute.ui { if (!isStopping) callback.onClear(event.msgId) }
     }
 
     /**

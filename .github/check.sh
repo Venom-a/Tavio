@@ -1,5 +1,6 @@
 #!/bin/bash
 P=app.tavio.player.debug; A=$P/com.perflyst.twire.activities.StartUpActivity; rm -rf shots; mkdir -p shots
+# fixes under test 3
 shot(){ adb exec-out screencap -p > "shots/$1.png"; }
 tap(){ adb shell uiautomator dump /sdcard/u.xml 2>&1 | tail -1 >> shots/dump.txt; adb shell cat /sdcard/u.xml > shots/ui.xml
  xy=$(python3 - "$1" <<'PY'

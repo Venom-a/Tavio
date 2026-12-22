@@ -11,5 +11,6 @@ class SettingsCategory(
     @JvmField @field:StringRes val titleRes: Int,
     @JvmField @field:StringRes val summaryRes: Int,
     @JvmField @field:DrawableRes val iconRes: Int,
-    @JvmField val fragment: Class<out Fragment>
+    /** The page to open, or null for the donation page */
+    @JvmField val fragment: Class<out Fragment>?
 )
