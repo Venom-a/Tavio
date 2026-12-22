@@ -12,7 +12,6 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import timber.log.Timber
-import java.util.regex.Pattern
 
 /**
  * Created by sebastian on 26/07/2017.
@@ -20,9 +19,6 @@ import java.util.regex.Pattern
 internal class ChatEmoteManager(private val channel: UserInfo) {
     val globalCustomEmotes: MutableList<Emote> = ArrayList()
     val channelCustomEmotes: MutableList<Emote> = ArrayList()
-
-    private val emotePattern: Pattern = Pattern.compile("(\\w+):((?:\\d+-\\d+,?)+)")
-
 
     /**
      * Connects to custom emote APIs.
@@ -230,48 +226,7 @@ internal class ChatEmoteManager(private val channel: UserInfo) {
      * @return The List of emotes in the message
      */
     fun findCustomEmotes(message: String): Map<Int, Emote> {
-        return ChatMessage.getEmotesFromMessage(message, emoteKeywordToEmote!!)
-    }
-
-    /**
-     * Finds and creates Twitch emotes in an unsplit irc line.
-     *
-     * @param line The line to find emotes in
-     * @return The list of emotes from the line
-     */
-    fun findTwitchEmotes(line: String?, message: String): MutableMap<Int, Emote> {
-        if (line == null) return mutableMapOf()
-
-        val emotes: MutableMap<Int, Emote> = HashMap()
-        val emoteMatcher = emotePattern.matcher(line)
-
-        while (emoteMatcher.find()) {
-            val emoteId = emoteMatcher.group(1)
-            val stringPositions =
-                emoteMatcher.group(2)!!.split(",".toRegex()).dropLastWhile { it.isEmpty() }
-                    .toTypedArray()
-            val positions = IntArray(stringPositions.size)
-            var keyword = ""
-            for (i in stringPositions.indices) {
-                val stringPosition = stringPositions[i]
-                val range = stringPosition.split("-".toRegex()).dropLastWhile { it.isEmpty() }
-                    .toTypedArray()
-                val start = range[0].toInt()
-
-                positions[i] = start
-
-                if (i == 0) {
-                    val end = range[1].toInt()
-                    keyword = message.substring(start, end + 1)
-                }
-            }
-
-            for (position in positions) {
-                emotes[position] = Emote.Twitch(keyword, emoteId!!)
-            }
-        }
-
-        return emotes
+        return ChatMessage.getEmotesFromMessage(message, emoteKeywordToEmote ?: return emptyMap())
     }
 
     fun interface EmoteFetchCallback {

@@ -93,66 +93,66 @@
         android:layout_alignWithParentIfMissing="true"
         android:layout_above="@+id/emote_keyboard_container"
         android:background="?attr/chatInputBackgroundColor"
-        android:maxHeight="@dimen/chat_input_height_max"
         android:minHeight="@dimen/chat_input_height"
         android:paddingLeft="@dimen/chat_input_padding"
-        android:paddingRight="@dimen/chat_input_padding">
-
-        <!-- Rounded box behind the text field and the emote button -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignTop="@+id/send_message_textview"
-            android:layout_alignBottom="@+id/send_message_textview"
-            android:layout_marginEnd="12dp"
-            android:layout_marginRight="12dp"
-            android:layout_toStartOf="@+id/chat_send_ic"
-            android:layout_toLeftOf="@+id/chat_send_ic"
-            android:background="@drawable/bg_chat_input" />
+        android:paddingTop="@dimen/chat_input_padding"
+        android:paddingRight="4dp"
+        android:paddingBottom="@dimen/chat_input_padding">
 
         <ImageView
             android:id="@+id/chat_send_ic"
-            android:layout_width="@dimen/chat_send_ic_size"
-            android:layout_height="@dimen/chat_send_ic_size"
+            android:layout_width="@dimen/chat_input_button_size"
+            android:layout_height="@dimen/chat_input_button_size"
             android:layout_alignParentEnd="true"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:clickable="false"
+            android:padding="@dimen/chat_input_button_padding"
             android:src="@drawable/ic_send"
             app:tint="?attr/chatSendIconColor" />
 
-        <ImageView
-            android:id="@+id/chat_emote_keyboard_ic"
-            android:layout_width="@dimen/chat_send_ic_size"
-            android:layout_height="@dimen/chat_send_ic_size"
-            android:layout_centerVertical="true"
-            android:layout_marginLeft="8dp"
-            android:layout_marginRight="22dp"
-            android:layout_toStartOf="@+id/chat_send_ic"
-            android:layout_toLeftOf="@+id/chat_send_ic"
-            android:src="@drawable/ic_mood"
-            app:tint="?attr/chatSendIconColor" />
-
-        <com.perflyst.twire.views.EditTextBackEvent
-            android:id="@+id/send_message_textview"
+        <!-- Rounded box around the text field and the emote button -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toStartOf="@id/chat_emote_keyboard_ic"
-            android:layout_toLeftOf="@id/chat_emote_keyboard_ic"
-            android:background="@android:color/transparent"
-            android:hint="@string/chat_send_message_hint"
-            android:imeOptions="actionSend"
-            android:inputType="textImeMultiLine"
-            android:maxHeight="@dimen/chat_input_height_max"
-            android:maxLength="500"
-            android:minHeight="42dp"
-            android:paddingLeft="12dp"
-            android:paddingTop="8dp"
-            android:paddingRight="4dp"
-            android:paddingBottom="8dp"
-            android:textColor="?attr/chatInputTextColor"
-            android:textColorHint="?attr/chatInputHintColor" />
+            android:layout_marginEnd="4dp"
+            android:layout_marginRight="4dp"
+            android:layout_toStartOf="@id/chat_send_ic"
+            android:layout_toLeftOf="@id/chat_send_ic"
+            android:background="@drawable/bg_chat_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.perflyst.twire.views.EditTextBackEvent
+                android:id="@+id/send_message_textview"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="center_vertical"
+                android:hint="@string/chat_send_message_hint"
+                android:imeOptions="actionSend"
+                android:inputType="textImeMultiLine"
+                android:maxHeight="@dimen/chat_input_height_max"
+                android:maxLength="500"
+                android:minHeight="@dimen/chat_input_button_size"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="4dp"
+                android:paddingBottom="8dp"
+                android:textColor="?attr/chatInputTextColor"
+                android:textColorHint="?attr/chatInputHintColor"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/chat_emote_keyboard_ic"
+                android:layout_width="@dimen/chat_input_button_size"
+                android:layout_height="@dimen/chat_input_button_size"
+                android:padding="@dimen/chat_input_button_padding"
+                android:src="@drawable/ic_mood"
+                app:tint="?attr/chatSendIconColor" />
+        </LinearLayout>
     </RelativeLayout>
 
     <FrameLayout
