@@ -109,7 +109,8 @@ class ChannelFragment :
         Execute.background({
             Service.getStreamerInfoFromUserId(userInfo.userId)
         }, { channelInfo: ChannelInfo? ->
-            if (view == null) return@background
+            // The user may have gone back in the meantime, and then there is no page to fill
+            if (this.view !== view) return@background
 
             if (channelInfo != null) arguments?.putParcelable(key, channelInfo)
             showChannel(

@@ -166,12 +166,26 @@
         </RelativeLayout>
     </ScrollView>
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/setting_wrapper"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="?attr/navigationDrawerBackground">
+        android:background="?attr/navigationDrawerBackground"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/donate_container"
+            style="@style/navigation_drawer_item_container">
+
+            <ImageView
+                style="@style/icon_navigation_drawer"
+                android:src="@drawable/ic_donate" />
+
+            <TextView
+                style="@style/text_navigation_drawer"
+                android:text="@string/donate_title" />
+        </RelativeLayout>
 
         <RelativeLayout
             android:id="@+id/settings_container"
@@ -185,7 +199,7 @@
                 style="@style/text_navigation_drawer"
                 android:text="@string/navigation_drawer_settings_title" />
         </RelativeLayout>
-    </RelativeLayout>
+    </LinearLayout>
 
     <View
         android:id="@+id/settings_divider"

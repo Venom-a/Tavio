@@ -14,6 +14,7 @@ import com.perflyst.twire.adapters.SettingsCategoryAdapter.CategoryCallback
 import com.perflyst.twire.databinding.ActivitySettingsBinding
 import com.perflyst.twire.fragments.BindingFragment
 import com.perflyst.twire.misc.navigate
+import com.perflyst.twire.misc.openDonatePage
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.misc.setupToolbar
 import com.perflyst.twire.model.SettingsCategory
@@ -38,8 +39,14 @@ class SettingsFragment : BindingFragment<ActivitySettingsBinding>(ActivitySettin
     }
 
     override fun onCategoryClicked(category: SettingsCategory) {
+        val page = category.fragment
+        if (page == null) {
+            openDonatePage()
+            return
+        }
+
         navigate(
-            category.fragment,
+            page,
             enterAnim = Slide(Gravity.END),
             exitAnim = Fade()
         )
@@ -71,6 +78,12 @@ class SettingsFragment : BindingFragment<ActivitySettingsBinding>(ActivitySettin
                     R.string.settings_appearance_summary,
                     R.drawable.ic_palette,
                     SettingsAppearanceFragment::class.java
+                ),
+                SettingsCategory(
+                    R.string.donate_title,
+                    R.string.donate_summary,
+                    R.drawable.ic_donate,
+                    null
                 ) /*,
                 new SettingsCategory(
                         R.string.settings_notifications_name,

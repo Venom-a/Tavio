@@ -224,7 +224,8 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
 
         chatManager = ChatManager(mUserInfo!!, vodID, vodOffset ?: 0, object : ChatCallback {
             val isFragmentActive: Boolean
-                get() = !isDetached && isAdded
+                // Still "added" while another page is on top, but without anything to show it in
+                get() = isAdded && view != null
 
             override fun onMessage(message: ChatMessage) {
                 if (this.isFragmentActive) addMessage(message)

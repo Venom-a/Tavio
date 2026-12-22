@@ -49,6 +49,7 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaItem.LiveConfiguration
 import androidx.media3.common.MediaMetadata
@@ -113,7 +114,6 @@ import com.perflyst.twire.service.Settings.streamPlayerShowNavigationBar
 import com.perflyst.twire.service.Settings.streamPlayerShowViewerCount
 import com.perflyst.twire.service.Settings.streamPlayerType
 import com.perflyst.twire.tasks.GetPanelsTask
-import com.perflyst.twire.tasks.GetStreamChattersTask
 import com.perflyst.twire.tasks.GetStreamURL
 import com.perflyst.twire.tasks.GetStreamViewersTask
 import com.perflyst.twire.utils.Constants
@@ -133,11 +133,9 @@ import kotlin.math.sqrt
 class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBinding::inflate),
     Player.Listener {
     private val fetchViewCountHandler = Handler()
-    private val fetchChattersHandler = Handler()
     private val vodHandler = Handler()
     private val qualityOptions = HashMap<String, TextView>()
     private val fetchViewCountDelay = 1000 * 60 // A minute
-    private val fetchChattersDelay = 1000 * 60 // 30 seco... Nah just kidding. Also a minute.
 
     @JvmField
     var playerFragmentCallback: PlayerFragmentListener? = null
@@ -435,7 +433,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                 object : FutureCallback<MediaController?> {
                     override fun onSuccess(result: MediaController?) {
                         // The user already left the stream
-                        if (!isAdded || view == null) {
+                        if (view == null || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                             result?.release()
                             return
                         }
@@ -479,7 +477,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     }
 
     val playWhenReady: Boolean
-        get() = player!!.getPlayWhenReady()
+        get() = player?.playWhenReady ?: false
 
     /* Player.Listener implementation */
     override fun onEvents(player: Player, events: Player.Events) {
@@ -653,24 +651,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         super.onDestroy()
     }
 
-    private fun startFetchingCurrentChatters() {
-        val fetchChattersRunnable: Runnable = object : Runnable {
-            override fun run() {
-                val task = GetStreamChattersTask(mUserInfo!!.login)
-
-                Execute.background(
-                    task
-                ) { chatters: ArrayList<String>? -> }
-
-                if (!this@PlayerFragment.isDetached) {
-                    fetchChattersHandler.postDelayed(this, fetchChattersDelay.toLong())
-                }
-            }
-        }
-
-        fetchChattersHandler.post(fetchChattersRunnable)
-    }
-
     /**
      * Starts fetching current viewers for the current stream
      */
@@ -691,7 +671,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                     }
                 }
 
-                if (!this@PlayerFragment.isDetached) {
+                // Stop when the user leaves the stream
+                if (view != null) {
                     fetchViewCountHandler.postDelayed(this, fetchViewCountDelay.toLong())
                 }
             }
@@ -1225,6 +1206,9 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
      */
     private fun startStreamWithTask() {
         val callback = Consumer { url: MutableMap<String, Quality>? ->
+            // The user already left the stream
+            if (view == null) return@Consumer
+
             try {
                 if (!url!!.isEmpty()) {
                     updateQualitySelections(url)
@@ -1260,7 +1244,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
      * Stops the buffering and notifies the user that the stream could not be played
      */
     private fun playbackFailed() {
-        if (context == null) return
+        if (context == null || view == null) return
 
         showSnackbar(
             getString(if (vodId == null) R.string.stream_playback_failed else R.string.vod_playback_failed),
