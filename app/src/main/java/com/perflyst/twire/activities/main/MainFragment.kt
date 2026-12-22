@@ -395,7 +395,7 @@ abstract class MainFragment<E> :
      * Shows the error views with an alpha animation
      */
     fun showErrorView() {
-        if (binding.loginPrompt.root.isVisible) return
+        if (view == null || binding.loginPrompt.root.isVisible) return
 
         mErrorEmoteView.visibility = View.VISIBLE
         mErrorView.visibility = View.VISIBLE
