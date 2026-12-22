@@ -53,6 +53,7 @@ import dev.chrisbanes.insetter.Side.LEFT
 import dev.chrisbanes.insetter.Side.RIGHT
 import dev.chrisbanes.insetter.ViewState
 import timber.log.Timber
+import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
 abstract class MainFragment<E> :
@@ -125,7 +126,9 @@ abstract class MainFragment<E> :
     override fun onViewCreated(view: View, savedInstance: Bundle?) {
         super.onViewCreated(view, savedInstance)
 
-        postponeEnterTransition()
+        // Wait for the first thumbnails so shared transitions look right, but not for long: with an
+        // empty list or no connection none ever load, and the screen would stay blank
+        postponeEnterTransition(300, TimeUnit.MILLISECONDS)
 
         mProgressView = binding.progressView
         mSwipeRefreshLayout = binding.swipeContainer
