@@ -18,11 +18,13 @@
 
 ## Download
 
-Tavio is in early testing and has no official release yet. Test builds are made automatically:
+Tavio is in early testing, so there are only test builds for now:
 
-1. Sign in to GitHub and open the [latest test builds](https://github.com/Venom-a/Tavio/actions/workflows/test-build.yml).
-2. Open the newest build with a green check mark.
-3. Under **Artifacts**, download **Tavio-debug**, then unzip it and install the APK.
+1. Open the [Releases page](https://github.com/Venom-a/Tavio/releases).
+2. Under the newest build, download the file ending in `.apk`.
+3. Open it on your phone and allow the install.
+
+New test builds install over older ones.
 
 ## Build it yourself
 

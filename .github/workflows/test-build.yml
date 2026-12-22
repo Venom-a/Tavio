@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - "master"
-      - "tavio"
     paths:
       - "app/**"
       - "gradle/**"
@@ -13,7 +12,7 @@ on:
       - ".github/workflows/test-build.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -28,12 +27,23 @@ jobs:
           distribution: 'temurin'
 
       - name: Build APK
+        env:
+          TAVIO_BUILD_NUMBER: ${{ github.run_number }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
+          mv app/build/outputs/apk/debug/*.apk "Tavio-build-$TAVIO_BUILD_NUMBER.apk"
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Tavio-debug
-          path: app/build/outputs/apk/debug/*.apk
+      - name: Publish as a pre-release
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.run_number }}
+        run: |
+          {
+            echo "Test build. Download **Tavio-build-$NUMBER.apk** below and install it on your phone."
+            echo
+            echo "Latest change: $(git log -1 --format=%s)"
+          } > notes.md
+          gh release create "build-$NUMBER" "Tavio-build-$NUMBER.apk" \
+            --prerelease --target "$GITHUB_SHA" --title "Tavio test build $NUMBER" --notes-file notes.md

@@ -25,6 +25,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Shared by all test builds so they install over each other. This key is public:
+        // use a private one for a real release.
+        getByName("debug") {
+            storeFile = file("test-builds.keystore")
+            storePassword = "android"
+            keyAlias = "tavio-test"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -39,7 +50,9 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-DEBUG"
+            // Set by the GitHub build, so every test build can be told apart
+            val buildNumber = System.getenv("TAVIO_BUILD_NUMBER")
+            versionNameSuffix = if (buildNumber != null) "-build$buildNumber" else "-DEBUG"
             resValue("string", "app_name", "Tavio Debug")
         }
     }
