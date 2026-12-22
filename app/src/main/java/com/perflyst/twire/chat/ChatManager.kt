@@ -445,9 +445,17 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
     }
 
     private fun readBadges(request: HystrixCommand<ChatBadgeSetList>): MutableMap<String, MutableMap<String, Badge>> {
+        val badgeSets = try {
+            request.execute()!!.badgeSets
+        } catch (e: Exception) {
+            // Chat still works without badges
+            Timber.e(e, "Failed to fetch badges")
+            return HashMap()
+        }
+
         return object : HashMap<String, MutableMap<String, Badge>>() {
             init {
-                for (badgeSet in request.execute()!!.badgeSets) {
+                for (badgeSet in badgeSets) {
                     put(badgeSet.setId, object : HashMap<String, Badge>() {
                         init {
                             for (badge in badgeSet.versions) {

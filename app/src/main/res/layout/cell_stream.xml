@@ -103,6 +103,7 @@
                     android:layout_height="@dimen/stream_card_avatar_size"
                     android:importantForAccessibility="no"
                     android:scaleType="centerCrop"
+                    android:background="?attr/chipBackgroundColor"
                     android:src="@drawable/ic_profile_template_300p"
                     app:roundPercent="1" />
 

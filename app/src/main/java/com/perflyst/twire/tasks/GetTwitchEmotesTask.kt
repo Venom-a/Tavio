@@ -17,8 +17,12 @@ class GetTwitchEmotesTask(
     private val subscriberEmotes: MutableList<Emote> = ArrayList()
 
     override fun run() {
-        val emotes = emoteSets.chunked(25)
-            .flatMap { helix.getEmoteSets(null, it).execute().emotes }
+        val emotes = try {
+            emoteSets.chunked(25).flatMap { helix.getEmoteSets(null, it).execute().emotes }
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to fetch emotes")
+            return
+        }
 
         for (emoteData in emotes) {
             val emote = Twitch(emoteData.name, emoteData.id)

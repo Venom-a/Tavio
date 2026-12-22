@@ -137,12 +137,7 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
         }
 
         Execute.background({
-            try {
-                Service.getStreamerInfoFromUserId(userInfo.userId)
-            } catch (e: Exception) {
-                Timber.e(e, "Failed to fetch the streamer's info")
-                null
-            }
+            Service.getStreamerInfoFromUserId(userInfo.userId)
         }, { channelInfo: ChannelInfo? ->
             // The user may have left the stream in the meantime
             if (channelInfo == null || view == null) return@background

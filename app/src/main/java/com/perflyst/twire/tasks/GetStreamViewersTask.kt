@@ -1,6 +1,7 @@
 package com.perflyst.twire.tasks
 
 import com.perflyst.twire.TwireApplication
+import timber.log.Timber
 import java.util.concurrent.Callable
 
 /**
@@ -8,16 +9,21 @@ import java.util.concurrent.Callable
  */
 class GetStreamViewersTask(private val streamerUserId: String) : Callable<Int?> {
     override fun call(): Int? {
-        val streams = TwireApplication.helix.getStreams(
-            null,
-            null,
-            null,
-            1,
-            null,
-            null,
-            listOf(this.streamerUserId),
+        return try {
+            val streams = TwireApplication.helix.getStreams(
+                null,
+                null,
+                null,
+                1,
+                null,
+                null,
+                listOf(this.streamerUserId),
+                null
+            ).execute()
+            if (streams.streams.isEmpty()) null else streams.streams[0].viewerCount
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to fetch the viewer count")
             null
-        ).execute()
-        return if (streams.streams.isEmpty()) null else streams.streams[0].viewerCount
+        }
     }
 }

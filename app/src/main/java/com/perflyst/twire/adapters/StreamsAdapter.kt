@@ -102,7 +102,8 @@ class StreamsAdapter(recyclerView: AutoSpanRecyclerView, private val activity: F
         val userInfo = item.userInfo
 
         Execute.background {
-            val mChannelInfo = Service.getStreamerInfoFromUserId(userInfo.userId)
+            val mChannelInfo =
+                Service.getStreamerInfoFromUserId(userInfo.userId) ?: return@background
             val intent = Intent(context, ChannelFragment::class.java)
             intent.putExtra(
                 context.getString(R.string.channel_info_intent_object),

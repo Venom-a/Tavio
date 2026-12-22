@@ -336,9 +336,13 @@ object Service {
     }
 
     fun getStreamerInfoFromUserId(streamerId: String): ChannelInfo? {
-        val users =
-            TwireApplication.helix.getUsers(null, listOf(streamerId), null).execute()
-                .users
+        val users = try {
+            TwireApplication.helix.getUsers(null, listOf(streamerId), null).execute().users
+        } catch (e: Exception) {
+            // No connection or an expired login shouldn't take the whole app down
+            Timber.e(e, "Failed to fetch the streamer's info")
+            return null
+        }
         if (users.isEmpty()) return null
 
         return ChannelInfo(users[0]!!)
