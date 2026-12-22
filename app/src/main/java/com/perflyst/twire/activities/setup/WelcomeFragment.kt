@@ -15,7 +15,6 @@ import android.view.animation.ScaleAnimation
 import android.view.animation.TranslateAnimation
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.RelativeLayout
 import android.widget.TextView
 import com.perflyst.twire.R
 import com.perflyst.twire.databinding.ActivityWelcomeBinding
@@ -37,9 +36,6 @@ class WelcomeFragment : SetupBaseFragment<ActivityWelcomeBinding>(ActivityWelcom
     val welcomeTextAnimationDuration: Int = 900
     val welcomeTextAnimationBaseDelay: Int = 175
     val continueFabAnimationDuration: Int = 750
-    private var hasTransitioned = false
-    private var transitionAnimationWhite: SupportAnimator? = null
-    private var transitionAnimationBlue: SupportAnimator? = null
     private lateinit var mWelcomeTextLineOne: TextView
     private lateinit var mWelcomeTextLineTwo: TextView
     private lateinit var mLogo: ImageView
@@ -139,7 +135,6 @@ class WelcomeFragment : SetupBaseFragment<ActivityWelcomeBinding>(ActivityWelcom
                 }
 
                 override fun onAnimationEnd() {
-                    transitionAnimationWhite = whiteTransitionAnimation
                 }
 
                 override fun onAnimationCancel() {
@@ -170,7 +165,6 @@ class WelcomeFragment : SetupBaseFragment<ActivityWelcomeBinding>(ActivityWelcom
                 }
 
                 override fun onAnimationEnd() {
-                    transitionAnimationBlue = blueTransitionAnimation
                 }
 
                 override fun onAnimationCancel() {
@@ -191,65 +185,8 @@ class WelcomeFragment : SetupBaseFragment<ActivityWelcomeBinding>(ActivityWelcom
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        // The user has returned from the login screen. Lol wtf?
-        if (transitionAnimationWhite != null && hasTransitioned) {
-            val blueReversed = transitionAnimationBlue!!.reverse()
-            blueReversed.interpolator = AccelerateDecelerateInterpolator()
-            blueReversed.addListener(object : SupportAnimator.AnimatorListener {
-                override fun onAnimationStart() {
-                    mTransitionViewBlue.visibility = View.VISIBLE
-                    mTransitionViewBlue.bringToFront()
-                }
-
-                override fun onAnimationEnd() {
-                    Service.bringToBack(mTransitionViewBlue)
-                    mTransitionViewBlue.visibility = View.INVISIBLE
-                }
-
-                override fun onAnimationCancel() {
-                }
-
-                override fun onAnimationRepeat() {
-                }
-            })
-            blueReversed.duration = revealAnimationDuration.toLong()
-            blueReversed.start()
-
-            val whiteReversed = transitionAnimationWhite!!.reverse()
-            whiteReversed.interpolator = AccelerateDecelerateInterpolator()
-            whiteReversed.addListener(object : SupportAnimator.AnimatorListener {
-                override fun onAnimationStart() {
-                    mTransitionViewWhite.visibility = View.VISIBLE
-                    mTransitionViewWhite.bringToFront()
-                }
-
-                override fun onAnimationEnd() {
-                    Service.bringToBack(mTransitionViewWhite)
-                    mTransitionViewWhite.visibility = View.INVISIBLE
-                    mContinueFAB.isClickable = true
-                    startShowContinueIconAnimations()
-                }
-
-                override fun onAnimationCancel() {
-                }
-
-                override fun onAnimationRepeat() {
-                }
-            })
-            whiteReversed.duration = revealAnimationDuration.toLong()
-            Handler().postDelayed(
-                { whiteReversed.start() },
-                revealAnimationDelay.toLong()
-            )
-            hasTransitioned = false
-        }
-    }
-
     private fun navigateToLoginActivity() {
         // Go to the login activity, with no transition.
-        hasTransitioned = true
         navigate(LoginFragment::class.java)
     }
 

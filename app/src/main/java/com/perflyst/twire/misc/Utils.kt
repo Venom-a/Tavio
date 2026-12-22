@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withStarted
@@ -160,6 +161,13 @@ fun FragmentActivity.navigate(
         return
     }
 
+    // The main screens and start pages have no way back to the pages before them. Clearing the history
+    // as part of the same change (and not immediately) keeps those old pages from being shown and
+    // resumed again just before they are thrown away.
+    if ((single || !backStack) && supportFragmentManager.backStackEntryCount > 0) {
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+    }
+
     supportFragmentManager.commit {
         setReorderingAllowed(true)
         if (sharedElement != null) {
@@ -189,11 +197,6 @@ fun FragmentActivity.navigate(
             singleStack.push(Pair(fragment, args))
         } else if (backStack) {
             addToBackStack(null)
-        } else {
-            supportFragmentManager.popBackStackImmediate(
-                null,
-                androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE
-            )
         }
     }
 }

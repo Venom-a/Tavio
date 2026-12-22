@@ -46,7 +46,6 @@ import timber.log.Timber
 import java.lang.String
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.also
 import kotlin.math.hypot
 import kotlin.math.max
 
@@ -63,9 +62,6 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
     private val showSnackbarDelay = 200
     private var isWebViewShown = false
     private var isWebViewHiding = false
-    private var hasTransitioned = false
-    private var transitionAnimationWhite: SupportAnimator? = null
-    private var transitionAnimationBlue: SupportAnimator? = null
     private lateinit var mGearIcon: ImageView
     private lateinit var mSuccessIcon: ImageView
     private lateinit var mContinueIcon: ImageView
@@ -181,13 +177,6 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (transitionAnimationWhite != null && hasTransitioned) {
-            showReverseTransitionAnimation()
-        }
-    }
-
     fun onBackPressed(): Boolean {
         if (isWebViewShown && !isWebViewHiding) {
             hideLoginView()
@@ -195,7 +184,17 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
             toTransition = false
             hideAllViews()!!.setAnimationListener(object : AnimationListenerAdapter() {
                 override fun onAnimationEnd(animation: Animation?) {
-                    popBackStack()
+                    val activity = activity ?: return
+                    if (activity.supportFragmentManager.backStackEntryCount > 0) {
+                        popBackStack()
+                    } else {
+                        // Opened because the login expired, so there is no page to go back to
+                        navigate(
+                            Service.getStartPageClass(activity),
+                            single = true,
+                            backStack = false
+                        )
+                    }
                 }
             })
         }
@@ -412,12 +411,12 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
 
     private fun navigateToNotificationActivity() {
         // Go to the start page, with no transition and no way back into setup.
-        hasTransitioned = true
         isSetup = true
+        val context = context ?: return
         if (loadingFollows()) {
             navigate(ConfirmSetupFragment::class.java, backStack = false)
         } else {
-            navigate(Service.getStartPageClass(requireContext()), single = true, backStack = false)
+            navigate(Service.getStartPageClass(context), single = true, backStack = false)
         }
     }
 
@@ -451,8 +450,6 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
             }
 
             override fun onAnimationEnd() {
-                hasTransitioned = true
-                transitionAnimationWhite = whiteTransitionAnimation
                 isSetup = true
                 isLoggedIn = false
                 context?.let {
@@ -502,7 +499,6 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
             }
 
             override fun onAnimationEnd() {
-                transitionAnimationWhite = whiteTransitionAnimation
             }
 
             override fun onAnimationCancel() {
@@ -526,7 +522,6 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
             }
 
             override fun onAnimationEnd() {
-                transitionAnimationBlue = blueTransitionAnimation
                 mTransitionViewBlue.setLayerType(View.LAYER_TYPE_NONE, null)
                 mTransitionViewWhite.setLayerType(View.LAYER_TYPE_NONE, null)
             }
@@ -547,66 +542,6 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
             Timber.d("Navigating to NotificationActivity")
             navigateToNotificationActivity()
         }, (revealAnimationDelay + revealAnimationDuration).toLong())
-    }
-
-    private fun showReverseTransitionAnimation() {
-        mTransitionViewWhite.setLayerType(View.LAYER_TYPE_HARDWARE, null)
-
-        if (transitionAnimationBlue != null) {
-            mTransitionViewBlue.setLayerType(View.LAYER_TYPE_HARDWARE, null)
-            val blueReversed = transitionAnimationBlue!!.reverse()
-            blueReversed.interpolator = AccelerateDecelerateInterpolator()
-            blueReversed.addListener(object : SupportAnimator.AnimatorListener {
-                override fun onAnimationStart() {
-                    mTransitionViewBlue.visibility = View.VISIBLE
-                    mTransitionViewBlue.bringToFront()
-                }
-
-                override fun onAnimationEnd() {
-                    Service.bringToBack(mTransitionViewBlue)
-                    mTransitionViewBlue.visibility = View.INVISIBLE
-                }
-
-                override fun onAnimationCancel() {
-                }
-
-                override fun onAnimationRepeat() {
-                }
-            })
-            blueReversed.duration = revealAnimationDuration.toLong()
-            blueReversed.start()
-        }
-
-        val whiteReversed = transitionAnimationWhite!!.reverse()
-        whiteReversed.interpolator = AccelerateDecelerateInterpolator()
-        whiteReversed.addListener(object : SupportAnimator.AnimatorListener {
-            override fun onAnimationStart() {
-                mTransitionViewWhite.visibility = View.VISIBLE
-                mTransitionViewWhite.bringToFront()
-            }
-
-            override fun onAnimationEnd() {
-                Service.bringToBack(mTransitionViewWhite)
-                mTransitionViewBlue.setLayerType(View.LAYER_TYPE_NONE, null)
-                mTransitionViewWhite.setLayerType(View.LAYER_TYPE_NONE, null)
-                mTransitionViewWhite.visibility = View.INVISIBLE
-                mContinueFABContainer.isClickable = true
-                mContinueFABContainer.setOnClickListener { v: View? -> showTransitionAnimation() }
-
-                mContinueIcon.bringToFront()
-                mContinueIcon.setVisibility(View.VISIBLE)
-                getContinueIconAnimations(360).start()
-            }
-
-            override fun onAnimationCancel() {
-            }
-
-            override fun onAnimationRepeat() {
-            }
-        })
-        whiteReversed.duration = revealAnimationDuration.toLong()
-        Handler().postDelayed({ whiteReversed.start() }, revealAnimationDelay.toLong())
-        hasTransitioned = false
     }
 
     private fun showSuccessAnimation() {
