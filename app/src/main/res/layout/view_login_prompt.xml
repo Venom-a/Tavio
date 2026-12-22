@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="32dp"
+    android:paddingRight="32dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@string/font_roboto_medium"
+        android:gravity="center"
+        android:text="@string/login_prompt_title"
+        android:textColor="?attr/textColor"
+        android:textSize="20sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/login_prompt_text"
+        android:textColor="?attr/secondaryTextColor"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/login_prompt_button"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_button_follow"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@string/font_roboto_medium"
+        android:gravity="center"
+        android:minWidth="140dp"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:text="@string/login_prompt_button"
+        android:textColor="@color/white"
+        android:textSize="16sp" />
+</LinearLayout>

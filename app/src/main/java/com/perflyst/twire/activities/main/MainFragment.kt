@@ -37,9 +37,11 @@ import com.perflyst.twire.misc.TooltipWindow
 import com.perflyst.twire.misc.UniversalOnScrollListener
 import com.perflyst.twire.misc.addBackPressed
 import com.perflyst.twire.misc.navigate
+import com.perflyst.twire.misc.navigateToLogin
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.service.AnimationService
 import com.perflyst.twire.service.Service
+import com.perflyst.twire.service.Settings.isLoggedIn
 import com.perflyst.twire.service.Settings.isTipsShown
 import com.perflyst.twire.service.Settings.lastVersionCode
 import com.perflyst.twire.service.Settings.showChangelogs
@@ -198,6 +200,7 @@ abstract class MainFragment<E> :
         checkForUpdate()
         customizeActivity()
         setupNavigation()
+        setupLoginPrompt()
 
         mAdapter.parentFragment = this
 
@@ -318,6 +321,16 @@ abstract class MainFragment<E> :
         }
     }
 
+    /**
+     * Twitch refuses every request without a login, so explain that instead of showing an empty
+     * list. The followed channels are stored on the device and don't need it.
+     */
+    private fun setupLoginPrompt() {
+        val current: Fragment = this
+        binding.loginPrompt.root.isVisible = !isLoggedIn && current !is MyChannelsFragment
+        binding.loginPrompt.loginPromptButton.setOnClickListener { navigateToLogin() }
+    }
+
     private fun markSelected(icon: ImageView, label: TextView) {
         val color = Service.getColorAttribute(
             R.attr.accentTextColor,
@@ -382,6 +395,8 @@ abstract class MainFragment<E> :
      * Shows the error views with an alpha animation
      */
     fun showErrorView() {
+        if (binding.loginPrompt.root.isVisible) return
+
         mErrorEmoteView.visibility = View.VISIBLE
         mErrorView.visibility = View.VISIBLE
 

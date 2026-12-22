@@ -17,6 +17,8 @@ import androidx.transition.Transition
 import androidx.transition.TransitionInflater
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.StartUpActivity
+import androidx.core.os.bundleOf
+import com.perflyst.twire.activities.setup.LoginFragment
 import com.perflyst.twire.utils.RoundTransition
 import java.io.UnsupportedEncodingException
 import java.net.MalformedURLException
@@ -200,6 +202,16 @@ fun Fragment.addBackPressed(callback: () -> Boolean) {
             isEnabled = true
         }
     }
+}
+
+/**
+ * Opens the login page on its own, outside of the first time setup
+ */
+fun Fragment.navigateToLogin() {
+    navigate(
+        LoginFragment::class.java,
+        bundleOf(getString(R.string.login_intent_part_of_setup) to false)
+    )
 }
 
 fun Fragment.popBackStack() {

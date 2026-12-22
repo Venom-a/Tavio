@@ -284,6 +284,9 @@
     <string name="games_tab">GAMES</string>
 
     <!-- Navigation Drawer -->
+    <string name="login_prompt_title">Log in to see streams</string>
+    <string name="login_prompt_text">Twitch only shares streams, games and search results with logged-in users.</string>
+    <string name="login_prompt_button">Log in</string>
     <string name="header_tab_following">Following</string>
     <string name="header_tab_live">Live</string>
     <string name="bottom_nav_home">Home</string>

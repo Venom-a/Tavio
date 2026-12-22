@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.github.twitch4j.helix.domain.HelixPagination
@@ -26,10 +27,12 @@ import com.perflyst.twire.databinding.FragmentSearchBinding
 import com.perflyst.twire.fragments.BindingFragment
 import com.perflyst.twire.misc.LazyFetchingOnScrollListener
 import com.perflyst.twire.misc.Utils
+import com.perflyst.twire.misc.navigateToLogin
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.model.Game
 import com.perflyst.twire.model.StreamInfo
+import com.perflyst.twire.service.Settings.isLoggedIn
 import com.perflyst.twire.tasks.withAvatars
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.AutoSpanBehaviour
@@ -65,6 +68,8 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
             }
         })
+        binding.loginPrompt.root.isVisible = !isLoggedIn
+        binding.loginPrompt.loginPromptButton.setOnClickListener { navigateToLogin() }
         binding.icBackArrow.setOnClickListener { v: View? -> popBackStack() }
     }
 
