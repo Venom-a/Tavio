@@ -4,21 +4,14 @@ import android.os.Bundle
 import android.os.Handler
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
-import android.view.animation.Animation
 import android.view.animation.AnimationSet
-import android.view.animation.OvershootInterpolator
-import android.view.animation.RotateAnimation
-import android.view.animation.ScaleAnimation
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.view.isVisible
-import com.perflyst.twire.R
 import com.perflyst.twire.databinding.ActivityConfirmSetupBinding
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.service.Service
-import com.perflyst.twire.utils.AnimationListenerAdapter
 import com.perflyst.twire.utils.Execute
 import com.rey.material.widget.ProgressView
 import io.codetail.animation.SupportAnimator
@@ -32,8 +25,6 @@ class ConfirmSetupFragment :
     SetupBaseFragment<ActivityConfirmSetupBinding>(ActivityConfirmSetupBinding::inflate) {
     private val revealAnimationDuration = 650
     private val revealAnimationDelay = 200
-    var transitionAnimationWhite: SupportAnimator? = null
-    private var hasTransitioned = false
     private lateinit var mGearIcon: ImageView
     private lateinit var mContinueIcon: ImageView
     private lateinit var mSetupProgress: ProgressView
@@ -80,18 +71,9 @@ class ConfirmSetupFragment :
         Execute.background(checkingTask)
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (transitionAnimationWhite != null && hasTransitioned) {
-            showReverseTransitionAnimation()
-            hasTransitioned = false
-        }
-    }
-
     private fun navigateToNextActivity() {
-        hasTransitioned = true
-
-        navigate(Service.getStartPageClass(requireContext()), single = true, backStack = false)
+        val context = context ?: return
+        navigate(Service.getStartPageClass(context), single = true, backStack = false)
     }
 
     /**
@@ -156,74 +138,6 @@ class ConfirmSetupFragment :
         return blueTransitionAnimation
     }
 
-    private fun showReverseTransitionAnimation() {
-        mTransitionViewWhite.setLayerType(View.LAYER_TYPE_HARDWARE, null)
-
-        val whiteReversed = transitionAnimationWhite!!.reverse()
-        whiteReversed.interpolator = AccelerateDecelerateInterpolator()
-        whiteReversed.addListener(object : SupportAnimator.AnimatorListener {
-            override fun onAnimationStart() {
-                mTransitionViewWhite.visibility = View.VISIBLE
-                mTransitionViewWhite.bringToFront()
-            }
-
-            override fun onAnimationEnd() {
-                Service.bringToBack(mTransitionViewWhite)
-                mTransitionViewWhite.setLayerType(View.LAYER_TYPE_NONE, null)
-                mTransitionViewWhite.setLayerType(View.LAYER_TYPE_NONE, null)
-                mTransitionViewWhite.visibility = View.INVISIBLE
-                mContinueFABContainer.isClickable = true
-
-                mContinueIcon.bringToFront()
-                mContinueIcon.setVisibility(View.VISIBLE)
-                showContinueIconAnimations()
-            }
-
-            override fun onAnimationCancel() {
-            }
-
-            override fun onAnimationRepeat() {
-            }
-        })
-        whiteReversed.duration = revealAnimationDuration.toLong()
-        Handler().postDelayed({ whiteReversed.start() }, revealAnimationDelay.toLong())
-        hasTransitioned = false
-    }
-
-    private fun showContinueIconAnimations() {
-        mContinueIcon.setVisibility(View.VISIBLE)
-        val mScaleAnimation: Animation = ScaleAnimation(
-            0f,
-            1f,
-            0f,
-            1f,
-            Animation.RELATIVE_TO_SELF,
-            0.5f,
-            Animation.RELATIVE_TO_SELF,
-            0.5f
-        )
-        val mRotateAnimation: Animation = RotateAnimation(
-            0f, 360f,
-            Animation.RELATIVE_TO_SELF, 0.5f,
-            Animation.RELATIVE_TO_SELF, 0.5f
-        )
-        mRotateAnimation.setRepeatCount(0)
-        mScaleAnimation.setAnimationListener(object : AnimationListenerAdapter() {
-            override fun onAnimationStart(animation: Animation?) {
-                mContinueIcon.setVisibility(View.VISIBLE)
-            }
-        })
-
-        val mAnimations = AnimationSet(true)
-        mAnimations.setDuration(showContinueIconDuration.toLong())
-        mAnimations.setFillAfter(true)
-        mAnimations.interpolator = OvershootInterpolator(1.5f)
-        mAnimations.addAnimation(mScaleAnimation)
-        mAnimations.addAnimation(mRotateAnimation)
-
-        mContinueIcon.startAnimation(mAnimations)
-    }
-
     private class CheckDataFetchingTask(activity: ConfirmSetupFragment?) : Runnable {
         private val activity: WeakReference<ConfirmSetupFragment?> =
             WeakReference<ConfirmSetupFragment?>(activity)
@@ -240,7 +154,7 @@ class ConfirmSetupFragment :
             val animator: SupportAnimator.AnimatorListener =
                 object : SupportAnimator.AnimatorListener {
                     override fun onAnimationEnd() {
-                        activity.get()!!.navigateToNextActivity()
+                        activity.get()?.navigateToNextActivity()
                     }
 
                     override fun onAnimationStart() {
@@ -253,13 +167,13 @@ class ConfirmSetupFragment :
                     }
                 }
 
-            if (!activity.get()!!.mTransitionViewWhite.isAttachedToWindow) {
-                animator.onAnimationEnd()
-                return
-            }
-
             Execute.ui {
-                activity.get()!!.showTransitionAnimation().addListener(animator)
+                val page = activity.get()?.takeIf { it.view != null } ?: return@ui
+                if (page.mTransitionViewWhite.isAttachedToWindow) {
+                    page.showTransitionAnimation().addListener(animator)
+                } else {
+                    page.navigateToNextActivity()
+                }
             }
         }
     }

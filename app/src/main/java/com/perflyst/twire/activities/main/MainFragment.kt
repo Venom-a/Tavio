@@ -350,13 +350,7 @@ abstract class MainFragment<E> :
             return
         }
 
-        val activity = requireActivity()
-        val fragmentManager = activity.supportFragmentManager
-        // Leave any page opened on top of the main screens, like a game's streams
-        if (fragmentManager.backStackEntryCount > 0) {
-            fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-        }
-        activity.navigate(target, single = true)
+        navigate(target, single = true)
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
