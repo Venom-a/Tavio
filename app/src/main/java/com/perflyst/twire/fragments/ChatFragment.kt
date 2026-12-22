@@ -674,7 +674,6 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     private fun setupChatInput() {
         mChatInputLayout.bringToFront()
         chatInputDivider.bringToFront()
-        mSendText.bringToFront()
 
         mSendButton.setOnClickListener { v: View? -> sendMessage() }
         // The focus listener below only fires on a focus *change*: tapping an already focused

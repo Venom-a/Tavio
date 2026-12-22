@@ -8,14 +8,13 @@ import com.github.philippheuer.events4j.simple.domain.EventSubscriber
 import com.github.twitch4j.chat.TwitchChat
 import com.github.twitch4j.chat.TwitchChatBuilder
 import com.github.twitch4j.chat.events.ChatConnectionStateEvent
-import com.github.twitch4j.chat.events.channel.ChannelMessageEvent
 import com.github.twitch4j.chat.events.channel.ClearChatEvent
 import com.github.twitch4j.chat.events.channel.DeleteMessageEvent
+import com.github.twitch4j.chat.events.channel.IRCMessageEvent
 import com.github.twitch4j.chat.events.channel.UserStateEvent
 import com.github.twitch4j.chat.events.roomstate.ChannelStatesEvent
 import com.github.twitch4j.client.websocket.domain.WebsocketConnectionState
 import com.github.twitch4j.helix.domain.ChatBadgeSetList
-import com.github.twitch4j.helix.domain.NamedUserChatColor
 import com.google.common.collect.ImmutableSetMultimap
 import com.netflix.hystrix.HystrixCommand
 import com.perflyst.twire.TwireApplication
@@ -376,42 +375,47 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
      * Sends build message back via callback.
      */
     @EventSubscriber
-    private fun handleMessage(message: ChannelMessageEvent) {
-        val messageEvent = message.messageEvent
-        val badges = messageEvent.getBadges()
-        val displayName = message.user.name
-        val color = messageEvent.getTagValue("color").orElse(randomColor(displayName))
-        val content = message.message
-        val emotes =
-            mEmoteManager.findTwitchEmotes(messageEvent.getTagValue("emotes").orElse(""), content)
-        emotes.putAll(mEmoteManager.findCustomEmotes(content))
+    private fun handleMessage(event: IRCMessageEvent) {
+        val line = IrcMessageReader.read(event) ?: return
 
-        //Pattern.compile(Pattern.quote(userDisplayName), Pattern.CASE_INSENSITIVE).matcher(message).find();
-        val chatMessage = ChatMessage(content, displayName, color, getBadges(badges), emotes, false)
-        chatMessage.id = message.eventId
-        chatMessage.systemMessage = messageEvent.getTagValue("system-msg").orElse("")
+        // A problem with an emote or badge must never hide the message itself
+        val emotes: MutableMap<Int, Emote> = HashMap()
+        try {
+            emotes.putAll(
+                IrcMessageReader.findTwitchEmotes(event.getTagValue("emotes").orElse(""), line.text)
+            )
+            emotes.putAll(mEmoteManager.findCustomEmotes(line.text))
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to find the emotes of a message")
+        }
+        val badges = try {
+            getBadges(event.badges)
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to find the badges of a message")
+            ArrayList()
+        }
 
-        if (content.contains("@${this.userDisplayName}")) {
-            Timber.d("Highlighting message with mention: %s", content)
+        val chatMessage = ChatMessage(line.text, line.name, line.color, badges, emotes, false)
+        chatMessage.id = line.id
+        chatMessage.systemMessage = line.systemMessage
+
+        if (line.text.contains("@${this.userDisplayName}", ignoreCase = true)) {
+            Timber.d("Highlighting message with mention: %s", line.text)
             chatMessage.isHighlight = true
         }
 
         onMessage(chatMessage)
     }
 
-    private fun randomColor(username: String): String? {
-        val colors: Array<NamedUserChatColor?> = NamedUserChatColor.entries.toTypedArray()
-        return colors[username.hashCode() % colors.size]!!.hexCode
-    }
-
+    // The callbacks change the list of messages on the screen, which only the UI thread may do
     @EventSubscriber
     private fun handleClearChat(event: ClearChatEvent?) {
-        callback.onClear(null)
+        Execute.ui { callback.onClear(null) }
     }
 
     @EventSubscriber
     private fun handleClearMessage(event: DeleteMessageEvent) {
-        callback.onClear(event.msgId)
+        Execute.ui { callback.onClear(event.msgId) }
     }
 
     /**
