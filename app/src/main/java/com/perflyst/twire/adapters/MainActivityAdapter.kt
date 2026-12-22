@@ -2,7 +2,6 @@ package com.perflyst.twire.adapters
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
@@ -19,14 +18,15 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.GlideException
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions
-import com.bumptech.glide.request.target.BitmapImageViewTarget
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
 import com.bumptech.glide.request.transition.DrawableCrossFadeFactory
-import com.bumptech.glide.request.transition.Transition
 import com.bumptech.glide.signature.ObjectKey
 import com.perflyst.twire.R
 import com.perflyst.twire.adapters.MainActivityAdapter.ElementsViewHolder
-import com.perflyst.twire.misc.PreviewTarget
 import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.service.AnimationService
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
@@ -40,7 +40,6 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
     val recyclerView: AutoSpanRecyclerView,
     var context: Context
 ) : RecyclerView.Adapter<T?>() {
-    val targets: HashMap<CharSequence, PreviewTarget> = HashMap()
     private val translateLength: Int
     val cardWidth: Int
     private val mOnClickListener: View.OnClickListener
@@ -73,9 +72,16 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
         translateLength = context.resources.displayMetrics.heightPixels - topMarginFirst
         sortElements = true
         animateInsert = true
-        mOnClickListener = View.OnClickListener { view: View -> this.handleElementOnClick(view) }
+        // A card that is being removed or refreshed has no position anymore
+        mOnClickListener = View.OnClickListener { view: View ->
+            if (recyclerView.getChildAdapterPosition(view) in elements.indices) {
+                handleElementOnClick(view)
+            }
+        }
         mOnLongClickListener = OnLongClickListener { v: View ->
-            handleElementOnLongClick(v)
+            if (recyclerView.getChildAdapterPosition(v) in elements.indices) {
+                handleElementOnLongClick(v)
+            }
             true
         }
     }
@@ -88,6 +94,7 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
         val element = elements[position] ?: return
         val viewToInsert = viewHolder.elementWrapper
         val previewURL = getPreviewUrl(element)
+        viewHolder.boundElement = element
 
         initElementStyle(viewHolder)
         setViewData(element, viewHolder)
@@ -95,6 +102,11 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
         setViewLayoutParams(viewToInsert, position)
         adapterSpecial(viewHolder)
         animateInsert(position, viewToInsert)
+    }
+
+    override fun onViewRecycled(viewHolder: T) {
+        super.onViewRecycled(viewHolder)
+        viewHolder.boundElement = null
     }
 
     // Is called every time a new viewHolder instance is created.
@@ -138,65 +150,58 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
         }
     }
 
-    private fun loadImagePreview(
-        previewURL: String?, element: E,
-        viewHolder: ElementsViewHolder
-    ) {
-        val creator = Glide.with(context)
+    private fun loadImagePreview(previewURL: String?, element: E, viewHolder: T) {
+        // Loading into the view itself makes Glide drop the previous load when the card is reused for
+        // another element, so a slow picture can't show up on the wrong card
+        var request = Glide.with(context)
             .asBitmap()
-            .load(previewURL) // Refresh preview images every 5 minutes
-            .signature(
-                ObjectKey(
-                    System.currentTimeMillis() / TimeUnit.MINUTES.toMillis(5)
-                )
-            ) // Image to show while loading, on failure, or if previewURL is null
+            .load(previewURL)
             .placeholder(
                 AppCompatResources.getDrawable(
                     context, getPlaceHolder(element, this.context)
                 )
-            ) // Fade from placeholder image to loaded image over 300ms with cross fade
+            )
+            .override(Target.SIZE_ORIGINAL)
+            .dontTransform()
             .transition(
                 BitmapTransitionOptions.withWrapped(
-                    DrawableCrossFadeFactory.Builder(300).setCrossFadeEnabled(true).build()
+                    DrawableCrossFadeFactory.Builder(200).setCrossFadeEnabled(true).build()
                 )
             )
-        val mTarget: PreviewTarget = object : PreviewTarget() {
-            private var loaded = false
-
-            override fun onResourceReady(bitmap: Bitmap, transition: Transition<in Bitmap?>?) {
-                if (!loaded) {
-                    loaded = true
-                    val previewView = viewHolder.previewView
-                    val success = transition != null && transition.transition(
-                        bitmap,
-                        BitmapImageViewTarget(previewView)
-                    )
-                    if (!success) previewView.setImageBitmap(bitmap)
-                    preview = bitmap
+            .listener(object : RequestListener<Bitmap> {
+                override fun onLoadFailed(
+                    e: GlideException?,
+                    model: Any?,
+                    target: Target<Bitmap>,
+                    isFirstResource: Boolean
+                ): Boolean {
+                    refreshPreview(element, context) {
+                        // The card may show something else by the time the new url is known
+                        if (viewHolder.boundElement === element) {
+                            loadImagePreview(getPreviewUrl(element), element, viewHolder)
+                        }
+                    }
+                    return false
                 }
 
-                parentFragment?.startPostponedEnterTransition()
-            }
+                override fun onResourceReady(
+                    resource: Bitmap,
+                    model: Any,
+                    target: Target<Bitmap>?,
+                    dataSource: DataSource,
+                    isFirstResource: Boolean
+                ): Boolean = false
+            })
 
-            override fun onLoadStarted(placeHolderDrawable: Drawable?) {
-                viewHolder.previewView.setImageDrawable(placeHolderDrawable)
-
-                parentFragment?.startPostponedEnterTransition()
-            }
-
-            override fun onLoadCleared(placeholder: Drawable?) {
-            }
-
-            override fun onLoadFailed(errorDrawable: Drawable?) {
-                refreshPreview(
-                    element,
-                    context
-                ) { loadImagePreview(getPreviewUrl(element), element, viewHolder) }
-            }
+        if (previewsChange) {
+            // Refresh preview images every 5 minutes
+            request = request.signature(
+                ObjectKey(System.currentTimeMillis() / TimeUnit.MINUTES.toMillis(5))
+            )
         }
 
-        creator.into<PreviewTarget?>(mTarget)
-        targets[viewHolder.targetsKey] = mTarget
+        request.into(viewHolder.previewView)
+        parentFragment?.startPostponedEnterTransition()
     }
 
     private fun animateInsert(position: Int, viewToInsert: View) {
@@ -411,6 +416,9 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
     open val height: String
         get() = "180"
 
+    /** Whether the picture behind a url changes over time, like the thumbnail of a live stream */
+    protected open val previewsChange: Boolean get() = true
+
     @DrawableRes
     abstract fun getPlaceHolder(element: E, context: Context?): Int
 
@@ -432,7 +440,8 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
     abstract class ElementsViewHolder internal constructor(v: View) : RecyclerView.ViewHolder(v) {
         abstract val previewView: ImageView
 
-        abstract val targetsKey: CharSequence
+        /** The element this card currently shows. Cards are reused while scrolling. */
+        var boundElement: Any? = null
 
         abstract val elementWrapper: View
     }

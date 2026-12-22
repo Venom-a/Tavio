@@ -61,21 +61,4 @@
             android:textAppearance="@style/cardSecondaryText"
             tools:text="Game" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/stream_info_follow"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_gravity="center_vertical"
-        android:background="@drawable/bg_button_follow"
-        android:fontFamily="@string/font_roboto_medium"
-        android:gravity="center"
-        android:minWidth="96dp"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
-        android:text="@string/stream_follow"
-        android:textColor="@color/white"
-        android:textSize="15sp"
-        android:visibility="invisible"
-        tools:visibility="visible" />
 </LinearLayout>

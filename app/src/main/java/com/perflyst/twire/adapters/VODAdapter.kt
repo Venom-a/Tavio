@@ -39,10 +39,6 @@ class VODViewHolder(v: View) : ElementsViewHolder(v) {
 
     override val previewView: ImageView get() = vPreviewImage
 
-    override val targetsKey: CharSequence
-        get() =
-            vDisplayName.getText().toString() + vTimeStamp.getText().toString()
-
     override val elementWrapper: View get() = vCard
 }
 

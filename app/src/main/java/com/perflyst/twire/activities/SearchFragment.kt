@@ -45,9 +45,6 @@ import timber.log.Timber
 class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBinding::inflate) {
     var query: String? = null
         private set
-    private lateinit var mStreamsFragment: ResultsFragment<*>
-    private lateinit var mChannelsFragment: ResultsFragment<*>
-    private lateinit var mGamesFragment: ResultsFragment<*>
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         setUpTabs()
@@ -56,10 +53,10 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                 Timber.d("Text changed. Resetting fragments")
                 val newQuery = Utils.safeEncode(s.toString())
-                mChannelsFragment.reset(newQuery)
-                mStreamsFragment.reset(newQuery)
-                mGamesFragment.reset(newQuery)
                 query = newQuery
+                childFragmentManager.fragments
+                    .filterIsInstance<ResultsFragment<*>>()
+                    .forEach { it.reset(newQuery) }
             }
 
             override fun afterTextChanged(s: Editable?) {
@@ -304,18 +301,11 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
     }
 
     private inner class SearchStateAdapter(fa: Fragment) : FragmentStateAdapter(fa) {
-        init {
-            mStreamsFragment = ResultsStreamsFragment.newInstance()
-            mChannelsFragment = ResultsChannelsFragment.newInstance()
-            mGamesFragment = ResultsGamesFragment.newInstance()
-        }
-
         override fun createFragment(position: Int): Fragment {
             return when (position) {
-                POSITION_STREAMS -> mStreamsFragment
-                POSITION_CHANNELS -> mChannelsFragment
-                POSITION_GAMES -> mGamesFragment
-                else -> mStreamsFragment
+                POSITION_CHANNELS -> ResultsChannelsFragment.newInstance()
+                POSITION_GAMES -> ResultsGamesFragment.newInstance()
+                else -> ResultsStreamsFragment.newInstance()
             }
         }
 

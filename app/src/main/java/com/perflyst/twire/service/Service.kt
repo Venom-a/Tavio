@@ -32,7 +32,6 @@ import com.perflyst.twire.misc.SecretKeys
 import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.model.UserInfo
 import com.perflyst.twire.service.Settings.startPage
-import com.perflyst.twire.service.Settings.usersNotToNotifyWhenLive
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -421,24 +420,9 @@ object Service {
     }
 
     /**
-     * Determines whether or not the user is currently following a streamer.
+     * Determines whether or not a followed channel came from the user's Twitch account.
      * This is done by looking in the SQLite database
      */
-    fun isUserFollowingStreamer(streamername: String?, context: Context?): Boolean {
-        val mDbHelper = SubscriptionsDbHelper(context)
-        val db = mDbHelper.readableDatabase
-        val query =
-            "SELECT * FROM ${SubscriptionsDbHelper.TABLE_NAME} WHERE ${SubscriptionsDbHelper.COLUMN_STREAMER_NAME}='$streamername';"
-        var result = false
-        val cursor = db.rawQuery(query, null)
-        if (cursor.count > 0) {
-            result = true
-        }
-        cursor.close()
-        db.close()
-        return result
-    }
-
     fun isUserTwitch(streamerId: String?, context: Context?): Boolean {
         val mDbHelper = SubscriptionsDbHelper(context)
         val db = mDbHelper.readableDatabase
@@ -493,74 +477,6 @@ object Service {
 
     private fun isDbSafe(db: SQLiteDatabase): Boolean {
         return db.isOpen && !db.isReadOnly && !db.isDbLockedByCurrentThread()
-    }
-
-    fun deleteStreamerInfoFromDB(context: Context?, channelInfo: ChannelInfo): Boolean {
-        val mDbHelper = SubscriptionsDbHelper(context)
-        val db = mDbHelper.writableDatabase // Get the data repository in write mode
-
-        var result = false
-        val streamerId = channelInfo.userId
-        if (!isUserTwitch(streamerId, context)) {
-            result = db.delete(
-                SubscriptionsDbHelper.TABLE_NAME,
-                "${SubscriptionsDbHelper.COLUMN_ID} = '$streamerId'",
-                null
-            ) > 0
-
-            if (result) TempStorage.removeLoadedStreamer(channelInfo)
-        }
-
-        db.close()
-
-        return result
-    }
-
-    fun insertStreamerInfoToDB(context: Context?, streamer: ChannelInfo) {
-        val usersNotToNotifyWhenLive: ArrayList<String>? = usersNotToNotifyWhenLive
-        val disableForStreamer =
-            usersNotToNotifyWhenLive != null && usersNotToNotifyWhenLive.contains(streamer.userId)
-
-        // Create a new map of values where column names are the keys
-        val values = ContentValues()
-        values.put(SubscriptionsDbHelper.COLUMN_ID, streamer.userId)
-        values.put(SubscriptionsDbHelper.COLUMN_STREAMER_NAME, streamer.login)
-        values.put(SubscriptionsDbHelper.COLUMN_DISPLAY_NAME, streamer.displayName)
-        values.put(SubscriptionsDbHelper.COLUMN_DESCRIPTION, streamer.streamDescription)
-        values.put(SubscriptionsDbHelper.COLUMN_UNIQUE_VIEWS, 0)
-        values.put(
-            SubscriptionsDbHelper.COLUMN_NOTIFY_WHEN_LIVE,
-            if (disableForStreamer) 0 else 1
-        ) // Enable by default
-        values.put(SubscriptionsDbHelper.COLUMN_IS_TWITCH_FOLLOW, 0)
-
-
-        // Test if the URL strings are null, to make sure we don't call toString on a null.
-        if (streamer.logoURL != null) values.put(
-            SubscriptionsDbHelper.COLUMN_LOGO_URL,
-            streamer.logoURL.toString()
-        )
-
-        if (streamer.videoBannerURL != null) values.put(
-            SubscriptionsDbHelper.COLUMN_VIDEO_BANNER_URL,
-            streamer.videoBannerURL.toString()
-        )
-
-        if (streamer.profileBannerURL != null) values.put(
-            SubscriptionsDbHelper.COLUMN_PROFILE_BANNER_URL,
-            streamer.profileBannerURL.toString()
-        )
-
-
-        streamer.getFollowers({ followers: Int? ->
-            values.put(SubscriptionsDbHelper.COLUMN_FOLLOWERS, followers)
-            val helper = SubscriptionsDbHelper(context)
-            val db = helper.writableDatabase
-            db.insert(SubscriptionsDbHelper.TABLE_NAME, null, values)
-            db.close()
-        }, 0)
-
-        TempStorage.addLoadedStreamer(streamer)
     }
 
     fun clearStreamerInfoDb(context: Context?) {

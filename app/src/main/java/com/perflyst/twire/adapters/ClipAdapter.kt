@@ -36,10 +36,6 @@ class ClipViewHolder(v: View) : ElementsViewHolder(v) {
 
     override val previewView: ImageView get() = vPreviewImage
 
-    override val targetsKey: CharSequence
-        get() =
-            vDisplayName.text.toString() + vTimeStamp.text.toString()
-
     override val elementWrapper: View get() = vCard
 }
 
@@ -130,8 +126,8 @@ class ClipAdapter(recyclerView: AutoSpanRecyclerView, private val fragment: Frag
         val gameAndViewers = context.getString(R.string.vod_views, element.viewCount)
         if (element.gameId.isNotEmpty()) {
             Execute.background({ Service.gameNameCache[element.gameId] }, { name ->
-                if (name.isPresent)
-                    viewHolder.vGame.text = "${viewHolder.vGame.text} - $name"
+                if (name.isPresent && viewHolder.boundElement === element)
+                    viewHolder.vGame.text = "$gameAndViewers - ${name.get()}"
             })
         }
         viewHolder.vTitle.text = element.title

@@ -33,12 +33,13 @@ class MyChannelsFragment : LazyMainFragment<ChannelInfo>() {
 
     override val visualElements: MutableList<ChannelInfo>
         get() {
-            if (TempStorage.hasLoadedStreamers()) {
-                return ArrayList(TempStorage.loadedStreamers)
+            val channels: MutableList<ChannelInfo> = if (TempStorage.hasLoadedStreamers()) {
+                ArrayList(TempStorage.loadedStreamers)
+            } else {
+                ArrayList(GetFollowsFromDB(requireActivity()).call().values)
             }
 
-            val subscriptionsTask = GetFollowsFromDB(requireActivity())
-
-            return ArrayList(subscriptionsTask.call().values)
+            maxElementsToFetch = channels.size
+            return channels
         }
 }

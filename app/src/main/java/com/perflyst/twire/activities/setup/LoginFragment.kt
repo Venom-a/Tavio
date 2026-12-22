@@ -207,7 +207,7 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
         showSuccessAnimation()
         val transitionDelay = 2000
         Handler().postDelayed({
-            if (toTransition) {
+            if (toTransition && isAdded) {
                 showTransitionAnimation()
             }
         }, transitionDelay.toLong())
@@ -238,6 +238,8 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
         mContinueFABContainer.isClickable = false
 
         Handler().postDelayed({
+            if (!isAdded) return@postDelayed
+
             mSnackbar!!
                 .duration(0)
                 .text(R.string.login_user_no_internet)
@@ -265,7 +267,7 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
                 override fun onAnimationEnd(animation: Animation?) {
                     loginWebView.loadUrl(loginUrl)
                     Handler().postDelayed(
-                        { mSnackbar!!.show(requireActivity()) },
+                        { activity?.let { mSnackbar!!.show(it) } },
                         showSnackbarDelay.toLong()
                     )
                 }
@@ -453,7 +455,9 @@ class LoginFragment : SetupBaseFragment<ActivityLoginBinding>(ActivityLoginBindi
                 transitionAnimationWhite = whiteTransitionAnimation
                 isSetup = true
                 isLoggedIn = false
-                navigate(Service.getStartPageClass(requireContext()), single = true, backStack = false)
+                context?.let {
+                    navigate(Service.getStartPageClass(it), single = true, backStack = false)
+                }
             }
 
             override fun onAnimationCancel() {

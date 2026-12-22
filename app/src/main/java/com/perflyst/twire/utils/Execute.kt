@@ -14,6 +14,7 @@ import java.util.concurrent.Executor
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.function.Consumer
+import timber.log.Timber
 
 object Execute {
     private val uiHandler: Executor = ExecutorCompat.create(Handler(Looper.getMainLooper()))
@@ -26,7 +27,13 @@ object Execute {
     }
 
     fun background(runnable: Runnable) {
-        listeningExecutor.execute(runnable)
+        listeningExecutor.execute {
+            try {
+                runnable.run()
+            } catch (e: Exception) {
+                Timber.e(e, "Background task failed")
+            }
+        }
     }
 
     fun <T> background(callable: Callable<T>): ListenableFuture<T> {
@@ -45,7 +52,8 @@ object Execute {
             override fun onFailure(t: Throwable) {
                 if (t is CancellationException) return
 
-                rethrow(t)
+                // Most failures are a refused or dropped request, which must not close the app
+                if (t is Exception) Timber.e(t, "Background task failed") else rethrow(t)
             }
         }, if (isUi) uiHandler else listeningExecutor)
         return future

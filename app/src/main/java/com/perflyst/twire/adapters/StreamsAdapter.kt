@@ -43,8 +43,6 @@ class StreamViewHolder(v: View) : ElementsViewHolder(v) {
 
     override val previewView: ImageView get() = vPreviewImage
 
-    override val targetsKey: CharSequence = vDisplayName.getText()
-
     override val elementWrapper: View get() = vCard
 }
 

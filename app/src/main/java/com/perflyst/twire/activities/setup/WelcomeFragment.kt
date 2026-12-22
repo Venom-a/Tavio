@@ -88,6 +88,8 @@ class WelcomeFragment : SetupBaseFragment<ActivityWelcomeBinding>(ActivityWelcom
         // Start the animations. Make sure the animations that in the correct order,
         // by adding Animation Listeners that start the next animation on animation end.
         Handler().postDelayed({
+            if (!isAdded) return@postDelayed
+
             startLogoContainerAnimations().setAnimationListener(object :
                 AnimationListenerAdapter() {
                 override fun onAnimationStart(animation: Animation?) {

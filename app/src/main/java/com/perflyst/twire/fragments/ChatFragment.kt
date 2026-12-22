@@ -282,6 +282,8 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
                 val getTwitchEmotesTask = GetTwitchEmotesTask(
                     emoteSets
                 ) { twitchEmotes: MutableList<Emote>?, subscriberEmotes: MutableList<Emote>? ->
+                    if (!this.isFragmentActive) return@GetTwitchEmotesTask
+
                     twitchEmotesLoaded(
                         twitchEmotes!!
                     )
@@ -321,8 +323,8 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     }
 
     private fun setupTransition() {
-        if (activity != null) requireActivity().window.returnTransition
-            .addListener(object : Transition.TransitionListener {
+        activity?.window?.returnTransition
+            ?.addListener(object : Transition.TransitionListener {
                 override fun onTransitionEnd(transition: Transition?) {
                     mChatStatusBar.visibility = View.GONE
                     mChatStatus.visibility = View.GONE
@@ -598,7 +600,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     private fun setupEmoteTabs() {
         if (activity == null) return
 
-        val pagerAdapter = EmotesPagerAdapter(requireActivity().supportFragmentManager)
+        val pagerAdapter = EmotesPagerAdapter(childFragmentManager)
 
         for (i in 0..<mEmoteTabs.tabCount) {
             val tab = mEmoteTabs.getTabAt(i)
@@ -922,7 +924,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         view.performHapticFeedback(vibrationFeedback)
 
         if (clickedEmote != null) {
-            val startPosition = mSendText.selectionStart
+            val startPosition = mSendText.selectionStart.coerceAtLeast(0)
             var emoteKeyword = clickedEmote.keyword
 
             if (startPosition != 0 && this.sendText[startPosition - 1] != ' ') {
@@ -978,7 +980,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     }
 
     private fun insertSendText(message: String?) {
-        val insertPosition = mSendText.selectionStart
+        val insertPosition = mSendText.selectionStart.coerceAtLeast(0)
         val textBefore = this.sendText.toString().substring(0, insertPosition)
         val textAfter = this.sendText.toString().substring(insertPosition)
 
@@ -1073,7 +1075,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
 
             private val emoteClickListener: View.OnClickListener = View.OnClickListener { view ->
                 val itemPosition = mEmoteRecyclerView.getChildLayoutPosition(view)
-                val emoteClicked = emotes[itemPosition]
+                val emoteClicked = emotes.getOrNull(itemPosition) ?: return@OnClickListener
 
                 if (callback != null) {
                     callback!!.onEmoteClicked(emoteClicked, view)
@@ -1083,7 +1085,8 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
             private val emoteLongClickListener: OnLongClickListener =
                 OnLongClickListener { view ->
                     val itemPosition = mEmoteRecyclerView.getChildLayoutPosition(view)
-                    val emoteClicked = emotes[itemPosition]
+                    val emoteClicked =
+                        emotes.getOrNull(itemPosition) ?: return@OnLongClickListener false
 
                     Toast.makeText(context, emoteClicked.keyword, Toast.LENGTH_SHORT).show()
                     false
