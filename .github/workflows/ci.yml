@@ -2,18 +2,6 @@ name: CI
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - "master"
-    paths:
-      - "app/**"
-      - ".github/workflows/**"
-  pull_request:
-    branches:
-      - "master"
-    paths:
-      - "app/**"
-      - ".github/workflows/**"
 
 jobs:
   build:

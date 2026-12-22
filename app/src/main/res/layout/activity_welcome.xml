@@ -19,14 +19,13 @@
             android:layout_width="@dimen/welcome_icon_size"
             android:layout_height="@dimen/welcome_icon_size"
             android:layout_gravity="center"
-            android:src="@drawable/ic_logo_large" />
+            android:src="@drawable/ic_logo" />
 
         <View
             android:id="@+id/welcome_icon_center"
             android:layout_width="@dimen/welcome_icon_center_size"
             android:layout_height="@dimen/welcome_icon_center_size"
-            android:layout_gravity="center"
-            android:background="@drawable/circle_for_welcome" />
+            android:layout_gravity="center" />
 
     </FrameLayout>
 

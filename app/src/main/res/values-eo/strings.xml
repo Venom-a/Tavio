@@ -64,11 +64,11 @@
     <string name="chat_status_connected">Preta por babili</string>
     <string name="my_streams_cell_current_viewers">%,d spektantoj</string>
     <string name="welcome_text_line_one">Bonvenon al</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="login_user_no_internet_action">REPROVI</string>
     <string name="login_user_cancel_action">BONE</string>
     <string name="login_text_line_two">Unue, salutu Twitch.</string>
-    <string name="login_user_cancel">Vi devas saluti por uzi Twire…</string>
+    <string name="login_user_cancel">Vi devas saluti por uzi Tavio…</string>
     <string name="skip_text">PRETERPASI</string>
     <string name="login_invalid_token_text_line_one">Bedaŭrinde, vi</string>
     <string name="settings_general_name">Ĝenerala</string>
@@ -77,7 +77,7 @@
     <string name="chat_message_option_block">Bloki</string>
     <string name="stream_external_play_using">Spekti per…</string>
     <string name="chat_message_option_mention">Mencii</string>
-    <string name="router_activity_label">Spekti per Twire</string>
+    <string name="router_activity_label">Spekti per Tavio</string>
     <string name="router_error_dialog_title">Eraro pri URI</string>
     <string name="router_unknown_error">Okazis nekonata eraro.</string>
     <string name="tip_navigate">Alklaku por navigi</string>

@@ -46,6 +46,10 @@
         <item name="secondaryTextColor">@color/black_text_secondary</item>
         <item name="disabledTextColor">@color/black_text_disabled</item>
         <item name="backgroundColor">@color/white</item>
+        <item name="accentTextColor">?attr/colorAccent</item>
+        <item name="accentOnPrimaryColor">?attr/colorAccent</item>
+        <item name="chipBackgroundColor">@color/grey_300</item>
+        <item name="bottomNavBackgroundColor">?attr/backgroundColor</item>
 
         <!-- Search Activity -->
         <item name="searchActivityCardColor">?attr/mainCardBackgroundColor</item>
@@ -86,10 +90,67 @@
     </style>
 
     <style name="StartUpTheme" parent="WhiteBackgroundTheme">
-        <item name="colorPrimary">@color/grey_500</item>
-        <item name="colorPrimaryDark">@color/grey_500</item>
-        <item name="colorAccent">@color/accentColorBlueTheme</item>
-        <item name="android:colorActivatedHighlight">@color/accentColorBlueTheme</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primaryDark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:colorActivatedHighlight">@color/accent</item>
+        <item name="android:windowBackground">@color/ink_950</item>
+    </style>
+
+    <style name="VioletDarkTheme" parent="WhiteBackgroundTheme">
+        <item name="colorPrimary">@color/ink_950</item>
+        <item name="colorPrimaryDark">@color/ink_950</item>
+        <item name="colorAccent">@color/violet_500</item>
+        <item name="android:colorActivatedHighlight">@color/violet_500</item>
+        <item name="accentTextColor">@color/violet_400</item>
+        <item name="accentOnPrimaryColor">@color/violet_400</item>
+        <item name="android:colorBackground">@color/ink_950</item>
+        <item name="android:windowBackground">@color/ink_950</item>
+        <item name="dividerColor">@color/white_dividers</item>
+        <item name="textColor">@color/ink_100</item>
+        <item name="secondaryTextColor">@color/ink_300</item>
+        <item name="disabledTextColor">@color/white_text_disabled</item>
+        <item name="backgroundColor">@color/ink_900</item>
+        <item name="searchActivityUpIconColor">@color/ink_300</item>
+        <item name="mainActivityIconColor">@color/violet_400</item>
+        <item name="mainActivityIconTextColor">@color/ink_100</item>
+        <item name="navigationDrawerIconTint">@color/ink_300</item>
+        <item name="navigationDrawerRippleColor">@color/ink_700</item>
+        <item name="navigationDrawerHighlighted">@color/ink_800</item>
+        <item name="chatInputBackgroundColor">@color/ink_950</item>
+        <item name="chatInputHintColor">@color/ink_300</item>
+        <item name="chatSendIconColor">@color/violet_400</item>
+        <item name="chatSendRippleColor">@color/ink_700</item>
+        <item name="chatRoomstateIconColor">?attr/secondaryTextColor</item>
+        <item name="chatStatusBarColor">@color/ink_950</item>
+        <item name="chatStatusBarTextColor">?attr/secondaryTextColor</item>
+        <item name="chatBackgroundColor">@color/ink_950</item>
+        <item name="mainCardBackgroundColor">@color/ink_950</item>
+        <item name="searchActivityCardColor">@color/ink_800</item>
+        <item name="chipBackgroundColor">@color/ink_800</item>
+        <item name="bottomNavBackgroundColor">@color/ink_950</item>
+    </style>
+
+    <style name="VioletLightTheme" parent="WhiteBackgroundTheme">
+        <item name="colorPrimary">@color/violet_500</item>
+        <item name="colorPrimaryDark">@color/violet_600</item>
+        <item name="colorAccent">@color/violet_500</item>
+        <item name="android:colorActivatedHighlight">@color/violet_500</item>
+        <item name="accentTextColor">@color/violet_600</item>
+        <item name="accentOnPrimaryColor">@color/white</item>
+        <item name="android:colorBackground">@color/ink_50</item>
+        <item name="textColor">@color/ink_950</item>
+        <item name="secondaryTextColor">@color/ink_500</item>
+        <item name="navigationDrawerIconTint">@color/ink_500</item>
+        <item name="navigationDrawerHighlighted">#e9e0fb</item>
+        <item name="chatInputHintColor">@color/ink_500</item>
+        <item name="chatSendIconColor">@color/violet_600</item>
+        <item name="chatStatusBarColor">#e5e5ea</item>
+        <item name="chatStatusBarTextColor">@color/ink_950</item>
+        <item name="chatBackgroundColor">@color/white</item>
+        <item name="mainCardBackgroundColor">@color/ink_50</item>
+        <item name="searchActivityCardColor">@color/white</item>
+        <item name="chipBackgroundColor">#e5e5ea</item>
     </style>
 
     <style name="BlueTheme" parent="WhiteBackgroundTheme">
@@ -139,6 +200,7 @@
         <item name="chatStatusBarColor">@color/black</item>
         <item name="chatStatusBarTextColor">?attr/secondaryTextColor</item>
         <item name="chatBackgroundColor">@color/grey_900</item>
+        <item name="chipBackgroundColor">@color/grey_800</item>
     </style>
 
     <style name="TrueNightTheme" parent="NightTheme">
@@ -158,13 +220,58 @@
     <style name="DeepLinkTheme" parent="AppTheme.Base.Translucent"></style>
 
     <style name="cardPrimaryText" parent="text_title_light">
+        <item name="android:fontFamily">@string/font_roboto_medium</item>
+        <item name="android:textSize">@dimen/font_card_title_size</item>
         <item name="android:textColor">?attr/cardTextColor</item>
         <item name="android:ellipsize">end</item>
     </style>
 
     <style name="cardSecondaryText" parent="text_body_light">
-        <item name="android:textColor">?attr/cardTextColor</item>
+        <item name="android:fontFamily">@string/font_roboto_regular</item>
+        <item name="android:textSize">@dimen/font_card_body_size</item>
+        <item name="android:textColor">?attr/secondaryTextColor</item>
         <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Small label on top of a thumbnail (LIVE, uptime, VOD length) -->
+    <style name="cardBadgeText">
+        <item name="android:fontFamily">@string/font_roboto_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- Header tabs and page titles on the main screens -->
+    <style name="text_main_header">
+        <item name="android:fontFamily">@string/font_roboto_medium</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">?attr/mainActivityIconTextColor</item>
+    </style>
+
+    <style name="bottom_nav_item">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/bottom_nav_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="bottom_nav_icon">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="bottom_nav_label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:fontFamily">@string/font_roboto_medium</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/textColor</item>
     </style>
 
     <style name="ripple_settings">
@@ -319,7 +426,7 @@
     </style>
 
     <style name="settings_header_text_style" parent="sub_text_settings">
-        <item name="android:textColor">?attr/colorAccent</item>
+        <item name="android:textColor">?attr/accentTextColor</item>
 
     </style>
 

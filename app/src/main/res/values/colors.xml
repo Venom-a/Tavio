@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="primary" type="color">@color/blue_500</item>
-    <item name="primaryDark" type="color">@color/blue_700</item>
-    <item name="accent" type="color">@color/amber_800</item>
+    <item name="primary" type="color">@color/violet_500</item>
+    <item name="primaryDark" type="color">@color/violet_600</item>
+    <item name="accent" type="color">@color/violet_500</item>
 
     <item name="primaryColorBlueTheme" type="color">@color/blue_500</item>
     <item name="primaryDarkColorBlueTheme" type="color">@color/blue_700</item>
@@ -31,6 +31,23 @@
     <item name="colorSetupSecond" type="color">#FFFFFF</item>
     <item name="spinnerSelected" type="color">@color/grey_300</item>
     <item name="colorPreviewBackground" type="color">@color/grey_700</item>
+
+    <!-- Brand palette, used by the Violet themes and the setup screens -->
+    <color name="violet_300">#bf94ff</color>
+    <color name="violet_400">#a970ff</color>
+    <color name="violet_500">#9147ff</color>
+    <color name="violet_600">#772ce8</color>
+    <color name="ink_950">#0e0e10</color>
+    <color name="ink_900">#18181b</color>
+    <color name="ink_850">#1f1f23</color>
+    <color name="ink_800">#26262c</color>
+    <color name="ink_700">#3a3a44</color>
+    <color name="ink_300">#adadb8</color>
+    <color name="ink_100">#efeff1</color>
+    <color name="ink_50">#f7f7f8</color>
+    <color name="ink_500">#53535f</color>
+    <color name="live_red">#d60400</color>
+    <color name="badge_scrim">#b3000000</color>
 
     <color name="red_50">#ffebee</color>
     <color name="red_100">#ffcdd2</color>

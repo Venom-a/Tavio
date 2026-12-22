@@ -9,6 +9,13 @@
     <attr name="secondaryTextColor" format="color" />
     <attr name="disabledTextColor" format="color" />
     <attr name="backgroundColor" format="color" />
+    <!-- Accent shade that stays readable as text on the background -->
+    <attr name="accentTextColor" format="color" />
+    <!-- Accent shade that stays visible on top of colorPrimary(Dark) -->
+    <attr name="accentOnPrimaryColor" format="color" />
+    <!-- Neutral fill for tags, the chat box and secondary buttons -->
+    <attr name="chipBackgroundColor" format="color" />
+    <attr name="bottomNavBackgroundColor" format="color" />
 
     <!-- ============== -->
     <!--     Stream     -->

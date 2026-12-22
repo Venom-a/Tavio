@@ -9,6 +9,7 @@ import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.model.Game
 import com.perflyst.twire.model.StreamInfo
 import com.perflyst.twire.service.Settings.generalFilterTopStreamsByLanguage
+import com.perflyst.twire.tasks.withAvatars
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.AutoSpanBehaviour
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.StreamAutoSpanBehaviour
@@ -54,6 +55,6 @@ class GameFragment : LazyMainFragment<StreamInfo>() {
                 null
             ).execute()
             cursor = response.pagination.cursor
-            return response.streams.map(::StreamInfo).toMutableList()
+            return response.streams.map(::StreamInfo).withAvatars()
         }
 }

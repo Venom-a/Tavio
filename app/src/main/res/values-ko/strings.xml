@@ -79,15 +79,15 @@
     <string name="card_style_minimal">접힘</string>
     <string name="card_style_normal">보통</string>
     <string name="card_size_normal">보통</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="welcome_text_line_one">환영합니다</string>
-    <string name="title_activity_welcome">Twire 설정</string>
+    <string name="title_activity_welcome">Tavio 설정</string>
     <string name="login_text_line_two">먼저, Twitch에 로그인하세요.</string>
     <string name="login_text_line_one">준비를 마쳐봅시다!</string>
     <string name="login_user_cancel_action">확인</string>
     <string name="login_user_no_internet_action">다시 시도</string>
     <string name="login_on_success_message">%s님, 안녕하세요</string>
-    <string name="login_user_no_internet">Twire 설정을 완료하려면 인터넷에 연결되어야 합니다.</string>
+    <string name="login_user_no_internet">Tavio 설정을 완료하려면 인터넷에 연결되어야 합니다.</string>
     <string name="login_invalid_token_text_line_one">로그인을</string>
     <string name="login_invalid_token_text_line_two">다시 하셔야 합니다</string>
     <string name="settings_general_image_proxy_url_example">프록시 예시: https://external-content.duckduckgo.com/iu/\?u=</string>
@@ -107,7 +107,7 @@
     <string name="gen_open_changelog">변경 내역 열기</string>
     <string name="appearance_game_size_title">게임 크기</string>
     <string name="changelog_show_after_update">업데이트 후 변경 내역 표시</string>
-    <string name="router_activity_label">Twire로 재생</string>
+    <string name="router_activity_label">Tavio로 재생</string>
     <string name="router_unknown_error">알 수 없는 오류가 발생했습니다.</string>
     <string name="gen_twitch_follows">모든 팔로우 지우기</string>
     <string name="gen_export_database">모든 팔로우 내보내기</string>
@@ -129,7 +129,7 @@
     <string name="appearance_streams_style_title">스트리밍 스타일</string>
     <string name="mute">음소거</string>
     <string name="no_server_response_message">이런, Twitch 서버가 응답하지 않는 것 같습니다. 새로고침할까요\?</string>
-    <string name="login_user_cancel">Twire를 이용하려면 로그인해야 합니다…</string>
+    <string name="login_user_cancel">Tavio를 이용하려면 로그인해야 합니다…</string>
     <string name="my_streams_cell_current_viewers">%,d명 시청 중</string>
     <string name="gen_import_database">팔로우 가져오기</string>
     <string name="settings_chat_name">Twitch 채팅</string>
@@ -193,7 +193,7 @@
     <string name="settings_general_name">일반</string>
     <string name="settings_general_name_summary">Twitch 계정, 시작 페이지</string>
     <string name="gen_local_follows_header">로컬 팔로우</string>
-    <string name="gen_local_follows_summary">Twire에서 팔로우한 사용자가 여기에만 저장되고 Twitch에 반영되지 않습니다.</string>
+    <string name="gen_local_follows_summary">Tavio에서 팔로우한 사용자가 여기에만 저장되고 Twitch에 반영되지 않습니다.</string>
     <string name="gen_wipe_summary">Twitch에서 한 팔로우를 모두 지우지는 않습니다.</string>
     <string name="gen_export_summary">로컬 및 Twitch 팔로우를 포함해 내보냅니다.</string>
     <string name="gen_import_summary">Twitch에 팔로우를 반영하지는 않습니다.</string>

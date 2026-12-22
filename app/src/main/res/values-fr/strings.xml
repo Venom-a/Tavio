@@ -91,15 +91,15 @@
     <!-- Online Streams Status -->
     <!-- OnlineStreamCardAdapter-->
     <!-- Welcome Activity -->
-    <string name="title_activity_welcome">Configuration de Twire</string>
+    <string name="title_activity_welcome">Configuration de Tavio</string>
     <string name="welcome_text_line_one">Bienvenue sur</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <!-- Login Activity-->
     <string name="login_text_line_one">Allons-y !</string>
     <string name="login_text_line_two">Tout d\'abord, connectez-vous à Twitch.</string>
-    <string name="login_user_cancel">Vous devez vous connecter pour utiliser Twire…</string>
+    <string name="login_user_cancel">Vous devez vous connecter pour utiliser Tavio…</string>
     <string name="login_user_cancel_action">COMPRIS</string>
-    <string name="login_user_no_internet">Vous aurez besoin d\'une connexion internet pour configurer Twire.</string>
+    <string name="login_user_no_internet">Vous aurez besoin d\'une connexion internet pour configurer Tavio.</string>
     <string name="login_user_no_internet_action">NOUVEL ESSAI</string>
     <string name="login_on_success_message">Bonjour %s</string>
     <!-- Notification Activity -->
@@ -190,7 +190,7 @@
     <string name="router_vod_error">Impossible de charger la VàD.</string>
     <string name="router_error_dialog_title">Erreur d\'URL</string>
     <string name="router_unknown_error">Une erreur inconnue s’est produite.</string>
-    <string name="router_activity_label">Lire avec Twire</string>
+    <string name="router_activity_label">Lire avec Tavio</string>
     <string name="gen_open_changelog">Ouvrir le journal des modifications</string>
     <string name="stream_backward">Reculer de 10 secondes</string>
     <string name="stream_forward">Avancer de 10 secondes</string>
@@ -232,7 +232,7 @@
     <string name="retry">Réessayer</string>
     <string name="mute">Muet</string>
     <string name="gen_export_summary">Les exports contiennent les chaînes enregistrées localement et celles sur Twitch.</string>
-    <string name="gen_local_follows_summary">Les utilisateurs suivis sur Twire sont enregistrés localement et ne seront pas envoyés sur Twitch.</string>
+    <string name="gen_local_follows_summary">Les utilisateurs suivis sur Tavio sont enregistrés localement et ne seront pas envoyés sur Twitch.</string>
     <string name="gen_local_follows_header">Suivis locaux</string>
     <string name="gen_import_summary">Cela n\'ajoutera pas de suivi sur Twitch.</string>
     <string name="gen_wipe_summary">Cela n\'effacera pas vos chaînes suivis sur Twitch.</string>

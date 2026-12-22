@@ -8,7 +8,7 @@
     <string name="settings_general_name_summary">Twitch-konto, startsida</string>
     <string name="confirm_text_line_two">Vi behöver bara hämta vad du följer från Twitch.</string>
     <string name="login_user_cancel_action">FÖRSTÅR</string>
-    <string name="login_user_cancel">Du behöver dock logga in för att använda Twire…</string>
+    <string name="login_user_cancel">Du behöver dock logga in för att använda Tavio…</string>
     <string name="chat_status_connected">Redo att chatta</string>
     <string name="stream_sleep_timer_started_minutes_only">Sovtimern startade. Strömmen kommer att vara pausad i %d minuter.</string>
     <string name="stream_sleep_timer_started">Sovtimern startade. Strömmen kommer att vara pausad i %1$d timmar och %2$d minuter.</string>
@@ -99,7 +99,7 @@
     <string name="done">KLAR</string>
     <string name="login_user_no_internet_action">FÖRSÖK IGEN</string>
     <string name="login_text_line_two">Logga först in på Twitch.</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="welcome_text_line_one">Välkommen till</string>
     <string name="stream_playback_failed">Lyckades inte spela upp strömmen. Försök med en annan kvalitet.</string>
     <string name="error_external_playback_failed">Lyckades inte skicka URL till extern spelare</string>
@@ -125,10 +125,10 @@
     <string name="gen_dialog_login_or_out_content">Vill du logga in på ett annat konto eller logga ut som %s\?</string>
     <string name="settings_stream_player_name">Strömspelare</string>
     <string name="confirm_text_line_one">Häng kvar!</string>
-    <string name="login_user_no_internet">Du kommer behöva en internetanslutning för att konfigurera Twire.</string>
+    <string name="login_user_no_internet">Du kommer behöva en internetanslutning för att konfigurera Tavio.</string>
     <string name="login_text_line_one">Nu fixar vi dina inställningar!</string>
     <string name="router_unknown_error">Ett okänt fel uppstod.</string>
-    <string name="router_activity_label">Spela med Twire</string>
+    <string name="router_activity_label">Spela med Tavio</string>
     <string name="navigation_drawer_top_games_title">Toppspel</string>
     <string name="search_hint">Sök</string>
     <string name="gen_twitch_name">Twitch användarnamn</string>
@@ -141,7 +141,7 @@
     <string name="disabled">Inaktiverad</string>
     <string name="enabled">Aktiverad</string>
     <string name="no_server_response_message">Hoppsan, Twitchs servrar verkar inte svara. Förnya anslutningen\?</string>
-    <string name="title_activity_welcome">Twire-inställningar</string>
+    <string name="title_activity_welcome">Tavio-inställningar</string>
     <string name="appearance_streams_size_title">Strömstorlek</string>
     <string name="chat_message_option_mention">Omnämn</string>
     <string name="chat_message_option_duplicate">Duplicera meddelande</string>
@@ -197,7 +197,7 @@
     <string name="gen_toast_export_database">Exporterade %1$x följare</string>
     <string name="gen_export_summary">Exporten inkluderar lokala och Twitch följare.</string>
     <string name="appearance_streamer_style_title">Strömmarstil</string>
-    <string name="gen_local_follows_summary">Användare som följs i Twire lagras lokalt och skickas inte till Twitch.</string>
+    <string name="gen_local_follows_summary">Användare som följs i Tavio lagras lokalt och skickas inte till Twitch.</string>
     <string name="streamerInfo_chat_tab">Chatt</string>
     <string name="chat_enable_emote_seventv">Aktivera 7TV Emotes</string>
     <string name="player_proxy">Ström proxy</string>

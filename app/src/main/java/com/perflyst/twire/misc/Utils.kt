@@ -57,6 +57,15 @@ object Utils {
     }
 
     /**
+     * Shortens a number the way viewer counts are usually shown, for example 9.1K or 1.2M.
+     */
+    fun compactNumber(number: Int): String = when {
+        number >= 1_000_000 -> String.format(Locale.getDefault(), "%.1fM", number / 1_000_000.0)
+        number >= 1_000 -> String.format(Locale.getDefault(), "%.1fK", number / 1_000.0)
+        else -> number.toString()
+    }
+
+    /**
      * Sets the text of a [TextView] to a locale aware percent.
      *
      * @param textView The [TextView] to set.

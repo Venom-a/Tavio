@@ -91,15 +91,15 @@
     <!-- Online Streams Status -->
     <!-- OnlineStreamCardAdapter-->
     <!-- Welcome Activity -->
-    <string name="title_activity_welcome">Twire-Einrichtung</string>
+    <string name="title_activity_welcome">Tavio-Einrichtung</string>
     <string name="welcome_text_line_one">Willkommen bei</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <!-- Login Activity-->
     <string name="login_text_line_one">Lass uns dich einrichten!</string>
     <string name="login_text_line_two">Melde dich zuerst bei Twitch an.</string>
-    <string name="login_user_cancel">Du solltest dich jedoch anmelden, um Twire nutzen zu können…</string>
+    <string name="login_user_cancel">Du solltest dich jedoch anmelden, um Tavio nutzen zu können…</string>
     <string name="login_user_cancel_action">VERSTANDEN</string>
-    <string name="login_user_no_internet">Du benötigst eine Internetverbindung, um Twire einzurichten.</string>
+    <string name="login_user_no_internet">Du benötigst eine Internetverbindung, um Tavio einzurichten.</string>
     <string name="login_user_no_internet_action">WIEDERHOLEN</string>
     <string name="login_on_success_message">Hallo %s</string>
     <!-- Notification Activity -->
@@ -190,7 +190,7 @@
     <string name="router_vod_error">Fehler beim Laden des VoD.</string>
     <string name="router_error_dialog_title">URL-Fehler</string>
     <string name="router_unknown_error">Ein unbekannter Fehler ist aufgetreten.</string>
-    <string name="router_activity_label">Mit Twire abspielen</string>
+    <string name="router_activity_label">Mit Tavio abspielen</string>
     <string name="gen_open_changelog">Änderungsprotokoll anzeigen</string>
     <string name="gen_language_filter">Top Streams nach Sprache filtern</string>
     <string name="stream_forward">10 Sekunden vorwärts</string>
@@ -231,7 +231,7 @@
     <string name="gen_toast_import_database">%1$x Folgende importiert</string>
     <string name="mute">Stumm</string>
     <string name="retry">Erneut versuchen</string>
-    <string name="gen_local_follows_summary">Gefolgte Nutzer auf Twire werden lokal gespeichert und nicht an Twitch gesendet.</string>
+    <string name="gen_local_follows_summary">Gefolgte Nutzer auf Tavio werden lokal gespeichert und nicht an Twitch gesendet.</string>
     <string name="gen_wipe_summary">Dies wird die Follower auf Twitch nicht entfernen.</string>
     <string name="gen_export_summary">Exporte beinhalten lokale und Twitch Follower.</string>
     <string name="gen_import_summary">Dies wird keine Follower auf Twitch hinzufügen.</string>

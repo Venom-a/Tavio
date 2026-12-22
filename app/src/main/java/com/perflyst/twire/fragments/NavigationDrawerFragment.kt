@@ -145,10 +145,12 @@ class NavigationDrawerFragment :
             }
         }
 
+        // The drawer is opened from the bottom navigation bar instead of a burger icon
+        mDrawerToggle.isDrawerIndicatorEnabled = false
+
         // set the listener on the nav drawer
         mDrawerLayout.addDrawerListener(mDrawerToggle)
 
-        // This simple method gives us the burger icon for the toolbar
         mDrawerLayout.post { mDrawerToggle.syncState() }
     }
 

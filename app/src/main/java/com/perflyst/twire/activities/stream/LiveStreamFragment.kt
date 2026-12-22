@@ -2,19 +2,34 @@ package com.perflyst.twire.activities.stream
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.transition.Fade
+import androidx.transition.Slide
+import com.bumptech.glide.Glide
 import com.perflyst.twire.R
+import com.perflyst.twire.activities.ChannelFragment
 import com.perflyst.twire.adapters.MentionAdapter
 import com.perflyst.twire.adapters.MentionAdapter.MentionAdapterDelegate
 import com.perflyst.twire.databinding.ActivityStreamBinding
+import com.perflyst.twire.misc.FollowHandler
 import com.perflyst.twire.misc.Utils
+import com.perflyst.twire.misc.navigate
+import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.model.StreamInfo
 import com.perflyst.twire.model.UserInfo
+import com.perflyst.twire.service.Service
+import com.perflyst.twire.utils.Execute
 import timber.log.Timber
 
 /**
@@ -24,6 +39,8 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
     private lateinit var mMentionRecyclerView: RecyclerView
     private lateinit var mMentionAdapter: MentionAdapter
     private lateinit var mMentionContainer: View
+    private val streamInfoVisibilityListener =
+        OnGlobalLayoutListener { updateStreamInfoVisibility() }
 
     override val videoContainerResource: Int get() = R.id.video_fragment_container
 
@@ -61,6 +78,109 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
         mMentionContainer.visibility = View.GONE
         mMentionRecyclerView = binding.mentionRecyclerview
         setupMentionSuggestionRecyclerView()
+
+        setupStreamInfo()
+        view.viewTreeObserver.addOnGlobalLayoutListener(streamInfoVisibilityListener)
+    }
+
+    override fun onDestroyView() {
+        requireView().viewTreeObserver.removeOnGlobalLayoutListener(streamInfoVisibilityListener)
+        super.onDestroyView()
+    }
+
+    override fun updateOrientation() {
+        super.updateOrientation()
+        updateStreamInfoVisibility()
+    }
+
+    /**
+     * The info bar is only shown in portrait, and makes room for the chat while the user is typing
+     */
+    private fun updateStreamInfoVisibility() {
+        val root = view ?: return
+        val isPortrait =
+            resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+        val isTyping = ViewCompat.getRootWindowInsets(root)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        val shouldShow = isPortrait && !isTyping
+
+        val streamInfo = binding.streamInfo.root
+        if (streamInfo.isVisible != shouldShow) streamInfo.isVisible = shouldShow
+    }
+
+    /**
+     * Fills the bar between the player and the chat with who is streaming and what they are playing
+     */
+    private fun setupStreamInfo() {
+        val args = requireArguments()
+        val userInfo =
+            args.getParcelable<UserInfo?>(getString(R.string.intent_key_streamer_info)) ?: return
+        val title = args.getString(getString(R.string.stream_fragment_title))
+        val game = args.getString(getString(R.string.intent_key_stream_game))
+
+        val streamInfo = binding.streamInfo
+        streamInfo.streamInfoName.text = userInfo.displayName
+        streamInfo.streamInfoTitle.text = title
+        streamInfo.streamInfoTitle.isVisible = !title.isNullOrBlank()
+        streamInfo.streamInfoGame.text = game
+        streamInfo.streamInfoGame.isVisible = !game.isNullOrBlank()
+
+        streamInfo.root.setOnClickListener {
+            val channelArgs = Bundle()
+            channelArgs.putParcelable(getString(R.string.channel_info_intent_object), userInfo)
+            navigate(
+                ChannelFragment::class.java,
+                channelArgs,
+                enterAnim = Slide(),
+                exitAnim = Fade()
+            )
+        }
+
+        Execute.background({
+            try {
+                Service.getStreamerInfoFromUserId(userInfo.userId)
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to fetch the streamer's info")
+                null
+            }
+        }, { channelInfo: ChannelInfo? ->
+            // The user may have left the stream in the meantime
+            if (channelInfo == null || view == null) return@background
+
+            Glide.with(this)
+                .load(channelInfo.logoURL?.toString())
+                .placeholder(R.drawable.ic_profile_template_300p)
+                .into(streamInfo.streamInfoAvatar)
+            setupFollowButton(streamInfo.streamInfoFollow, channelInfo)
+        })
+    }
+
+    private fun setupFollowButton(button: TextView, channelInfo: ChannelInfo) {
+        button.visibility = View.VISIBLE
+        val followHandler = FollowHandler(channelInfo, requireContext()) {
+            button.visibility = View.GONE
+        }
+        updateFollowButton(button, followHandler.isStreamerFollowed())
+
+        button.setOnClickListener {
+            val isFollowed = followHandler.isStreamerFollowed()
+            if (isFollowed) followHandler.unfollowStreamer() else followHandler.followStreamer()
+            updateFollowButton(button, !isFollowed)
+        }
+    }
+
+    private fun updateFollowButton(button: TextView, isFollowed: Boolean) {
+        button.setText(if (isFollowed) R.string.stream_following else R.string.stream_follow)
+        button.setBackgroundResource(
+            if (isFollowed) R.drawable.bg_button_following else R.drawable.bg_button_follow
+        )
+        button.setTextColor(
+            if (isFollowed) Service.getColorAttribute(
+                R.attr.textColor,
+                R.color.black_text,
+                requireContext()
+            ) else ContextCompat.getColor(requireContext(), R.color.white)
+        )
     }
 
     override fun onStop() {
@@ -154,6 +274,10 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
             liveStreamIntent.putExtra(
                 context.getString(R.string.stream_fragment_title),
                 stream.title
+            )
+            liveStreamIntent.putExtra(
+                context.getString(R.string.intent_key_stream_game),
+                stream.game
             )
             return liveStreamIntent
         }

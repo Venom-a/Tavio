@@ -178,7 +178,7 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
     val mainContentLayout: View?
         get() = view?.findViewById(R.id.main_content)
 
-    fun updateOrientation() {
+    open fun updateOrientation() {
         val landscape =
             resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 

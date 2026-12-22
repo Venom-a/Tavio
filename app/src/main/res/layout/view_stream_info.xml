@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/backgroundColor"
+    android:baselineAligned="false"
+    android:gravity="top"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <androidx.constraintlayout.utils.widget.ImageFilterView
+        android:id="@+id/stream_info_avatar"
+        android:layout_width="@dimen/stream_info_avatar_size"
+        android:layout_height="@dimen/stream_info_avatar_size"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_profile_template_300p"
+        app:roundPercent="1" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/stream_info_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/cardPrimaryText"
+            android:textSize="17sp"
+            tools:text="Name" />
+
+        <TextView
+            android:id="@+id/stream_info_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/cardSecondaryText"
+            android:textColor="?attr/textColor"
+            android:textSize="14sp"
+            tools:text="Stream title" />
+
+        <TextView
+            android:id="@+id/stream_info_game"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/cardSecondaryText"
+            tools:text="Game" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/stream_info_follow"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/bg_button_follow"
+        android:fontFamily="@string/font_roboto_medium"
+        android:gravity="center"
+        android:minWidth="96dp"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:text="@string/stream_follow"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        android:visibility="invisible"
+        tools:visibility="visible" />
+</LinearLayout>

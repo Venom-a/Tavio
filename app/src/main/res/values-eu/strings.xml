@@ -3,7 +3,7 @@
     <string name="gen_tips_have_been_reset">Tutoriala hasieratu duzu</string>
     <string name="settings_stream_player_name">Zuzenekoen erreproduzigailua</string>
     <string name="login_text_line_one">Has gaitezen ba!</string>
-    <string name="title_activity_welcome">Twire-ren hasierako konfigurazioa</string>
+    <string name="title_activity_welcome">Tavio-ren hasierako konfigurazioa</string>
     <string name="error_external_playback_failed">Errorea gertatu da URLa kanpoko erreproduzitzailera bidaltzean</string>
     <string name="stream_seek_dialog_title">Bilatu hau</string>
     <string name="stream_sleep_timer_title">Tenporizadorea</string>
@@ -29,7 +29,7 @@
     <string name="appearance_streamer_size_title">Kanalen tamaina</string>
     <string name="appearance_streams_size_title">Zuzenekoen tamaina</string>
     <string name="router_nonexistent_user">Ez dago erabiltzaile hori.</string>
-    <string name="router_activity_label">Erreproduzitu Twire erabilita</string>
+    <string name="router_activity_label">Erreproduzitu Tavio erabilita</string>
     <string name="stream_external_play_using">Erreproduzitu honakoa erabilita…</string>
     <string name="chat_message_option_mention">Aipamena</string>
     <string name="navigation_drawer_logged_in_textview">%s kontuarekin saioa hasita</string>
@@ -86,11 +86,11 @@
     <string name="settings_general_name">Orokorra</string>
     <string name="login_on_success_message">Kaixo %s</string>
     <string name="login_user_no_internet_action">SAIATU BERRIRO</string>
-    <string name="login_user_no_internet">Interneteko konexioa behar duzu Twire erabiltzeko.</string>
+    <string name="login_user_no_internet">Interneteko konexioa behar duzu Tavio erabiltzeko.</string>
     <string name="login_user_cancel_action">ULERTZEN DUT</string>
-    <string name="login_user_cancel">Twire erabiltzeko ezinbestekoa da saioa hastea…</string>
+    <string name="login_user_cancel">Tavio erabiltzeko ezinbestekoa da saioa hastea…</string>
     <string name="login_text_line_two">Hasteko, hasi saioa Twitchen.</string>
-    <string name="welcome_text_line_two">Twire-ra</string>
+    <string name="welcome_text_line_two">Tavio-ra</string>
     <string name="welcome_text_line_one">Ongi etorri</string>
     <string name="chat_status_connection_failed">Konexioak huts egin du</string>
     <string name="chat_status_reconnecting">Berriro konektatzen…</string>
@@ -198,5 +198,5 @@
     <string name="gen_wipe_summary">Honek ez ditu jarraipenak ezabatuko Twitch-en.</string>
     <string name="gen_toast_export_database">Esportatutako %1$x jarraipenak</string>
     <string name="gen_export_summary">Esportazioek tokiko eta Twitch-en jarraipena barne hartzen dute.</string>
-    <string name="gen_local_follows_summary">Twire-n jarraitzen diren erabiltzaileak zure memoria lokalean gordetzen dira eta ez dira Twitch-era bidaltzen.</string>
+    <string name="gen_local_follows_summary">Tavio-n jarraitzen diren erabiltzaileak zure memoria lokalean gordetzen dira eta ez dira Twitch-era bidaltzen.</string>
 </resources>

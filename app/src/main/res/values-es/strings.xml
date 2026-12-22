@@ -97,15 +97,15 @@
     <!-- Online Streams Status -->
     <!-- OnlineStreamCardAdapter-->
     <!-- Welcome Activity -->
-    <string name="title_activity_welcome">Configuración inicial de Twire</string>
+    <string name="title_activity_welcome">Configuración inicial de Tavio</string>
     <string name="welcome_text_line_one">Bienvenidos a</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <!-- Login Activity-->
     <string name="login_text_line_one">¡Empecemos a ajustar!</string>
     <string name="login_text_line_two">Primero, inicia sesión en Twitch.</string>
-    <string name="login_user_cancel">Realmente necesitas iniciar sesión para usar Twire…</string>
+    <string name="login_user_cancel">Realmente necesitas iniciar sesión para usar Tavio…</string>
     <string name="login_user_cancel_action">ESTÁ BIEN</string>
-    <string name="login_user_no_internet">Necesitas una conexión a Internet para usar Twire.</string>
+    <string name="login_user_no_internet">Necesitas una conexión a Internet para usar Tavio.</string>
     <string name="login_user_no_internet_action">REINTENTAR</string>
     <string name="login_on_success_message">Hola %s</string>
     <!-- Notification Activity -->
@@ -195,7 +195,7 @@
     <string name="router_vod_error">No se pudieron cargar los videos almacenados.</string>
     <string name="router_error_dialog_title">Error de URL</string>
     <string name="router_unknown_error">Ocurrió un error desconocido.</string>
-    <string name="router_activity_label">Reproducir con Twire</string>
+    <string name="router_activity_label">Reproducir con Tavio</string>
     <string name="gen_open_changelog">Abrir la lista de cambios</string>
     <string name="gen_language_filter">Filtrar los directos populares por idioma</string>
     <string name="title_activity_streamer_info">Canal</string>
@@ -212,7 +212,7 @@
     <string name="gen_toast_import_database">%1$x seguimientos importados</string>
     <string name="gen_toast_export_database">%1$x seguimientos exportados</string>
     <string name="settings_general_image_proxy">Utilizar un proxy para imágenes</string>
-    <string name="gen_local_follows_summary">Los usuarios seguidos en Twire se almacenan localmente y no se envían a Twitch.</string>
+    <string name="gen_local_follows_summary">Los usuarios seguidos en Tavio se almacenan localmente y no se envían a Twitch.</string>
     <string name="gen_export_summary">Las exportaciones incluyen el seguimiento local y de Twitch.</string>
     <string name="chat_enable_emote_bttv">Activar los emotes de BetterTTV (BTTV)</string>
     <string name="chat_enable_emote_ffz">Activar los emotes de FrankerFaceZ (FFZ)</string>

@@ -7,7 +7,7 @@
     <string name="settings_chat_name_summary">表情符號大小、訊息大小</string>
     <string name="gen_twitch_name">Twitch用戶名稱</string>
     <string name="navigation_drawer_follows_title">已追隨的直播主</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="welcome_text_line_one">歡迎使用</string>
     <string name="chat_status_connection_failed">連線失敗</string>
     <string name="chat_status_reconnecting">重新連線中…</string>
@@ -26,7 +26,7 @@
     <string name="settings_chat_name">Twitch聊天室</string>
     <string name="settings_general_name_summary">Twitch帳戶、起始頁面</string>
     <string name="login_user_no_internet_action">重試</string>
-    <string name="title_activity_welcome">設置Twire</string>
+    <string name="title_activity_welcome">設置Tavio</string>
     <string name="my_streams_preview_image">直播頻道預覽</string>
     <string name="my_channels_activity_label">追隨中</string>
     <string name="stream_sleep_timer_title">定時睡眠</string>
@@ -72,7 +72,7 @@
     <string name="gen_open_changelog">打開更新日誌</string>
     <string name="gen_tips_have_been_reset">導覽提示已重設</string>
     <string name="gen_reset_tips">重設導覽提示</string>
-    <string name="router_activity_label">以Twire播放</string>
+    <string name="router_activity_label">以Tavio播放</string>
     <string name="changelog_show_after_update">每次更新後顯示更新日誌</string>
     <string name="stream_playback_failed">影片播放失敗，請嘗試其他影片質素。</string>
     <string name="vod_playback_failed">隨選視訊播放失敗。請嘗試其他影片質素。</string>
@@ -143,15 +143,15 @@
     <string name="gen_dialog_login_or_out_content">您想登入新帳戶或是想登出自%s？</string>
     <string name="chat_status_connected">已連接至聊天室</string>
     <string name="chat_landscape_swipe">橫向時拖動以顯示聊天室</string>
-    <string name="login_user_cancel">您需要登入才可使用Twire…</string>
+    <string name="login_user_cancel">您需要登入才可使用Tavio…</string>
     <string name="tip_navigate">按此前往分頁</string>
     <string name="appearance_game_style_title">遊戲資料卡樣式</string>
     <string name="appearance_streams_style_title">影片資料卡樣式</string>
     <string name="settings_appearance_summary">主題、資料卡樣式、資料卡大小</string>
     <string name="navigation_drawer_logged_in_textview">已登入爲%s</string>
     <string name="player_auto_player">回到應用程式時繼續播放</string>
-    <string name="login_text_line_one">讓我們爲您設置Twire！</string>
-    <string name="login_user_no_internet">您將需要網絡連線以設置Twire。</string>
+    <string name="login_text_line_one">讓我們爲您設置Tavio！</string>
+    <string name="login_user_no_internet">您將需要網絡連線以設置Tavio。</string>
     <string name="true_night_theme_name">黑夜</string>
     <string name="night_theme_name">暗夜</string>
     <string name="black_theme_name">黑</string>
@@ -195,7 +195,7 @@
     <string name="gen_wipe_summary">這不會清除所有Twitch上的追隨.</string>
     <string name="gen_export_summary">匯出檔案包含本地端和Twitch的追隨.</string>
     <string name="gen_twitch_follows">清除所有追隨</string>
-    <string name="gen_local_follows_summary">使用 Twire 追隨的用戶被儲存在本地端，未被發送至Twitch.</string>
+    <string name="gen_local_follows_summary">使用 Tavio 追隨的用戶被儲存在本地端，未被發送至Twitch.</string>
     <string name="gen_import_summary">這不會為您的Twitch增加追隨.</string>
     <string name="gen_toast_wipe_database">清除的追隨</string>
 </resources>

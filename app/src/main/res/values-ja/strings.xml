@@ -7,7 +7,7 @@
     <string name="router_vod_error">VOD の読み込みに失敗しました。</string>
     <string name="router_error_dialog_title">URL エラー</string>
     <string name="router_unknown_error">エラーが発生しました。</string>
-    <string name="router_activity_label">Twire で再生</string>
+    <string name="router_activity_label">Tavio で再生</string>
     <string name="stream_external_play_using">再生先を選択…</string>
     <string name="chat_message_option_block">ブロック</string>
     <string name="chat_message_option_duplicate">メッセージを複製</string>
@@ -78,14 +78,14 @@
     <string name="login_invalid_token_text_line_one">残念ですが…</string>
     <string name="login_on_success_message">ようこそ、%s</string>
     <string name="login_user_no_internet_action">再試行</string>
-    <string name="login_user_no_internet">Twire をセットアップするにはインターネット接続が必要です。</string>
+    <string name="login_user_no_internet">Tavio をセットアップするにはインターネット接続が必要です。</string>
     <string name="login_user_cancel_action">分かりました</string>
-    <string name="login_user_cancel">Twire を使用するにはログインが必要です、が…</string>
+    <string name="login_user_cancel">Tavio を使用するにはログインが必要です、が…</string>
     <string name="login_text_line_two">Twitch にログインしてください</string>
     <string name="login_text_line_one">セットアップをしましょう！</string>
     <string name="welcome_text_line_two">にようこそ</string>
-    <string name="welcome_text_line_one">Twire</string>
-    <string name="title_activity_welcome">Twire セットアップ</string>
+    <string name="welcome_text_line_one">Tavio</string>
+    <string name="title_activity_welcome">Tavio セットアップ</string>
     <string name="my_streams_cell_current_viewers">%,d 人が視聴中</string>
     <string name="my_streams_preview_image">動画のサムネイル</string>
     <string name="chat_status_connection_failed">接続に失敗しました</string>
@@ -191,7 +191,7 @@
     <string name="settings_general_image_proxy_url_example">プロキシの例: https://external-content.duckduckgo.com/iu/?u=</string>
     <string name="gen_dialog_export_follows_content">すべてのフォローをエクスポートしますか？</string>
     <string name="gen_local_follows_header">ローカルフォロー</string>
-    <string name="gen_local_follows_summary">Twire でフォロー中のユーザーはローカルに保存され、Twitch には送信されません。</string>
+    <string name="gen_local_follows_summary">Tavio でフォロー中のユーザーはローカルに保存され、Twitch には送信されません。</string>
     <string name="gen_import_database">フォローをインポート</string>
     <string name="gen_dialog_import_follows_content">すべてのフォローをインポートしますか？</string>
     <string name="gen_dialog_import_follows_action">インポート</string>

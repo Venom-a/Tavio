@@ -61,12 +61,12 @@
     <string name="login_invalid_token_text_line_one">Niestety ty</string>
     <string name="login_on_success_message">Cześć, %s</string>
     <string name="login_user_no_internet_action">SPRÓBUJ JESZCZE RAZ</string>
-    <string name="login_user_no_internet">Potrzebujesz połączenia z internetem aby skonfigurować Twire.</string>
+    <string name="login_user_no_internet">Potrzebujesz połączenia z internetem aby skonfigurować Tavio.</string>
     <string name="login_user_cancel_action">OK</string>
     <string name="login_text_line_two">Najpierw, zaloguj się do Twitch\'a.</string>
     <string name="login_text_line_one">Rozpocznijmy konfigurację!</string>
     <string name="welcome_text_line_one">Witaj w</string>
-    <string name="title_activity_welcome">Konfiguracja Twire</string>
+    <string name="title_activity_welcome">Konfiguracja Tavio</string>
     <string name="my_streams_cell_current_viewers">%,d widzów</string>
     <string name="my_streams_preview_image">Podgląd kanału na żywo</string>
     <string name="chat_status_connection_failed">Połączenie Nieudane</string>
@@ -103,8 +103,8 @@
     <string name="stream_audio_only_active">Odtwarzam tylko audio</string>
     <string name="stream_sleep_timer_title">Wyłącznik czasowy</string>
     <string name="stream_sleep_timer_started_minutes_only">Minutnik włączony. Stream zostanie zapauzowany za %d minut.</string>
-    <string name="login_user_cancel">Aby korzystać z Twire, musisz się zalogować…</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="login_user_cancel">Aby korzystać z Tavio, musisz się zalogować…</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="card_style_minimal">Zmniejszone</string>
     <string name="stream_seek_dialog_title">Przeszukaj do</string>
     <string name="changelog_show_after_update">Wyświetlać listę zmian po aktualizacji</string>
@@ -114,7 +114,7 @@
     <string name="router_vod_error">Nieudało się odtworzyć VOD.</string>
     <string name="router_error_dialog_title">Błąd Adresu URL</string>
     <string name="router_unknown_error">Wystąpił nieznany błąd.</string>
-    <string name="router_activity_label">Odtwórz używając Twire</string>
+    <string name="router_activity_label">Odtwórz używając Tavio</string>
     <string name="stream_external_play_using">Odtwórz używając…</string>
     <string name="chat_message_option_block">Zablokuj</string>
     <string name="chat_message_option_duplicate">Zduplikuj wiadomość</string>
@@ -192,7 +192,7 @@
     <string name="gen_toast_import_database">Zaimportowano %1$x Obserwowanych</string>
     <string name="mute">Wycisz</string>
     <string name="retry">Ponów</string>
-    <string name="gen_local_follows_summary">Użytkownicy obserwowani w Twire są zapisani lokalnie i nie są wysyłani do Twitcha.</string>
+    <string name="gen_local_follows_summary">Użytkownicy obserwowani w Tavio są zapisani lokalnie i nie są wysyłani do Twitcha.</string>
     <string name="gen_export_summary">Eksport zawiera obserwowane lokalne i z Twitch\'a.</string>
     <string name="gen_import_summary">To nie doda obserwowanych na Twitch\'u.</string>
     <string name="gen_local_follows_header">Lokalne obserwowane</string>

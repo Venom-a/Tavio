@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/bottomNavBackgroundColor"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/nav_home"
+        style="@style/bottom_nav_item">
+
+        <ImageView
+            android:id="@+id/nav_home_icon"
+            style="@style/bottom_nav_icon"
+            android:src="@drawable/ic_home"
+            app:tint="?attr/textColor" />
+
+        <TextView
+            android:id="@+id/nav_home_label"
+            style="@style/bottom_nav_label"
+            android:text="@string/bottom_nav_home" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_browse"
+        style="@style/bottom_nav_item">
+
+        <ImageView
+            android:id="@+id/nav_browse_icon"
+            style="@style/bottom_nav_icon"
+            android:src="@drawable/ic_games"
+            app:tint="?attr/textColor" />
+
+        <TextView
+            android:id="@+id/nav_browse_label"
+            style="@style/bottom_nav_label"
+            android:text="@string/bottom_nav_browse" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_search"
+        style="@style/bottom_nav_item">
+
+        <ImageView
+            android:id="@+id/nav_search_icon"
+            style="@style/bottom_nav_icon"
+            android:src="@drawable/ic_search"
+            app:tint="?attr/textColor" />
+
+        <TextView
+            android:id="@+id/nav_search_label"
+            style="@style/bottom_nav_label"
+            android:text="@string/navigation_drawer_search_title" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_channels"
+        style="@style/bottom_nav_item">
+
+        <ImageView
+            android:id="@+id/nav_channels_icon"
+            style="@style/bottom_nav_icon"
+            android:src="@drawable/ic_favorite"
+            app:tint="?attr/textColor" />
+
+        <TextView
+            android:id="@+id/nav_channels_label"
+            style="@style/bottom_nav_label"
+            android:text="@string/bottom_nav_channels" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_profile"
+        style="@style/bottom_nav_item">
+
+        <ImageView
+            android:id="@+id/nav_profile_icon"
+            style="@style/bottom_nav_icon"
+            android:src="@drawable/ic_person"
+            app:tint="?attr/textColor" />
+
+        <TextView
+            android:id="@+id/nav_profile_label"
+            style="@style/bottom_nav_label"
+            android:text="@string/bottom_nav_profile" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -20,7 +20,72 @@
             android:background="?attr/colorPrimary"
             android:minHeight="@dimen/main_toolbar_height"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+
+            <LinearLayout
+                android:id="@+id/header_tabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/tab_following"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="24dp"
+                    android:layout_marginRight="24dp"
+                    android:orientation="vertical"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/header_tab_following"
+                        android:textAppearance="@style/text_main_header" />
+
+                    <View
+                        android:id="@+id/tab_following_line"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:layout_marginTop="2dp"
+                        android:background="?attr/mainActivityIconTextColor" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tab_live"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="24dp"
+                    android:layout_marginRight="24dp"
+                    android:orientation="vertical"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/header_tab_live"
+                        android:textAppearance="@style/text_main_header" />
+
+                    <View
+                        android:id="@+id/tab_live_line"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:layout_marginTop="2dp"
+                        android:background="?attr/mainActivityIconTextColor" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/header_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/text_main_header" />
+        </androidx.appcompat.widget.Toolbar>
 
         <View
             android:id="@+id/toolbar_shadow"
@@ -44,39 +109,30 @@
                 app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
         </io.codetail.widget.RevealFrameLayout>
 
+        <!-- Not visible: the screen transitions and scroll listener still animate these two views and
+             wait for those animations to end, and a view needs a non-zero size to be animated. -->
         <FrameLayout
             android:id="@+id/icon_container"
-            android:layout_width="@dimen/main_activity_icon_circle_radius"
-            android:layout_height="@dimen/main_activity_icon_circle_radius"
-            android:layout_centerHorizontal="true"
-            android:layout_gravity="center"
-            android:layout_marginTop="60dp">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:src="@drawable/circle_for_activity_icon"
-                app:tint="?attr/colorPrimaryDark" />
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:layout_centerHorizontal="true">
 
             <ImageView
                 android:id="@+id/img_icon"
-                android:layout_width="@dimen/main_activity_icon_size"
-                android:layout_height="@dimen/main_activity_icon_size"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_person"
-                app:tint="?attr/mainActivityIconColor" />
-
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:importantForAccessibility="no" />
         </FrameLayout>
 
         <TextView
             android:id="@+id/txt_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
             android:layout_below="@id/icon_container"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="10dp"
-            android:textAppearance="@style/text_style_activity_icon" />
+            android:importantForAccessibility="no"
+            android:textColor="@android:color/transparent" />
 
         <!--com.google.android.libraries.cast.companionlibrary.widgets.MiniController
             android:id="@+id/mini_controller"
@@ -97,11 +153,18 @@
             app:castButtonColor="?attr/textColor"
             app:castTitleTextAppearance="@style/cardPrimaryText" /-->
 
+        <include
+            android:id="@+id/bottom_nav"
+            layout="@layout/view_bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true" />
+
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/swipe_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_alignParentBottom="true">
+            android:layout_above="@id/bottom_nav">
 
             <androidx.core.view.insets.ProtectionLayout xmlns:android="http://schemas.android.com/apk/res/android"
                 android:id="@+id/list_protection"
@@ -121,7 +184,7 @@
             android:id="@+id/progress_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
+            android:layout_above="@id/bottom_nav"
             android:indeterminate="true"
             app:showAnimationBehavior="outward"
             app:hideAnimationBehavior="inward" />
@@ -131,7 +194,8 @@
             style="@style/style_emote_error"
             app:autoSizeTextType="uniform"
             app:autoSizeMaxTextSize="@dimen/emote_error_text_size"
-            android:layout_below="@id/reveal_frame" />
+            android:layout_below="@id/reveal_frame"
+            android:layout_marginTop="96dp" />
 
         <TextView
             android:id="@+id/error_view"

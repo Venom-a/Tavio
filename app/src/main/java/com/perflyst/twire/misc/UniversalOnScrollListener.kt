@@ -1,9 +1,7 @@
 package com.perflyst.twire.misc
 
-import android.animation.ArgbEvaluator
 import android.animation.FloatEvaluator
 import android.animation.ValueAnimator
-import android.graphics.Color
 import android.view.View
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.AlphaAnimation
@@ -38,7 +36,6 @@ open class UniversalOnScrollListener(
     var amountScrolled: Int = 0
         private set
     private var isToolbarTransparent = true
-    private var mFadeToolbarAnimation: ValueAnimator? = null
 
     private var mShowShadowAnimation: Animation? = null
     private var mFadeShadowAnimation: Animation? = null
@@ -157,7 +154,6 @@ open class UniversalOnScrollListener(
                     if (!isToolbarTransparent) {
                         isToolbarTransparent = true
 
-                        mFadeToolbarAnimation!!.start()
                         mToolbarShadow.startAnimation(mFadeShadowAnimation)
                     }
                 } else if (amountScrolled > minAmountToolbarHide + mActivity.baseContext
@@ -239,37 +235,7 @@ open class UniversalOnScrollListener(
             // Show and fade durations for the animations below.
             // We want the Toolbar and its shadow to show and hide in the same matter of time.
             val SHOW_DURATION = 200 // Millis
-            val FADE_DURATION = 400 // Millis
             val SHADOW_FADE_DURATION = 200
-
-            // Animations for showing and hiding the toolbar.
-            // The animation changes the color of the toolbar from a transparent blue to the full blue.
-            // Currently only the fade animation is being used.
-            val colorTo = Service.getColorAttribute(
-                androidx.appcompat.R.attr.colorPrimary,
-                R.color.primary,
-                mActivity!!
-            )
-            val colorFrom =
-                Color.argb(0, Color.red(colorTo), Color.green(colorTo), Color.blue(colorTo))
-
-            // Show Animation
-            val mShowToolbarAnimation = ValueAnimator.ofObject(ArgbEvaluator(), colorFrom, colorTo)
-            mShowToolbarAnimation.addUpdateListener { animator: ValueAnimator? ->
-                mMainToolbar!!.setBackgroundColor(
-                    (animator!!.getAnimatedValue() as Int?)!!
-                )
-            }
-            mShowToolbarAnimation.setDuration(SHOW_DURATION.toLong())
-
-            // Fade Animation
-            mFadeToolbarAnimation = ValueAnimator.ofObject(ArgbEvaluator(), colorTo, colorFrom)
-            mFadeToolbarAnimation!!.addUpdateListener { animator: ValueAnimator? ->
-                mMainToolbar!!.setBackgroundColor(
-                    (animator!!.getAnimatedValue() as Int?)!!
-                )
-            }
-            mFadeToolbarAnimation!!.setDuration(FADE_DURATION.toLong())
 
             val ICON_TEXT_ORIGINAL_POS = mIconText!!.translationX
             val mIconTextToOriginalPos =

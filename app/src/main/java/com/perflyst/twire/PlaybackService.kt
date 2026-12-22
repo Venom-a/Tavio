@@ -129,7 +129,7 @@ class PlaybackService : MediaSessionService() {
 
     companion object {
         private val dataSourceFactory = DefaultHttpDataSource.Factory()
-            .setUserAgent("Twire")
+            .setUserAgent("Tavio")
             .setDefaultRequestProperties(object : HashMap<String, String>() {
                 init {
                     put("Referer", "https://player.twitch.tv")

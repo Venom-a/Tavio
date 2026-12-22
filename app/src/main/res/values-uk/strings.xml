@@ -11,7 +11,7 @@
     <string name="router_vod_error">Не вдалося отримати запис.</string>
     <string name="router_error_dialog_title">Помилка посилання</string>
     <string name="router_unknown_error">Сталася невідома помилка.</string>
-    <string name="router_activity_label">Відтворити у Twire</string>
+    <string name="router_activity_label">Відтворити у Tavio</string>
     <string name="stream_external_play_using">Відтворити з…</string>
     <string name="chat_message_option_block">Заблокувати</string>
     <string name="chat_message_option_duplicate">Повторне повідомлення</string>
@@ -79,14 +79,14 @@
     <string name="login_invalid_token_text_line_one">Нажаль вам</string>
     <string name="login_on_success_message">Привіт, %s</string>
     <string name="login_user_no_internet_action">СПРОБУВАТИ ЗНОВУ</string>
-    <string name="login_user_no_internet">Вам потрібно буде інтернет з\'єднання щоб налаштувати Twire.</string>
+    <string name="login_user_no_internet">Вам потрібно буде інтернет з\'єднання щоб налаштувати Tavio.</string>
     <string name="login_user_cancel_action">ЗРОЗУМІВ(-ЛА)</string>
-    <string name="login_user_cancel">Вам потрібно залогінитися щоб користуватися Twire-ом…</string>
+    <string name="login_user_cancel">Вам потрібно залогінитися щоб користуватися Tavio-ом…</string>
     <string name="login_text_line_two">Спочатку, зайдемо в Twitch.</string>
     <string name="login_text_line_one">Давайте налаштуємося!</string>
     <string name="welcome_text_line_one">Вітаємо у</string>
-    <string name="welcome_text_line_two">Twire</string>
-    <string name="title_activity_welcome">Налаштування Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
+    <string name="title_activity_welcome">Налаштування Tavio</string>
     <string name="my_streams_cell_current_viewers">%,d глядачів</string>
     <string name="my_streams_preview_image">Попередній перегляд прямого етеру</string>
     <string name="chat_status_connection_failed">З\'єднання втрачено</string>
@@ -196,7 +196,7 @@
     <string name="chat_paused">Чат призупинено через прокрутку.</string>
     <string name="gen_wipe_summary">Це не зітре підписки на Twitch.</string>
     <string name="gen_local_follows_header">Локальні підписки</string>
-    <string name="gen_local_follows_summary">Підписки в Twire збережені локально и не були збережені в Twitch.</string>
+    <string name="gen_local_follows_summary">Підписки в Tavio збережені локально и не були збережені в Twitch.</string>
     <string name="gen_export_summary">Експортувати враховуючи локальні та підписки Twitch.</string>
     <string name="settings_general_image_proxy_url_placeholder">URL-адреса API</string>
     <string name="streamerInfo_chat_tab">Чат</string>

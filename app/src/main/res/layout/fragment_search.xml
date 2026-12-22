@@ -19,7 +19,7 @@
         android:layout_centerVertical="true"
         android:layout_gravity="center"
         android:gravity="center"
-        app:cpd_strokeColor="@color/green_500"
+        app:cpd_strokeColor="?attr/colorAccent"
         app:cpd_transformDuration="500"
         app:pv_autostart="false"
         app:pv_circular="true"

@@ -1,1 +1,1 @@
-Twire je open-source prohlížeč a přehrávač Twitch streamů bez reklam.
+Tavio je open-source prohlížeč a přehrávač Twitch streamů bez reklam.

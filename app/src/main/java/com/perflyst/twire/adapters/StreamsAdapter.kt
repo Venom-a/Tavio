@@ -13,6 +13,7 @@ import androidx.cardview.widget.CardView
 import androidx.fragment.app.FragmentActivity
 import androidx.transition.Fade
 import androidx.transition.Slide
+import com.bumptech.glide.Glide
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.ChannelFragment
 import com.perflyst.twire.activities.stream.LiveStreamFragment
@@ -34,6 +35,8 @@ class StreamViewHolder(v: View) : ElementsViewHolder(v) {
     val vDisplayName: TextView = v.findViewById(R.id.displayName)
     val vTitle: TextView = v.findViewById(R.id.stream_title)
     val vGame: TextView = v.findViewById(R.id.stream_game_and_viewers)
+    val vViewers: TextView = v.findViewById(R.id.stream_viewers)
+    val vAvatar: ImageView = v.findViewById(R.id.stream_avatar)
     val vOnlineSince: TextView = v.findViewById(R.id.stream_online_since)
     val sharedPadding: View = v.findViewById(R.id.shared_padding)
     private val vCard: CardView = v.findViewById(R.id.cardView_online_streams)
@@ -154,16 +157,25 @@ class StreamsAdapter(recyclerView: AutoSpanRecyclerView, private val activity: F
         val metrics = context.resources.displayMetrics
         viewHolder.vPreviewImage.layoutParams.width = metrics.widthPixels
 
-        val viewers =
-            context.getString(R.string.my_streams_cell_current_viewers, element.currentViewers)
-        val gameAndViewers = "$viewers - ${element.game}"
-
         viewHolder.vDisplayName.text = element.userInfo.displayName
         viewHolder.vTitle.text = element.title
-        viewHolder.vGame.text = gameAndViewers
+        viewHolder.vGame.text = element.game
+        if (element.game.isNullOrEmpty()) viewHolder.vGame.visibility = View.GONE
+        viewHolder.vViewers.text = Utils.compactNumber(element.currentViewers)
+        viewHolder.vViewers.contentDescription =
+            context.getString(R.string.my_streams_cell_current_viewers, element.currentViewers)
+        Glide.with(context)
+            .load(element.avatarUrl)
+            .placeholder(R.drawable.ic_profile_template_300p)
+            .into(viewHolder.vAvatar)
         viewHolder.vOnlineSince.text = Utils.getOnlineSince(element.startedAt)
         viewHolder.vPreviewImage.setVisibility(View.VISIBLE)
     }
+
+    // The cards fill the screen by default, so the thumbnails need more than the usual 320x180
+    override val width: String get() = "640"
+
+    override val height: String get() = "360"
 
     override val layoutResource: Int get() = R.layout.cell_stream
 

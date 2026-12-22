@@ -7,6 +7,7 @@
     app:cardBackgroundColor="?attr/mainCardBackgroundColor"
     app:cardCornerRadius="@dimen/game_card_corner_radius"
     app:cardElevation="@dimen/game_card_elevation"
+    app:cardMaxElevation="@dimen/card_gap"
     app:cardPreventCornerOverlap="false"
     app:cardUseCompatPadding="true">
 
@@ -29,13 +30,11 @@
 
         <TextView
             android:id="@+id/game_card_title"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginLeft="@dimen/game_card_margin"
-            android:layout_marginTop="3dp"
-            android:layout_marginRight="@dimen/game_card_margin"
-            android:gravity="center_horizontal"
+            android:layout_marginLeft="@dimen/card_text_padding_horizontal"
+            android:layout_marginTop="6dp"
+            android:layout_marginRight="@dimen/card_text_padding_horizontal"
             android:maxLines="2"
             android:minLines="1"
             android:text="@string/preview_game_title"

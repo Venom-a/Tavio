@@ -52,7 +52,7 @@
 
         <meta-data
             android:name="io.sentry.dsn"
-            android:value="https://e8f9feac1614405d807e29f743d8cffc@glitchtip.samfun.dev/4" />
+            android:value="" /> <!-- Crash reports are off: the original address belongs to the Twire developers -->
         <meta-data
             android:name="io.sentry.auto-init"
             android:value="false" />

@@ -21,12 +21,12 @@
     <string name="login_user_no_internet_action">重试</string>
     <string name="login_user_no_internet">您需要网络连接以完成初始化。</string>
     <string name="login_user_cancel_action">知道了</string>
-    <string name="login_user_cancel">您需要登录才能使用Twire…</string>
+    <string name="login_user_cancel">您需要登录才能使用Tavio…</string>
     <string name="login_text_line_two">首先，请登录您的Twitch账号。</string>
-    <string name="login_text_line_one">让我们帮您设置Twire！</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="login_text_line_one">让我们帮您设置Tavio！</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="welcome_text_line_one">欢迎使用</string>
-    <string name="title_activity_welcome">设置Twire</string>
+    <string name="title_activity_welcome">设置Tavio</string>
     <string name="my_streams_cell_current_viewers">%,d 人观看中</string>
     <string name="my_streams_preview_image">直播预览图</string>
     <string name="chat_status_connection_failed">连接失败</string>
@@ -73,7 +73,7 @@
     <string name="router_vod_error">视频加载失败。</string>
     <string name="router_error_dialog_title">网址错误</string>
     <string name="router_unknown_error">发生了未知的错误。</string>
-    <string name="router_activity_label">用Twire播放</string>
+    <string name="router_activity_label">用Tavio播放</string>
     <string name="stream_external_play_using">选择播放器…</string>
     <string name="chat_message_option_block">屏蔽</string>
     <string name="chat_message_option_duplicate">重复消息</string>

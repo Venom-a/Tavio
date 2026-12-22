@@ -235,15 +235,15 @@ class ChatAdapter(
         val blackText = "#000000"
         if (parsedColor == null || colorFromAPI == blackText) {
             return if (isNightTheme) {
-                ContextCompat.getColor(context, R.color.blue_500)
+                ContextCompat.getColor(context, R.color.violet_400)
             } else {
-                ContextCompat.getColor(context, R.color.blue_700)
+                ContextCompat.getColor(context, R.color.violet_600)
             }
         }
 
         val whiteText = "#FFFFFF"
         if (colorFromAPI == whiteText && !isNightTheme) {
-            return ContextCompat.getColor(context, R.color.blue_700)
+            return ContextCompat.getColor(context, R.color.violet_600)
         }
 
         return parsedColor

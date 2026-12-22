@@ -7,6 +7,7 @@
     app:cardBackgroundColor="?attr/mainCardBackgroundColor"
     app:cardCornerRadius="@dimen/stream_card_corner_radius"
     app:cardElevation="@dimen/stream_card_elevation"
+    app:cardMaxElevation="@dimen/card_gap"
     app:cardPreventCornerOverlap="false"
     app:cardUseCompatPadding="true">
 
@@ -28,72 +29,130 @@
                 android:contentDescription="@string/my_streams_preview_image" />
 
             <TextView
-                android:id="@+id/displayName"
+                android:id="@+id/stream_online_since"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignBottom="@id/image_stream_preview"
-                android:layout_marginStart="@dimen/stream_display_name_margin"
-                android:layout_marginLeft="@dimen/stream_display_name_margin"
-                android:layout_marginBottom="@dimen/stream_divider_height"
+                android:layout_alignStart="@id/image_stream_preview"
+                android:layout_alignLeft="@id/image_stream_preview"
+                android:layout_alignTop="@id/image_stream_preview"
+                android:layout_margin="@dimen/card_badge_margin"
+                android:background="@drawable/badge_pill"
                 android:maxLines="1"
-                android:text="@string/preview_stream_display_name"
-                android:textAppearance="@style/text_title_w_shadow"
-                android:textColor="@color/white" />
+                android:paddingLeft="8dp"
+                android:paddingTop="3dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="3dp"
+                android:text="@string/preview_stream_online_since"
+                android:textAppearance="@style/cardBadgeText" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignEnd="@id/image_stream_preview"
+                android:layout_alignRight="@id/image_stream_preview"
+                android:layout_alignTop="@id/image_stream_preview"
+                android:layout_margin="@dimen/card_badge_margin"
+                android:background="@drawable/badge_pill"
+                android:drawablePadding="5dp"
+                android:maxLines="1"
+                android:paddingLeft="8dp"
+                android:paddingTop="3dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="3dp"
+                android:text="@string/stream_live_badge"
+                android:textAppearance="@style/cardBadgeText"
+                app:drawableStartCompat="@drawable/ic_runtime" />
+
+            <TextView
+                android:id="@+id/stream_viewers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignStart="@id/image_stream_preview"
+                android:layout_alignLeft="@id/image_stream_preview"
+                android:layout_alignBottom="@id/image_stream_preview"
+                android:layout_margin="@dimen/card_badge_margin"
+                android:background="@drawable/badge_pill"
+                android:maxLines="1"
+                android:paddingLeft="8dp"
+                android:paddingTop="3dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="3dp"
+                android:text="1337"
+                android:textAppearance="@style/cardBadgeText" />
+
         </RelativeLayout>
 
-
-        <TextView
-            android:id="@+id/stream_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginLeft="@dimen/stream_card_top_margin"
-            android:layout_marginTop="@dimen/stream_title_margin_top"
-            android:layout_marginRight="@dimen/stream_card_top_margin"
-            android:gravity="center_horizontal"
-            android:maxLines="2"
-            android:minLines="1"
-            android:paddingLeft="@dimen/title_padding"
-            android:paddingRight="@dimen/title_padding"
-            android:text="@string/preview_stream_title"
-            android:textAppearance="@style/cardPrimaryText" />
-
-        <!-- Shared Padding -->
-        <View
-            android:id="@+id/shared_padding"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/stream_divider_height" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/card_text_padding_horizontal"
+            android:paddingTop="10dp"
+            android:paddingRight="@dimen/card_text_padding_horizontal"
+            android:paddingBottom="16dp">
 
-        <TextView
-            android:id="@+id/stream_game_and_viewers"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_gravity="center_horizontal|bottom"
-            android:gravity="center_horizontal|bottom"
-            android:paddingLeft="@dimen/stream_divider_height"
-            android:paddingTop="0dp"
-            android:paddingRight="@dimen/stream_divider_height"
-            android:paddingBottom="@dimen/stream_divider_height"
-            android:singleLine="true"
-            android:text="@string/preview_stream_game_and_viewers"
-            android:textAppearance="@style/cardSecondaryText"
-            android:visibility="visible" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/stream_online_since"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_gravity="center_horizontal|bottom"
-            android:gravity="center_horizontal|bottom"
-            android:paddingLeft="@dimen/stream_divider_height"
-            android:paddingTop="0dp"
-            android:paddingRight="@dimen/stream_divider_height"
-            android:paddingBottom="@dimen/stream_divider_height"
-            android:singleLine="true"
-            android:text="@string/preview_stream_online_since"
-            android:textAppearance="@style/cardSecondaryText"
-            android:visibility="visible" />
+                <androidx.constraintlayout.utils.widget.ImageFilterView
+                    android:id="@+id/stream_avatar"
+                    android:layout_width="@dimen/stream_card_avatar_size"
+                    android:layout_height="@dimen/stream_card_avatar_size"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_profile_template_300p"
+                    app:roundPercent="1" />
 
+                <TextView
+                    android:id="@+id/displayName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/preview_stream_display_name"
+                    android:textAppearance="@style/cardPrimaryText"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/stream_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="@string/preview_stream_title"
+                android:textAppearance="@style/cardSecondaryText"
+                android:textColor="?attr/cardTextColor"
+                android:textSize="15sp" />
+
+            <!-- Shared Padding -->
+            <View
+                android:id="@+id/shared_padding"
+                android:layout_width="match_parent"
+                android:layout_height="8dp" />
+
+            <TextView
+                android:id="@+id/stream_game_and_viewers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingLeft="8dp"
+                android:paddingTop="4dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="4dp"
+                android:text="@string/preview_game_title"
+                android:textAppearance="@style/cardSecondaryText"
+                android:textColor="?attr/cardTextColor" />
+        </LinearLayout>
     </LinearLayout>
 
 </androidx.cardview.widget.CardView>

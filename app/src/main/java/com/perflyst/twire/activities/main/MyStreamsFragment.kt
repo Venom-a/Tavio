@@ -8,6 +8,7 @@ import com.perflyst.twire.model.StreamInfo
 import com.perflyst.twire.model.UserInfo
 import com.perflyst.twire.service.TempStorage
 import com.perflyst.twire.tasks.GetFollowsFromDB
+import com.perflyst.twire.tasks.withAvatars
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.AutoSpanBehaviour
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.StreamAutoSpanBehaviour
@@ -52,7 +53,7 @@ class MyStreamsFragment : LazyMainFragment<StreamInfo>() {
                     ).execute().streams
                 }
                 .map(::StreamInfo)
-                .toMutableList()
+                .withAvatars()
 
             maxElementsToFetch = results.size
 

@@ -36,7 +36,7 @@
                 android:layout_marginStart="@dimen/navigation_drawer_icon_left_margin"
                 android:layout_marginLeft="@dimen/navigation_drawer_icon_left_margin"
                 android:layout_marginBottom="36dp"
-                android:src="@drawable/ic_launcher_foreground" />
+                android:src="@drawable/ic_logo" />
 
             <TextView
                 android:id="@+id/txt_app_name"

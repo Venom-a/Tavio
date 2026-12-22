@@ -66,12 +66,12 @@
     <string name="chat_status_connection_failed">Csatlakozás sikertelen</string>
     <string name="my_streams_preview_image">Élő csatorna előnézete</string>
     <string name="my_streams_cell_current_viewers">%,d néző</string>
-    <string name="title_activity_welcome">Twire beállítása</string>
+    <string name="title_activity_welcome">Tavio beállítása</string>
     <string name="welcome_text_line_one">Üdvözöl a</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="login_text_line_one">Állítsuk be az alkalmazást!</string>
     <string name="login_text_line_two">Először is, jelentkezz be a Twitch fiókodba.</string>
-    <string name="login_user_cancel">Be kellene jelentkezned, hogy használhasd a Twire-t…</string>
+    <string name="login_user_cancel">Be kellene jelentkezned, hogy használhasd a Tavio-t…</string>
     <string name="login_user_cancel_action">MEGÉRTETTEM</string>
     <string name="login_user_no_internet_action">ÚJRAPRÓBÁLKOZÁS</string>
     <string name="login_on_success_message">Helló, %s</string>
@@ -141,7 +141,7 @@
     <string name="chat_message_option_duplicate">Ismétlődő üzenet</string>
     <string name="chat_message_option_block">Letiltás</string>
     <string name="stream_external_play_using">Lejátszás ezzel…</string>
-    <string name="router_activity_label">Lejátszás Twire-rel</string>
+    <string name="router_activity_label">Lejátszás Tavio-rel</string>
     <string name="router_unknown_error">Ismeretlen hiba történt.</string>
     <string name="router_error_dialog_title">URL hiba</string>
     <string name="router_vod_error">VOD betöltése nem sikerült.</string>
@@ -160,7 +160,7 @@
     <string name="card_size_normal">Normál</string>
     <string name="preview_stream_title">Közvetítés címe</string>
     <string name="preview_game_viewers">1337 néző</string>
-    <string name="login_user_no_internet">Szükséged lesz internetkapcsolatra, hogy beállíthasd a Twire-t.</string>
+    <string name="login_user_no_internet">Szükséged lesz internetkapcsolatra, hogy beállíthasd a Tavio-t.</string>
     <string name="settings_general_name_summary">Twitch fiók, nyitóoldal</string>
     <string name="navigation_drawer_top_games_title">Legnépszerűbb játékok</string>
     <string name="appearance_streamer_header">Streamerek</string>

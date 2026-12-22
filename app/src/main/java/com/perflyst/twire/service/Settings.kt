@@ -114,14 +114,14 @@ object Settings {
                 }
             }
             // Migrate theme to use enums instead of the translated theme name
-            val oldTheme = preferences.getString(THEME_CHOSEN, Theme.BLUE.toString())!!
+            val oldTheme = preferences.getString(THEME_CHOSEN, Theme.VIOLET_DARK.toString())!!
             try {
                 Theme.valueOf(oldTheme)
             } catch (e: IllegalArgumentException) {
                 val newTheme = Arrays.stream(Theme.entries.toTypedArray<Theme>())
                     .filter { theme: Theme -> context.getString(theme.nameRes) == oldTheme }
                     .findFirst()
-                    .orElse(Theme.BLUE)
+                    .orElse(Theme.VIOLET_DARK)
                 theme = newTheme
             }
             // Migrate int user ids to string
@@ -213,7 +213,7 @@ object Settings {
     @JvmStatic
     var appearanceStreamSize by Pref(
         APPEARANCE_STREAM_SIZE,
-        { context.getString(R.string.card_size_large) }
+        { context.getString(R.string.card_size_huge) }
     )
 
     /**
@@ -311,7 +311,7 @@ object Settings {
         get() {
             val themeId = preferences.getString(
                 THEME_CHOSEN,
-                Theme.BLUE.toString()
+                Theme.VIOLET_DARK.toString()
             )!!
             return Theme.valueOf(themeId)
         }
@@ -319,7 +319,7 @@ object Settings {
 
     @JvmStatic
     val isDarkTheme: Boolean
-        get() = theme == Theme.NIGHT || theme == Theme.TRUE_NIGHT
+        get() = theme == Theme.VIOLET_DARK || theme == Theme.NIGHT || theme == Theme.TRUE_NIGHT
 
     /**
      * Stream - Used to remember the last quality the user selected
@@ -389,7 +389,7 @@ object Settings {
     @JvmStatic
     var generalTwitchDisplayName by Pref(
         GENERAL_TWITCH_DISPLAY_NAME_KEY,
-        "TwireApp"
+        "Tavio"
     )
 
     /**

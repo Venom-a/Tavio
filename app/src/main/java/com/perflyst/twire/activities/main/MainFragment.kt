@@ -5,21 +5,28 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.View
 import android.view.animation.Animation
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.insets.GradientProtection
 import androidx.core.view.insets.Protection
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.transition.Fade
+import androidx.transition.Slide
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.perflyst.twire.BuildConfig
 import com.perflyst.twire.R
+import com.perflyst.twire.activities.SearchFragment
 import com.perflyst.twire.adapters.MainActivityAdapter
 import com.perflyst.twire.adapters.StreamsAdapter
 import com.perflyst.twire.databinding.ActivityMainBinding
@@ -146,12 +153,6 @@ abstract class MainFragment<E> :
             0
         ) // to make sure the cast icon is aligned 16 dp from the right edge.
         mMainToolbar.bringToFront()
-        mMainToolbar.setBackgroundColor(
-            ContextCompat.getColor(
-                requireContext(),
-                com.balysv.materialripple.R.color.transparent
-            )
-        )
         mToolbarShadow.bringToFront()
         mToolbarShadow.setAlpha(0f)
         mTitleView.bringToFront()
@@ -193,6 +194,7 @@ abstract class MainFragment<E> :
         checkForTip()
         checkForUpdate()
         customizeActivity()
+        setupNavigation()
 
         mAdapter.parentFragment = this
 
@@ -219,6 +221,10 @@ abstract class MainFragment<E> :
         Insetter.builder()
             .marginTop(WindowInsetsCompat.Type.systemBars(), false)
             .applyToView(binding.iconContainer)
+
+        Insetter.builder()
+            .paddingBottom(WindowInsetsCompat.Type.systemBars(), false)
+            .applyToView(binding.bottomNav.root)
 
         binding.listProtection.setProtections(
             listOf<Protection?>(
@@ -265,9 +271,76 @@ abstract class MainFragment<E> :
 
         // If this activity was not started from another main activity, then just use the usual onBackPressed.
         if (!isFromOtherMain) {
+            // With nothing to pop, let StartUpActivity go back to the previous tab or close the app
+            if (requireActivity().supportFragmentManager.backStackEntryCount == 0) return false
             popBackStack()
         }
         return true
+    }
+
+    /**
+     * Sets up the header tabs and the bottom navigation bar, and marks where the user currently is
+     */
+    private fun setupNavigation() {
+        val current: Fragment = this
+        val onFollowing = current is MyStreamsFragment
+        val onLive = current is TopStreamsFragment
+        val onHome = onFollowing || onLive
+
+        binding.headerTabs.isVisible = onHome
+        binding.headerTitle.isVisible = !onHome
+        binding.headerTitle.text = mTitleView.text
+        binding.tabFollowingLine.isInvisible = !onFollowing
+        binding.tabLiveLine.isInvisible = !onLive
+        binding.tabFollowing.setOnClickListener { switchTo(MyStreamsFragment::class.java) }
+        binding.tabLive.setOnClickListener { switchTo(TopStreamsFragment::class.java) }
+
+        val nav = binding.bottomNav
+        nav.navHome.setOnClickListener {
+            if (onHome) scrollToTopAndRefresh() else switchTo(MyStreamsFragment::class.java)
+        }
+        nav.navBrowse.setOnClickListener { switchTo(TopGamesFragment::class.java) }
+        nav.navSearch.setOnClickListener {
+            navigate(SearchFragment::class.java, enterAnim = Slide(), exitAnim = Fade())
+        }
+        nav.navChannels.setOnClickListener { switchTo(MyChannelsFragment::class.java) }
+        nav.navProfile.setOnClickListener {
+            binding.followedChannelsDrawerLayout.openDrawer(GravityCompat.START)
+        }
+
+        when {
+            onHome -> markSelected(nav.navHomeIcon, nav.navHomeLabel)
+            current is MyChannelsFragment -> markSelected(nav.navChannelsIcon, nav.navChannelsLabel)
+            else -> markSelected(nav.navBrowseIcon, nav.navBrowseLabel)
+        }
+    }
+
+    private fun markSelected(icon: ImageView, label: TextView) {
+        val color = Service.getColorAttribute(
+            R.attr.accentTextColor,
+            R.color.violet_400,
+            requireContext()
+        )
+        icon.setColorFilter(color)
+        label.setTextColor(color)
+    }
+
+    /**
+     * Switches to another main screen, or refreshes the current one if it is already open
+     */
+    private fun switchTo(target: Class<out Fragment>) {
+        if (target.isInstance(this)) {
+            scrollToTopAndRefresh()
+            return
+        }
+
+        val activity = requireActivity()
+        val fragmentManager = activity.supportFragmentManager
+        // Leave any page opened on top of the main screens, like a game's streams
+        if (fragmentManager.backStackEntryCount > 0) {
+            fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        }
+        activity.navigate(target, single = true)
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -426,8 +499,6 @@ abstract class MainFragment<E> :
                 fromToolbarPosition,
                 fromMainToolbarPosition
             )
-        } else {
-            AnimationService.setActivityToolbarCircularRevealAnimation(mDecorativeToolbar)
         }
 
         AnimationService.setActivityIconRevealAnimation(mCircleIconWrapper, mTitleView)

@@ -54,7 +54,7 @@
     <string name="router_vod_error">VOD yüklenemedi.</string>
     <string name="router_error_dialog_title">URL Hatası</string>
     <string name="router_unknown_error">Bilinmeyen bir hata oluştu.</string>
-    <string name="router_activity_label">Twire ile oynat</string>
+    <string name="router_activity_label">Tavio ile oynat</string>
     <string name="stream_external_play_using">Kullanarak oynat…</string>
     <string name="chat_message_option_block">Engelle</string>
     <string name="chat_message_option_duplicate">Yinelenen mesaj</string>
@@ -127,14 +127,14 @@
     <string name="login_invalid_token_text_line_one">Maalesef sen</string>
     <string name="login_on_success_message">Merhaba, %s</string>
     <string name="login_user_no_internet_action">TEKRAR DENEYİN</string>
-    <string name="login_user_no_internet">Twire\'ı kurmak için bir internet bağlantısına ihtiyacınız olacak.</string>
+    <string name="login_user_no_internet">Tavio\'ı kurmak için bir internet bağlantısına ihtiyacınız olacak.</string>
     <string name="login_user_cancel_action">ANLAŞILDI</string>
-    <string name="login_user_cancel">Yine de Twire\'ı kullanmak için giriş yapmanız gerekiyor…</string>
+    <string name="login_user_cancel">Yine de Tavio\'ı kullanmak için giriş yapmanız gerekiyor…</string>
     <string name="login_text_line_two">İlk önce Twitch\'e giriş yapın.</string>
     <string name="login_text_line_one">Hadi seni hazır yapalım!</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="welcome_text_line_one">Hoş geldiniz</string>
-    <string name="title_activity_welcome">Twire kurulumu</string>
+    <string name="title_activity_welcome">Tavio kurulumu</string>
     <string name="my_streams_cell_current_viewers">%,d izleyici</string>
     <string name="my_streams_preview_image">Canlı kanalın önizlemesi</string>
     <string name="chat_status_connection_failed">Sohbete bağlanma başarısız oldu</string>
@@ -192,7 +192,7 @@
     <string name="gen_dialog_import_follows_action">İçe aktar</string>
     <string name="mute">Sustur</string>
     <string name="retry">Yeniden dene</string>
-    <string name="gen_local_follows_summary">Twire\'da takip edilen kullanıcılar yerel olarak saklanır ve Twitch\'e gönderilmez.</string>
+    <string name="gen_local_follows_summary">Tavio\'da takip edilen kullanıcılar yerel olarak saklanır ve Twitch\'e gönderilmez.</string>
     <string name="gen_local_follows_header">Yerel takip</string>
     <string name="gen_wipe_summary">Twitch\'teki takipçileri silmeyecektir.</string>
     <string name="gen_export_summary">Dışa aktarım yerel ve Twitch takiplerini içerir.</string>

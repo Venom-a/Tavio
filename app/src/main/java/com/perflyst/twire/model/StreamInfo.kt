@@ -11,7 +11,8 @@ class StreamInfo(
     @JvmField var currentViewers: Int = 0,
     @JvmField val previewTemplate: String?,
     @JvmField val startedAt: Long,
-    @JvmField var title: String? = null
+    @JvmField var title: String? = null,
+    @JvmField var avatarUrl: String? = null
 ) : Comparable<StreamInfo>, Parcelable {
     constructor(stream: Stream) : this(
         UserInfo(stream.userId, stream.userLogin, stream.userName),

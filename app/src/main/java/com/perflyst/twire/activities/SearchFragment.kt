@@ -30,6 +30,7 @@ import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.model.Game
 import com.perflyst.twire.model.StreamInfo
+import com.perflyst.twire.tasks.withAvatars
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.AutoSpanBehaviour
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.ChannelAutoSpanBehaviour
@@ -157,7 +158,7 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
                     search.results.map { it.id }.toList(),
                     null
                 ).execute()
-                return streams.streams.map(::StreamInfo).toMutableList()
+                return streams.streams.map(::StreamInfo).withAvatars()
             }
 
         companion object {

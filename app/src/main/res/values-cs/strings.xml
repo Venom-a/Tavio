@@ -36,7 +36,7 @@
     <string name="router_vod_error">Načtení záznamu se nezdařilo.</string>
     <string name="router_error_dialog_title">Chyba adresy URL</string>
     <string name="router_unknown_error">Došlo k neznámé chybě.</string>
-    <string name="router_activity_label">Přehrát přes Twire</string>
+    <string name="router_activity_label">Přehrát přes Tavio</string>
     <string name="stream_external_play_using">Přehrát pomocí…</string>
     <string name="chat_message_option_block">Zablokovat</string>
     <string name="chat_message_option_duplicate">Zkopírovat zprávu</string>
@@ -85,8 +85,8 @@
     <string name="chat_landscape_width">Velikost chatu na šířku</string>
     <string name="settings_general_name">Obecné</string>
     <string name="login_user_no_internet_action">ZKUS TO ZNOVU</string>
-    <string name="login_user_no_internet">K nastavení Twire budeš potřebovat připojení k internetu.</string>
-    <string name="login_user_cancel">Musíš se přihlásit, abys mohl(a) používat Twire, ale…</string>
+    <string name="login_user_no_internet">K nastavení Tavio budeš potřebovat připojení k internetu.</string>
+    <string name="login_user_cancel">Musíš se přihlásit, abys mohl(a) používat Tavio, ale…</string>
     <string name="login_text_line_two">Nejprve se přihlaste na Twitch.</string>
     <string name="my_streams_cell_current_viewers">%,d diváků</string>
     <string name="my_streams_preview_image">Náhled vysílajícího kanálu</string>
@@ -140,9 +140,9 @@
     <string name="login_on_success_message">Ahoj, %s</string>
     <string name="login_user_cancel_action">MÁME TO</string>
     <string name="login_text_line_one">Pojďme začít!</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="welcome_text_line_one">Vítejte v</string>
-    <string name="title_activity_welcome">Nastavení Twire</string>
+    <string name="title_activity_welcome">Nastavení Tavio</string>
     <string name="chat_status_connection_failed">Připojení selhalo</string>
     <string name="chat_status_connecting">Připojování k chatu…</string>
     <string name="chat_send_message_hint">Napište zprávu</string>
@@ -193,7 +193,7 @@
     <string name="retry">Zkusit znovu</string>
     <string name="mute">Ztlumit</string>
     <string name="gen_local_follows_header">Lokální sledování</string>
-    <string name="gen_local_follows_summary">Uživatelé sledovaní ve Twire jsou ukládáni lokálně a nejsou odesíláni na Twitch.</string>
+    <string name="gen_local_follows_summary">Uživatelé sledovaní ve Tavio jsou ukládáni lokálně a nejsou odesíláni na Twitch.</string>
     <string name="gen_wipe_summary">Toto nevymaže sledování na Twitchi.</string>
     <string name="gen_export_summary">Exporty zahrnují lokální a Twitch sledování.</string>
     <string name="gen_import_summary">Toto nepřidá sledování do Twitche.</string>

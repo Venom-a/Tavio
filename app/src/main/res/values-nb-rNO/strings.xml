@@ -7,7 +7,7 @@
     <string name="router_vod_error">Klarte ikke å laste inn VOD.</string>
     <string name="router_error_dialog_title">URL-feil</string>
     <string name="router_unknown_error">Ukjent feil.</string>
-    <string name="router_activity_label">Spill med Twire</string>
+    <string name="router_activity_label">Spill med Tavio</string>
     <string name="stream_external_play_using">Spill med…</string>
     <string name="chat_message_option_block">Blokker</string>
     <string name="chat_message_option_duplicate">Duplisert melding</string>
@@ -69,14 +69,14 @@
     <string name="skip_text">Hopp over</string>
     <string name="login_on_success_message">Hei, %s</string>
     <string name="login_user_no_internet_action">Prøv igjen</string>
-    <string name="login_user_no_internet">Du må ha en internett-tilknytning for å sette opp Twire.</string>
+    <string name="login_user_no_internet">Du må ha en internett-tilknytning for å sette opp Tavio.</string>
     <string name="login_user_cancel_action">Skjønner</string>
-    <string name="login_user_cancel">Du må logge inn for å bruke Twire…</string>
+    <string name="login_user_cancel">Du må logge inn for å bruke Tavio…</string>
     <string name="login_text_line_two">Først, logg inn på Twitch.</string>
     <string name="login_text_line_one">La oss begynne</string>
-    <string name="welcome_text_line_two">Twire</string>
+    <string name="welcome_text_line_two">Tavio</string>
     <string name="welcome_text_line_one">Velkommen til</string>
-    <string name="title_activity_welcome">Twire-oppsett</string>
+    <string name="title_activity_welcome">Tavio-oppsett</string>
     <string name="my_streams_cell_current_viewers">%,d seere</string>
     <string name="my_streams_preview_image">Forhåndsvisning av sanntidskanalen</string>
     <string name="chat_status_connection_failed">Tilkobling mislyktes</string>
@@ -179,7 +179,7 @@
     <string name="chat_enable_emote_ffz">Skru på FrankerFaceZ (FFZ)-smilefjes</string>
     <string name="chat_paused">Sludring pauset som følge av rulling.</string>
     <string name="gen_local_follows_header">Lokale følginger</string>
-    <string name="gen_local_follows_summary">Brukere fulgt i Twire lagres lokalt og sendes ikke til Twitch.</string>
+    <string name="gen_local_follows_summary">Brukere fulgt i Tavio lagres lokalt og sendes ikke til Twitch.</string>
     <string name="menu_playback">Avspillingsinnstillinger</string>
     <string name="skip_silence">Hopp over stillhet</string>
     <string name="gen_dialog_import_follows_action">Importer</string>

@@ -14,7 +14,7 @@ android {
     ndkVersion = "25.0.8775105"
 
     defaultConfig {
-        applicationId = "com.perflyst.twire"
+        applicationId = "app.tavio.player"
         minSdk = 21
         targetSdk = 35
         versionCode = 538
@@ -34,19 +34,19 @@ android {
                     "proguard-rules.pro"
                 )
             )
-            resValue("string", "app_name", "Twire")
+            resValue("string", "app_name", "Tavio")
             signingConfig = signingConfigs.getByName("debug")
         }
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
-            resValue("string", "app_name", "Twire Debug")
+            resValue("string", "app_name", "Tavio Debug")
         }
     }
 
     applicationVariants.all {
         outputs.all {
-            (this as BaseVariantOutputImpl).outputFileName = "Twire-${versionName}.apk"
+            (this as BaseVariantOutputImpl).outputFileName = "Tavio-${versionName}.apk"
         }
     }
 

@@ -18,7 +18,7 @@
     <string name="true_night_theme_name">Yö</string>
     <string name="night_theme_name">Tumma</string>
     <string name="today">Tänään</string>
-    <string name="welcome_text_line_two">Twireen</string>
+    <string name="welcome_text_line_two">Tavioon</string>
     <string name="welcome_text_line_one">Tervetuloa</string>
     <string name="black_theme_name">Musta</string>
     <string name="purple_theme_name">Violetti</string>
@@ -37,7 +37,7 @@
     <string name="router_vod_error">Tallenteen lataaminen epäonnistui.</string>
     <string name="router_error_dialog_title">URL virhe</string>
     <string name="router_unknown_error">Tuntematon virhe.</string>
-    <string name="router_activity_label">Toista Twirellä</string>
+    <string name="router_activity_label">Toista Taviolla</string>
     <string name="stream_external_play_using">Toista käyttäen…</string>
     <string name="stream_sleep_timer_started_minutes_only">Uniajastin käynnistetty. Striimi keskeytetään %d minuutin kuluttua.</string>
     <string name="stream_sleep_timer_started">Uniajastin käynnistetty. Striimi keskeytetään %1$d tunnissa ja %2$d minuutissa.</string>
@@ -88,12 +88,12 @@
     <string name="my_streams_cell_current_viewers">%,d katsojaa</string>
     <string name="login_on_success_message">Hei %s</string>
     <string name="login_user_no_internet_action">KOKEILE UUDESTAAN</string>
-    <string name="login_user_no_internet">Tarvitset nettiyhteyden saadaksesi Twiren toimimaan.</string>
+    <string name="login_user_no_internet">Tarvitset nettiyhteyden saadaksesi Tavion toimimaan.</string>
     <string name="login_user_cancel_action">YMMÄRRETTY</string>
-    <string name="login_user_cancel">Sinun pitää käyttää Twireä kirjautumiseen…</string>
+    <string name="login_user_cancel">Sinun pitää käyttää Tavioä kirjautumiseen…</string>
     <string name="login_text_line_two">Kirjaudu ensin Twitchiin.</string>
     <string name="login_text_line_one">Laitetaan sinut kuntoon!</string>
-    <string name="title_activity_welcome">Twiren asettelu</string>
+    <string name="title_activity_welcome">Tavion asettelu</string>
     <string name="skip_text">OHITA</string>
     <string name="chat_landscape_width_dialog">Chatin leveys</string>
     <string name="chat_landscape_width">Chatin leveys sivuttain käännettynä</string>
@@ -198,7 +198,7 @@
     <string name="player_proxy_custom">Mukautettu välityspalvelin</string>
     <string name="streamerInfo_chat_tab">Pikakeskustelu</string>
     <string name="chat_paused">Pikakeskustelu keskeytetty vierityksen vuoksi.</string>
-    <string name="gen_local_follows_summary">Käyttäjät, joita seurataan Twiressä, tallennetaan paikallisesti, eikä niitä lähetetä Twitchiin.</string>
+    <string name="gen_local_follows_summary">Käyttäjät, joita seurataan Taviossa, tallennetaan paikallisesti, eikä niitä lähetetä Twitchiin.</string>
     <string name="gen_export_summary">Vienti sisältää paikallisen ja Twitchin seuraavat.</string>
     <string name="gen_import_summary">Tämä ei lisää seuraajia Twitchiin.</string>
     <string name="settings_general_image_proxy_url_placeholder">API-URL</string>
