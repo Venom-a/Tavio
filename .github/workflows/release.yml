@@ -11,6 +11,7 @@ on:
       - "app/**"
       - "gradle/**"
       - "**.gradle*"
+      - ".github/fdroid/**"
       - ".github/workflows/release.yml"
 
 permissions:
@@ -61,3 +62,62 @@ jobs:
           fi
           gh release create "v$VERSION" "$APK" \
             --latest --target "$GITHUB_SHA" --title "Tavio $VERSION" --notes-file .github/release-notes.md
+
+  # Puts the newest releases in Tavio's own F-Droid repository, which is the website of this project
+  # (the gh-pages branch): https://venom-a.github.io/Tavio/fdroid/repo
+  fdroid:
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    concurrency: fdroid
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up fdroidserver
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fdroid"
+          "$RUNNER_TEMP/fdroid/bin/pip" install --quiet fdroidserver==2.4.6
+          echo "$RUNNER_TEMP/fdroid/bin" >> "$GITHUB_PATH"
+
+      - name: Get the newest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/apks" "$RUNNER_TEMP/site"
+          for TAG in $(gh release list --exclude-drafts --exclude-pre-releases --limit 3 --json tagName --jq '.[].tagName'); do
+            gh release download "$TAG" --pattern '*.apk' --dir "$RUNNER_TEMP/apks"
+          done
+          # Goes on with the published repository, which knows when each version was added
+          if git fetch --depth 1 origin gh-pages; then
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/site"
+          fi
+
+      - name: Build the repository
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          TAVIO_KEYSTORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+        run: |
+          export TAVIO_KEYSTORE="$RUNNER_TEMP/tavio-release.jks"
+          trap 'rm -f "$TAVIO_KEYSTORE"' EXIT
+          echo "$SIGNING_KEY" | base64 -d > "$TAVIO_KEYSTORE"
+          bash .github/fdroid/build.sh "$RUNNER_TEMP/site" "$RUNNER_TEMP/apks"
+          test -f "$RUNNER_TEMP/site/fdroid/repo/entry.jar"
+
+      - name: Publish the repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/site"
+          # One commit without history, or every old APK would stay in the project forever
+          git init --quiet --initial-branch gh-pages
+          git add --all
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --message "F-Droid repository"
+          git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
+            push --force "https://github.com/$GITHUB_REPOSITORY.git" gh-pages

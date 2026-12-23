@@ -1,0 +1,17 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Needs Twitch, which is not free software.
+Categories:
+  - Internet
+  - Multimedia
+License: GPL-3.0-only
+AuthorName: Venom-a
+WebSite: https://github.com/Venom-a/Tavio
+SourceCode: https://github.com/Venom-a/Tavio
+Changelog: https://github.com/Venom-a/Tavio/releases
+Donate: https://ko-fi.com/venom21
+
+Name: Tavio
+
+# Refuses every APK that isn't signed with Tavio's private key
+AllowedAPKSigningKeys: ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837

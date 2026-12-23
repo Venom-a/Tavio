@@ -1,0 +1,3 @@
+- Tavio uses its own Twitch login and is signed with a private key
+- If you have version 1.0.1 or older: install this one, log in, then delete the old Tavio
+- The login no longer asks for permission to change your follows
