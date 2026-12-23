@@ -29,9 +29,17 @@ jobs:
           distribution: 'temurin'
 
       - name: Build and test
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          TAVIO_KEYSTORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
         run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            export TAVIO_KEYSTORE="$RUNNER_TEMP/tavio-release.jks"
+            echo "$SIGNING_KEY" | base64 -d > "$TAVIO_KEYSTORE"
+          fi
           chmod +x gradlew
-          ./gradlew testDebugUnitTest assembleDebug --stacktrace
+          ./gradlew testDebugUnitTest assembleRelease --stacktrace
+          rm -f "$RUNNER_TEMP/tavio-release.jks"
 
       - name: Publish new version
         if: github.ref == 'refs/heads/master'
@@ -43,5 +51,13 @@ jobs:
             echo "Version $VERSION is already released"
             exit 0
           fi
-          gh release create "v$VERSION" "app/build/outputs/apk/debug/Tavio-$VERSION.apk" \
+          APK="app/build/outputs/apk/release/Tavio-$VERSION.apk"
+          # Phones only install updates that have the same key as the version before
+          KEY=ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          if ! "$APKSIGNER" verify --print-certs "$APK" | grep -q "SHA-256 digest: $KEY"; then
+            echo "::error::Not published: the app isn't signed with the private key. Check the secrets SIGNING_KEY and KEY_STORE_PASSWORD."
+            exit 1
+          fi
+          gh release create "v$VERSION" "$APK" \
             --latest --target "$GITHUB_SHA" --title "Tavio $VERSION" --notes-file .github/release-notes.md

@@ -1,8 +1,8 @@
 package com.perflyst.twire.misc
 
 object SecretKeys {
-    /* This client ID is registered with the redirect_uri http://localhost/oauth_authorizing */
-    const val APPLICATION_CLIENT_ID: String = "udwgiakj4ha4t7nim7r01px4e9fjqj"
+    /* This client ID is registered with the redirect_uri https://localhost/oauth_authorizing */
+    const val APPLICATION_CLIENT_ID: String = "g3q14vzx4art83wrmsfw5t6rebxtri"
 
     const val NO_LOG_IN_ACCESS_TOKEN: String = ""
 

@@ -42,7 +42,7 @@ import timber.log.Timber
 class LoginFragment : BindingFragment<ActivityLoginBinding>(ActivityLoginBinding::inflate) {
     private val loginUrl = "https://id.twitch.tv/oauth2/authorize" +
             "?client_id=" + SecretKeys.APPLICATION_CLIENT_ID +
-            "&redirect_uri=http%3A%2F%2Flocalhost/oauth_authorizing" +
+            "&redirect_uri=https%3A%2F%2Flocalhost/oauth_authorizing" +
             "&response_type=token" +
             "&scope=" + Constants.TWITCH_SCOPES.joinToString("%20")
 
@@ -171,7 +171,7 @@ class LoginFragment : BindingFragment<ActivityLoginBinding>(ActivityLoginBinding
         if (!url.startsWith(REDIRECT_URL)) return false
         if (hasToken) return true
 
-        // http://localhost/oauth_authorizing#access_token=<token>&scope=<scopes>&token_type=bearer
+        // https://localhost/oauth_authorizing#access_token=<token>&scope=<scopes>&token_type=bearer
         val token = "$REDIRECT_URL?${url.toUri().encodedFragment.orEmpty()}".toUri()
             .getQueryParameter("access_token")
         if (token.isNullOrEmpty()) {
@@ -230,7 +230,7 @@ class LoginFragment : BindingFragment<ActivityLoginBinding>(ActivityLoginBinding
     }
 
     private companion object {
-        const val REDIRECT_URL = "http://localhost/oauth_authorizing"
+        const val REDIRECT_URL = "https://localhost/oauth_authorizing"
         const val MAX_WAIT_FOR_FOLLOWS = 15_000L
     }
 }

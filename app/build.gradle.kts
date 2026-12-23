@@ -14,13 +14,14 @@ android {
     ndkVersion = "25.0.8775105"
 
     defaultConfig {
-        applicationId = "app.tavio.player"
+        // Never change this, or the signing key: phones would see another app instead of an update
+        applicationId = "io.github.venom_a.tavio"
         minSdk = 21
         targetSdk = 35
         // Raise both for every release: GitHub publishes a new version when versionName changes, and
         // phones only install an update when versionCode is not lower than before
-        versionCode = 541
-        versionName = "1.0.1"
+        versionCode = 542
+        versionName = "1.1.0"
 
         vectorDrawables.useSupportLibrary = true
 
@@ -28,19 +29,31 @@ android {
     }
 
     signingConfigs {
-        // Shared by all builds so they install over each other. This key is public, so anyone can
-        // sign with it: use a private one before publishing in an app store.
+        // Shared by all test builds so they install over each other. This key is public, so anyone
+        // can sign with it: never publish an app with it.
         getByName("debug") {
             storeFile = file("test-builds.keystore")
             storePassword = "android"
             keyAlias = "tavio-test"
             keyPassword = "android"
         }
+
+        // The private key is not in the project. Without it the release build isn't signed.
+        val privateKey = System.getenv("TAVIO_KEYSTORE")
+        if (!privateKey.isNullOrEmpty()) {
+            create("release") {
+                storeFile = file(privateKey)
+                storePassword = System.getenv("TAVIO_KEYSTORE_PASSWORD")
+                keyAlias = "tavio"
+                keyPassword = System.getenv("TAVIO_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
+            // Removes classes that are only looked up by name, such as the one that opens clips
+            isMinifyEnabled = false
             setProguardFiles(
                 listOf(
                     getDefaultProguardFile("proguard-android.txt"),
@@ -48,7 +61,7 @@ android {
                 )
             )
             resValue("string", "app_name", "Tavio")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
         debug {
             applicationIdSuffix = ".debug"

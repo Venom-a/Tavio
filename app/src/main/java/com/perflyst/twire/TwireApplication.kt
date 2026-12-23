@@ -42,7 +42,9 @@ class TwireApplication : Application() {
 
         if (!BuildConfig.DEBUG) {
             SentryAndroid.init(this) { options: SentryAndroidOptions? ->
-                options!!.isEnableDeduplication = false
+                // Without an address the crash reports are off, but no value at all is an error
+                if (options!!.dsn == null) options.dsn = ""
+                options.isEnableDeduplication = false
                 options.setBeforeSend { event, hint ->
                     event.user = null
                     event.breadcrumbs = null
