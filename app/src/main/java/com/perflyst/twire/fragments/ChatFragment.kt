@@ -478,24 +478,27 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     ) {
         if (!subscriberEmotesLoaded.isEmpty() && adapter != null && context != null) {
             Timber.d("Adding subscriber emotes: %s", subscriberEmotesLoaded.size)
-
-            val icon = AppCompatResources.getDrawable(requireContext(), R.drawable.ic_attach_money)
-                ?: return
-            icon.colorFilter = PorterDuffColorFilter(
-                unselectedTabColorRes!!,
-                PorterDuff.Mode.SRC_IN
-            )
-
-            val newTab = mEmoteTabs.newTab()
-            newTab.setIcon(icon)
-            mEmoteTabs.addTab(newTab, adapter.subscribePosition, false)
-            adapter.showSubscriberEmote = true
-            adapter.notifyDataSetChanged()
-
             subscriberEmotes = ArrayList(subscriberEmotesLoaded)
+            // Also called when the chat connects again
+            if (!adapter.showSubscriberEmote) addSubscriberTab(adapter)
             if (isLoggedIn) subscriberEmotesFragment?.addSubscriberEmotes()
         }
         checkRecentEmotes()
+    }
+
+    private fun addSubscriberTab(adapter: EmotesPagerAdapter) {
+        val icon = AppCompatResources.getDrawable(requireContext(), R.drawable.ic_attach_money)
+            ?: return
+        icon.colorFilter = PorterDuffColorFilter(
+            unselectedTabColorRes!!,
+            PorterDuff.Mode.SRC_IN
+        )
+
+        val newTab = mEmoteTabs.newTab()
+        newTab.setIcon(icon)
+        mEmoteTabs.addTab(newTab, adapter.subscribePosition, false)
+        adapter.showSubscriberEmote = true
+        adapter.notifyDataSetChanged()
     }
 
     /**
@@ -1083,7 +1086,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         }
 
         internal fun addTwitchEmotes() {
-            if (twitchEmotes != null && mAdapter != null) {
+            if (twitchEmotes != null && mAdapter != null && mAdapter!!.itemCount == 0) {
                 mAdapter!!.addEmotes(twitchEmotes!!)
             }
         }
@@ -1264,13 +1267,18 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
                 EmoteGridFragment.newInstance(EmoteFragmentType.CUSTOM, delegate)
         }
 
-        override fun getItem(position: Int): Fragment {
-            var position = position
-            if (!showSubscriberEmote && position >= subscribePosition) {
-                position++
-            }
+        /** The pages after the subscriber emotes move when those are added */
+        private fun pageAt(position: Int) =
+            if (!showSubscriberEmote && position >= subscribePosition) position + 1 else position
 
-            return when (position) {
+        // The pages are remembered by this, so it must stay the same when they move
+        override fun getItemId(position: Int): Long = pageAt(position).toLong()
+
+        override fun getItemPosition(item: Any): Int =
+            (0..<count).firstOrNull { getItem(it) === item } ?: POSITION_NONE
+
+        override fun getItem(position: Int): Fragment {
+            return when (pageAt(position)) {
                 recentPosition -> recentEmotesFragment!!
                 twitchPosition -> twitchEmotesFragment!!
                 subscribePosition -> subscriberEmotesFragment!!

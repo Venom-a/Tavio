@@ -1,0 +1,2 @@
+- Fixed a crash in the emote picker for people with subscriber emotes
+- Emotes and the subscriber tab no longer show up twice after the chat reconnects

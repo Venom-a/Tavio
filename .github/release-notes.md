@@ -1,15 +1,9 @@
-Tavio 1.1.0 moves this open source Twitch client for Android to its own Twitch login and its own signing key.
+Tavio 1.1.1 fixes a crash in the emote picker of this open source Twitch client for Android.
 
-**You need to install Tavio again this one time**
-- Android sees this version as a new app, so it doesn't update version 1.0.1 or older. Install it, log in, then delete the old Tavio.
-- Your settings don't move over. Your follows come from Twitch, so they are there after you log in.
-- Later versions install over this one as usual.
+**Fixed**
+- The app could crash in the emote picker when your subscriber emotes loaded
+- Twitch emotes and the subscriber tab no longer show up twice after the chat reconnects
 
-**Why**
-- Tavio now has its own app ID on Twitch, instead of using the one from Twire
-- Releases are signed with a private key, so nobody else can make an update for your Tavio. The versions before were test builds.
-
-**Changed**
-- The login no longer asks for permission to change your follows, because Twitch doesn't let other apps do that
+**Coming from version 1.0.1 or older?** Android sees this as a new app. Install it, log in, then delete the old Tavio. It installs over version 1.1.0 as usual.
 
 **Install:** download the `.apk` below and open it on your phone (Android 5.0 or newer).
