@@ -7,11 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.View.OnLongClickListener
 import android.view.ViewGroup
-import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.AlphaAnimation
-import android.view.animation.Animation
-import android.view.animation.AnimationSet
-import android.view.animation.TranslateAnimation
 import android.widget.ImageView
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
@@ -31,7 +27,6 @@ import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.service.AnimationService
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import java.util.concurrent.TimeUnit
-import kotlin.math.ceil
 
 /**
  * Created by Sebastian Rask on 03-04-2016.
@@ -40,7 +35,6 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
     val recyclerView: AutoSpanRecyclerView,
     var context: Context
 ) : RecyclerView.Adapter<T?>() {
-    private val translateLength: Int
     val cardWidth: Int
     private val mOnClickListener: View.OnClickListener
     private val mOnLongClickListener: OnLongClickListener
@@ -69,7 +63,6 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
         mLastPosition = -1
         topMarginFirst = context.resources.getDimension(this.topMarginResource).toInt()
         cardWidth = calculateCardWidth()
-        translateLength = context.resources.displayMetrics.heightPixels - topMarginFirst
         sortElements = true
         animateInsert = true
         // A card that is being removed or refreshed has no position anymore
@@ -201,18 +194,16 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
         }
 
         request.into(viewHolder.previewView)
-        parentFragment?.startPostponedEnterTransition()
     }
 
-    private fun animateInsert(position: Int, viewToInsert: View) {
+    protected fun animateInsert(position: Int, viewToInsert: View) {
         if (!animateInsert) {
             return
         }
 
         // Animate the cards insert if the card has not already been shown
-        val row = ceil((1.0 + position) / recyclerView.spanCount).toInt() - 1
         if (!recyclerView.hasScrolled() && position > mLastPosition) {
-            AnimationService.setAdapterInsertAnimation(viewToInsert, row, translateLength)
+            AnimationService.setAdapterInsertAnimation(viewToInsert)
             mLastPosition = position
         }
     }
@@ -257,51 +248,24 @@ abstract class MainActivityAdapter<E, T : ElementsViewHolder>(
     }
 
     /**
-     * Hides every currently shown element in the recyclerview. When the last view has been hidden
+     * Fades out every currently shown element in the recyclerview. When they are gone
      * clearNoAnimation() is called
      *
-     * @return The time is takes for the last element to hide
+     * @return The time it takes for the elements to hide
      */
     fun clear(): Int {
-        val animationDuration = 300
-        val baseDelay = 50
+        val animationDuration = 200
 
-        val startPosition = recyclerView.manager.findFirstVisibleItemPosition()
-        val endPosition = recyclerView.manager.findLastVisibleItemPosition()
-
-        var timeBeforeLastAnimIsDone = animationDuration
-        for (i in startPosition..endPosition) {
-            val delay = (i - startPosition) * baseDelay
-
-            val translateLength = context.resources.displayMetrics.heightPixels
-            val mTranslateAnim: Animation =
-                TranslateAnimation(0f, 0f, 0f, translateLength.toFloat())
-            val mAlphaAnim: Animation = AlphaAnimation(1f, 0f)
-
-            val mAnimSet = AnimationSet(true)
-            mAnimSet.addAnimation(mTranslateAnim)
-            mAnimSet.addAnimation(mAlphaAnim)
-            mAnimSet.setDuration(animationDuration.toLong())
-            mAnimSet.interpolator = AccelerateDecelerateInterpolator()
-            mAnimSet.setFillAfter(true)
-            mAnimSet.setFillBefore(true)
-
-            Handler().postDelayed({
-                val v = recyclerView.manager.getChildAt(i)
-                v?.startAnimation(mAnimSet)
-            }, delay.toLong())
-
-            if (i == endPosition) {
-                timeBeforeLastAnimIsDone = animationDuration + delay
-            }
+        for (i in 0 until recyclerView.childCount) {
+            val fadeOut = AlphaAnimation(1f, 0f)
+            fadeOut.duration = animationDuration.toLong()
+            fadeOut.fillAfter = true
+            recyclerView.getChildAt(i).startAnimation(fadeOut)
         }
 
-        Handler().postDelayed(
-            { this.clearNoAnimation() },
-            timeBeforeLastAnimIsDone.toLong()
-        )
+        Handler().postDelayed({ this.clearNoAnimation() }, animationDuration.toLong())
 
-        return timeBeforeLastAnimIsDone
+        return animationDuration
     }
 
     /**

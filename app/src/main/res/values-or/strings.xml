@@ -17,11 +17,7 @@
     <string name="playback_speed_display">%.2fଗୁଣ</string>
     <string name="playback_speed">%.2f</string>
     <string name="stream_backward">୧୦ ସେକେଣ୍ଡ ପଛକୁ</string>
-    <string name="welcome_text_line_one">Tavioକୁ</string>
-    <string name="login_user_cancel_action">ବୁଝିଗଲି</string>
-    <string name="welcome_text_line_two">ସ୍ୱାଗତ</string>
     <string name="login_user_no_internet_action">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
-    <string name="skip_text">ବାଦ୍ ଦିଅ</string>
     <string name="preview_game_title">ଖେଳ ଆଖ୍ୟା</string>
     <string name="appearance_theme_color_title">ଥିମ୍</string>
     <string name="navigation_drawer_search_title">ସନ୍ଧାନ</string>

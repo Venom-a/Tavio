@@ -11,7 +11,6 @@ class VODAutoSpanBehaviour : AutoSpanBehaviour {
     override val elementSizeName: String get() = context.getString(R.string.card_size_large)
 
     override fun getElementWidth(context: Context): Int {
-        return context.resources.getDimension(R.dimen.stream_card_min_width)
-            .toInt() + context.resources.getDimension(R.dimen.stream_card_left_margin).toInt()
+        return context.resources.getDimension(R.dimen.video_row_min_width).toInt()
     }
 }

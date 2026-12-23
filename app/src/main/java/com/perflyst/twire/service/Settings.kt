@@ -50,13 +50,13 @@ object Settings {
     private const val STREAM_PLAYER_PROXY = "streamPlayerProxy"
     private const val APPEARANCE_STREAM_STYLE = "appStreamStyle"
     private const val APPEARANCE_GAME_STYLE = "appGameStyle"
-    private const val APPEARANCE_FOLLOW_STYLE = "appFollowStyle"
     private const val APPEARANCE_STREAM_SIZE = "appStreamSize"
     private const val APPEARANCE_GAME_SIZE = "appGameSize"
-    private const val APPEARANCE_STREAMER_SIZE = "appStreamerSize"
     private const val THEME_CHOSEN = "themeColorScheme"
     private const val STREAM_PREF_QUALITY = "streamQualPref"
     private const val STREAM_VOD_PROGRESS = "streamVodProgress"
+    private const val CHANNEL_VISIT = "channelVisit"
+    private const val FOLLOWED_CHANNELS_SORT = "followedChannelsSort"
     private const val STREAM_VOD_LENGTH = "streamVodLength"
     private const val STREAM_SLEEP_HOUR = "streamSleepHour"
     private const val STREAM_SLEEP_MINUTE = "streamSleepMinute"
@@ -64,7 +64,6 @@ object Settings {
     private const val SKIP_SILENCE = "playbackSkipSilence"
     private const val SETUP_IS_SETUP = "setupIsSetup"
     private const val SETUP_IS_LOGGED_IN = "setupIsLoggedIn"
-    private const val TIP_IS_SHOWN = "tipsAreShown"
     private const val GENERAL_START_PAGE = "genUserStartPage"
     private const val CHAT_EMOTE_SIZE = "chatEmoteSize"
     private const val CHAT_MESSAGE_SIZE = "chatMessageSize"
@@ -121,6 +120,13 @@ object Settings {
                     .findFirst()
                     .orElse(Theme.VIOLET_DARK)
                 theme = newTheme
+            }
+            // The start page is stored by its title, and this one used to have another
+            if (preferences.getString(GENERAL_START_PAGE, null) == "Top games") {
+                putString(
+                    GENERAL_START_PAGE,
+                    context.getString(R.string.navigation_drawer_top_games_title)
+                )
             }
             // Migrate int user ids to string
             try {
@@ -202,24 +208,6 @@ object Settings {
     )
 
     /**
-     * Appearance - The size of the Streamer Card.
-     */
-    @JvmStatic
-    var appearanceChannelSize by Pref(
-        APPEARANCE_STREAMER_SIZE,
-        { context.getString(R.string.card_size_large) }
-    )
-
-    /**
-     * Appearance - The appearance of the Streamer Card.
-     */
-    @JvmStatic
-    var appearanceChannelStyle by Pref(
-        APPEARANCE_FOLLOW_STYLE,
-        { context.getString(R.string.card_style_normal) }
-    )
-
-    /**
      * Appearance - The appearance of the Game Card.
      */
     @JvmStatic
@@ -283,12 +271,6 @@ object Settings {
     var isChatLandscapeSwipeable by Pref(CHAT_LANDSCAPE_ENABLE, true)
 
     /**
-     * Tool tips for showing user functionality when they start the app for the first time.
-     */
-    @JvmStatic
-    var isTipsShown by Pref(TIP_IS_SHOWN, false)
-
-    /**
      * Theme
      */
     @JvmStatic
@@ -332,6 +314,21 @@ object Settings {
     @JvmStatic
     fun getVodProgress(vodID: String): Int =
         preferences.getInt(STREAM_VOD_PROGRESS + vodID, 0)
+
+    /**
+     * Channels - Used to tell which videos are new since the user last looked at a channel
+     */
+    fun setChannelVisited(userId: String) = preferences.edit {
+        putLong(CHANNEL_VISIT + userId, System.currentTimeMillis())
+    }
+
+    /** 0 if the user never opened the channel */
+    fun getChannelVisit(userId: String): Long = preferences.getLong(CHANNEL_VISIT + userId, 0)
+
+    /**
+     * Channels - The order of the live channels
+     */
+    var followedChannelsSort by Pref(FOLLOWED_CHANNELS_SORT, 0)
 
     /**
      * Stream Sleep Timer - Hour

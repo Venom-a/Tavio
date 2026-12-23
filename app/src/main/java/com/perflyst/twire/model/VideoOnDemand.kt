@@ -24,9 +24,9 @@ class VideoOnDemand(
     @JvmField var isBroadcast: Boolean = false,
     @JvmField var channelInfo: ChannelInfo? = null
 ) : Comparable<VideoOnDemand>, Parcelable {
-    constructor(video: Video) : this(
+    constructor(video: Video, gameTitle: String = "") : this(
         video.title,
-        "",
+        gameTitle,
         video.thumbnailUrl,
         video.id,
         video.userLogin,

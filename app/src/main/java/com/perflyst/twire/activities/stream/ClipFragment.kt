@@ -81,13 +81,11 @@ class ClipFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::infla
         fun createClipIntent(
             clip: Clip,
             channel: ChannelInfo?,
-            context: Context,
-            transition: Boolean
+            context: Context
         ): Intent {
             val intent = Intent(context, ClipFragment::class.java)
             intent.putExtra(Constants.KEY_CLIP, Parcels.wrap(clip))
             intent.putExtra(context.getString(R.string.channel_info_intent_object), channel)
-            intent.putExtra(context.getString(R.string.stream_shared_transition), transition)
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
             return intent

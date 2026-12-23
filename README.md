@@ -1,20 +1,41 @@
 <p align="center">
-  <img width="112" src="fastlane/metadata/android/en-US/images/icon.png" alt="Tavio logo">
+  <img width="112" src="fastlane/metadata/android/en-US/images/icon.png" alt="Tavio, open source Twitch client for Android">
 </p>
 
-<h1 align="center">Tavio</h1>
+<h1 align="center">Tavio: open source Twitch client for Android</h1>
 
-<p align="center">An open source, ad-free Twitch browser and stream player for Android.</p>
+<p align="center">A free, lightweight alternative Twitch app for Android, with 7TV, BTTV and FFZ emotes, chat replay, a mini player and ad blocking.</p>
+
+<p align="center">
+  <a href="https://github.com/Venom-a/Tavio/releases/latest"><img src="https://img.shields.io/github/v/release/Venom-a/Tavio?label=download&color=8b5cf6" alt="Download the latest Tavio APK"></a>
+  <img src="https://img.shields.io/badge/Android-5.0%2B-8b5cf6" alt="Android 5.0 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-8b5cf6" alt="GPLv3 license"></a>
+</p>
+
+Tavio is a Twitch stream player and browser for Android phones and tablets. Watch live streams, past broadcasts (VODs) and clips, and chat with your Twitch account.
 
 ## Features
 
-- Built-in adblock
-- VODs with chat replay
-- Custom emotes (BTTV, FFZ and 7TV)
-- Picture-in-picture mode
+**Watch**
+- Live streams, past broadcasts, highlights and clips
+- Mini player inside the app, and picture-in-picture outside it
+- Audio-only mode, background playback and a sleep timer
+- Playback speed and silence skipping
+- Ad blocking for live streams through a stream proxy, which you turn on in the player settings
+
+**Chat**
+- 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes
+- Replies, mentions, badges, subscriptions and raids
+- Chat replay for past broadcasts
+
+**Find streams**
+- See which of the channels you follow are live
+- Search streams, streamers and categories
+- Channel pages with broadcasts, videos, clips and links
+
+**Make it yours**
 - Violet dark and light themes, plus the classic ones
 - Adjustable card sizes and layouts
-- Twitch account support
 
 ## Download
 
@@ -22,7 +43,19 @@
 2. Download the file ending in `.apk`.
 3. Open it on your phone and allow the install.
 
-New versions install over older ones. Tavio is still in early development, so expect some rough edges.
+New versions install over older ones. You need Android 5.0 or newer and a Twitch account.
+
+## Questions
+
+**Is Tavio free?** Yes. It is free and open source, and has no ads of its own.
+
+**Does it block Twitch ads?** It can, for live streams, through a stream proxy. This is off until you choose a proxy in the player settings.
+
+**Does it support 7TV, BTTV and FFZ emotes?** Yes, all three, in live chat and in chat replay.
+
+**Can I follow channels in Tavio?** Twitch doesn't allow other apps to follow or unfollow. Do it on Twitch and Tavio picks up the change.
+
+**Why isn't it on Google Play?** For now, new versions are only published here on GitHub.
 
 ## Donate
 

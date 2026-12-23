@@ -20,12 +20,9 @@ import com.perflyst.twire.activities.ThemeActivity
 import com.perflyst.twire.adapters.MainActivityAdapter
 import com.perflyst.twire.adapters.StreamsAdapter
 import com.perflyst.twire.databinding.ActivityMainBinding
-import com.perflyst.twire.fragments.NavigationDrawerFragment
-import com.perflyst.twire.misc.TooltipWindow
 import com.perflyst.twire.misc.UniversalOnScrollListener
 import com.perflyst.twire.service.AnimationService
 import com.perflyst.twire.service.Service
-import com.perflyst.twire.service.Settings.isTipsShown
 import com.perflyst.twire.tasks.ScrollToStartPositionTask
 import com.perflyst.twire.utils.AnimationListenerAdapter
 import com.perflyst.twire.utils.Execute
@@ -61,9 +58,7 @@ abstract class MainActivity<E> : ThemeActivity() {
 
     protected lateinit var mDecorativeToolbar: Toolbar
     protected lateinit var mAdapter: MainActivityAdapter<E, *>
-    protected lateinit var mDrawerFragment: NavigationDrawerFragment
     protected lateinit var mScrollListener: UniversalOnScrollListener
-    protected var mTooltip: TooltipWindow? = null
 
     // The position of the toolbars for the activity that started the transition to this activity
     private var fromToolbarPosition = 0f
@@ -121,8 +116,6 @@ abstract class MainActivity<E> : ThemeActivity() {
         mMainToolbar = binding.mainToolbar
         mDecorativeToolbar = binding.mainDecorativeToolbar
 
-        mDrawerFragment = binding.drawerFragment.getFragment()
-
         initErrorView()
         initTitleAndIcon()
 
@@ -144,12 +137,6 @@ abstract class MainActivity<E> : ThemeActivity() {
         mToolbarShadow.bringToFront()
         mToolbarShadow.setAlpha(0f)
         mTitleView.bringToFront()
-
-        // Setup Drawer Fragment
-        mDrawerFragment.setUp(
-            binding.followedChannelsDrawerLayout,
-            mMainToolbar
-        )
 
         // Set up the RecyclerView
         mRecyclerView.setBehaviour(constructSpanBehaviour())
@@ -174,16 +161,12 @@ abstract class MainActivity<E> : ThemeActivity() {
             initActivityAnimation()
         }
 
-        Service.increaseNavigationDrawerEdge(binding.followedChannelsDrawerLayout)
-
-        checkForTip()
         customizeActivity()
 
         // Handle insets
         Insetter.builder()
             .padding(WindowInsetsCompat.Type.displayCutout(), LEFT or RIGHT)
             .applyToView(binding.mainContent)
-            .applyToView(binding.drawerFragment)
 
         Insetter.builder()
             .paddingTop(WindowInsetsCompat.Type.systemBars(), false)
@@ -197,7 +180,7 @@ abstract class MainActivity<E> : ThemeActivity() {
                     getResources().getDimension(R.dimen.additional_toolbar_height)
                         .toInt() + insets.top
                 )
-            }.applyToView(binding.getRoot())
+            }.applyToView(binding.mainDecorativeToolbar)
 
         Insetter.builder()
             .marginTop(WindowInsetsCompat.Type.systemBars(), false)
@@ -229,14 +212,6 @@ abstract class MainActivity<E> : ThemeActivity() {
                 checkElementSizeChange()
             }
         }
-    }
-
-    override fun onDestroy() {
-        if (mTooltip != null && mTooltip!!.isTooltipShown) {
-            mTooltip!!.dismissTooltip()
-        }
-
-        super.onDestroy()
     }
 
     override fun onBackPressed() {
@@ -318,44 +293,6 @@ abstract class MainActivity<E> : ThemeActivity() {
     fun hideErrorView() {
         mErrorEmoteView.animate().alpha(0f).start()
         mErrorView.animate().alpha(0f).start()
-    }
-
-    /**
-     * Check if usability Tips should be shown to the user
-     */
-    private fun checkForTip() {
-        if (!isTipsShown) {
-            try {
-                mTooltip = TooltipWindow(this, TooltipWindow.POSITION_TO_RIGHT)
-                mMainToolbar.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
-                    override fun onLayoutChange(
-                        v: View,
-                        left: Int,
-                        top: Int,
-                        right: Int,
-                        bottom: Int,
-                        oldLeft: Int,
-                        oldTop: Int,
-                        oldRight: Int,
-                        oldBottom: Int
-                    ) {
-                        v.removeOnLayoutChangeListener(this)
-
-                        if (!mTooltip!!.isTooltipShown) {
-                            val anchor: View? = Service.getNavButtonView(mMainToolbar)
-                            anchor?.addOnLayoutChangeListener { v1: View?, left1: Int, top1: Int, right1: Int, bottom1: Int, oldLeft1: Int, oldTop1: Int, oldRight1: Int, oldBottom1: Int ->
-                                mTooltip!!.showToolTip(
-                                    anchor,
-                                    getString(R.string.tip_navigate)
-                                )
-                            }
-                        }
-                    }
-                })
-            } catch (e: Exception) {
-                Timber.e(e, "Failed to Show ToolTip")
-            }
-        }
     }
 
     /**

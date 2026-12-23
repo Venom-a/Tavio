@@ -1,16 +1,22 @@
 package com.perflyst.twire
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.Player.PositionInfo
+import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.Util
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.SeekParameters
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -35,7 +41,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
-        val player: ExoPlayer = ExoPlayer.Builder(this, mediaSourceFactory)
+        val player: ExoPlayer = ExoPlayer.Builder(this, createRenderersFactory(), mediaSourceFactory)
             .setSeekParameters(SeekParameters.CLOSEST_SYNC)
             .setSeekBackIncrementMs(10000)
             .setSeekForwardIncrementMs(10000)
@@ -55,6 +61,14 @@ class PlaybackService : MediaSessionService() {
                 setVodProgress(oldPosition.mediaItem!!.mediaId, oldPosition.positionMs)
             }
 
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                // These are choices for recordings, and would make a live stream stutter
+                if (mediaItem != null && mediaItem.mediaId.isEmpty()) {
+                    player.setPlaybackSpeed(1f)
+                    player.skipSilenceEnabled = false
+                }
+            }
+
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
                 val media = player.currentMediaItem
                 if (media != null) {
@@ -66,6 +80,35 @@ class PlaybackService : MediaSessionService() {
                 }
             }
         })
+    }
+
+    /**
+     * The same as the default, but with a silence skipper that leaves room around speech
+     */
+    private fun createRenderersFactory() = object : DefaultRenderersFactory(this) {
+        override fun buildAudioSink(
+            context: Context,
+            enableFloatOutput: Boolean,
+            enableAudioTrackPlaybackParams: Boolean
+        ): AudioSink {
+            val silenceSkipper = SilenceSkippingAudioProcessor(
+                SILENCE_BUFFER_US * STEREO_BYTES_PER_FRAME,
+                0f, // Remove everything between the two halves of the buffer
+                SILENCE_BUFFER_US * STEREO_BYTES_PER_FRAME,
+                100, // Don't fade the halves, as they can contain soft starts and ends of words
+                SilenceSkippingAudioProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL
+            )
+
+            return DefaultAudioSink.Builder(context)
+                .setEnableFloatOutput(enableFloatOutput)
+                .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+                .setAudioProcessorChain(
+                    DefaultAudioSink.DefaultAudioProcessorChain(
+                        emptyArray(), silenceSkipper, SonicAudioProcessor()
+                    )
+                )
+                .build()
+        }
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
@@ -128,6 +171,18 @@ class PlaybackService : MediaSessionService() {
     }
 
     companion object {
+        /**
+         * Pauses up to this long are left alone. Longer ones are shortened to it: half is kept after
+         * the last sound, and half before the next one.
+         */
+        private const val SILENCE_BUFFER_US = 2_000_000L
+
+        /**
+         * Media3 uses the number of frames in the minimum silence as a number of bytes, which makes
+         * it this many times too short for 16 bit stereo. Mono pauses are kept twice as long.
+         */
+        private const val STEREO_BYTES_PER_FRAME = 4
+
         private val dataSourceFactory = DefaultHttpDataSource.Factory()
             .setUserAgent("Tavio")
             .setDefaultRequestProperties(object : HashMap<String, String>() {

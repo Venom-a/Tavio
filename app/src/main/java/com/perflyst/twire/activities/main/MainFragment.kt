@@ -4,13 +4,9 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.View
-import android.view.animation.Animation
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import androidx.core.os.bundleOf
-import androidx.core.view.GravityCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.insets.GradientProtection
 import androidx.core.view.insets.Protection
@@ -18,31 +14,21 @@ import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import androidx.transition.Fade
-import androidx.transition.Slide
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.perflyst.twire.R
-import com.perflyst.twire.activities.SearchFragment
 import com.perflyst.twire.adapters.MainActivityAdapter
-import com.perflyst.twire.adapters.StreamsAdapter
 import com.perflyst.twire.databinding.ActivityMainBinding
 import com.perflyst.twire.fragments.BindingFragment
-import com.perflyst.twire.fragments.NavigationDrawerFragment
-import com.perflyst.twire.misc.TooltipWindow
 import com.perflyst.twire.misc.UniversalOnScrollListener
 import com.perflyst.twire.misc.addBackPressed
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.misc.navigateToLogin
 import com.perflyst.twire.misc.popBackStack
-import com.perflyst.twire.service.AnimationService
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.isLoggedIn
-import com.perflyst.twire.service.Settings.isTipsShown
 import com.perflyst.twire.tasks.ScrollToStartPositionTask
-import com.perflyst.twire.utils.AnimationListenerAdapter
 import com.perflyst.twire.utils.Execute
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.AutoSpanBehaviour
@@ -50,9 +36,6 @@ import dev.chrisbanes.insetter.Insetter
 import dev.chrisbanes.insetter.Side.LEFT
 import dev.chrisbanes.insetter.Side.RIGHT
 import dev.chrisbanes.insetter.ViewState
-import timber.log.Timber
-import java.util.concurrent.TimeUnit
-import kotlin.math.abs
 
 abstract class MainFragment<E> :
     BindingFragment<ActivityMainBinding>(ActivityMainBinding::inflate) {
@@ -76,14 +59,7 @@ abstract class MainFragment<E> :
 
     protected lateinit var mDecorativeToolbar: Toolbar
     protected lateinit var mAdapter: MainActivityAdapter<E, *>
-    protected var mDrawerFragment: NavigationDrawerFragment? = null
     protected lateinit var mScrollListener: UniversalOnScrollListener
-    protected var mTooltip: TooltipWindow? = null
-
-    // The position of the toolbars for the activity that started the transition to this activity
-    private var fromToolbarPosition = 0f
-    private var fromMainToolbarPosition = 0f
-    private var isTransitioned = false
 
     private var animated = false
 
@@ -124,10 +100,6 @@ abstract class MainFragment<E> :
     override fun onViewCreated(view: View, savedInstance: Bundle?) {
         super.onViewCreated(view, savedInstance)
 
-        // Wait for the first thumbnails so shared transitions look right, but not for long: with an
-        // empty list or no connection none ever load, and the screen would stay blank
-        postponeEnterTransition(300, TimeUnit.MILLISECONDS)
-
         mProgressView = binding.progressView
         mSwipeRefreshLayout = binding.swipeContainer
         mRecyclerView = binding.mainList
@@ -138,8 +110,6 @@ abstract class MainFragment<E> :
         mErrorEmoteView = binding.emoteErrorView
         mMainToolbar = binding.mainToolbar
         mDecorativeToolbar = binding.mainDecorativeToolbar
-
-        mDrawerFragment = binding.drawerFragment.getFragment<NavigationDrawerFragment>()
 
         initErrorView()
         initTitleAndIcon()
@@ -158,12 +128,6 @@ abstract class MainFragment<E> :
         mToolbarShadow.setAlpha(0f)
         mTitleView.bringToFront()
 
-        // Setup Drawer Fragment
-        mDrawerFragment!!.setUp(
-            binding.followedChannelsDrawerLayout,
-            mMainToolbar
-        )
-
         // Set up the RecyclerView
         mRecyclerView.setBehaviour(constructSpanBehaviour())
         mAdapter = constructAdapter(mRecyclerView)
@@ -181,18 +145,10 @@ abstract class MainFragment<E> :
         )
         mRecyclerView.addOnScrollListener(mScrollListener)
 
-        // Only animate when the view is first started, not when screen rotates
-        if (!animated) {
-            animated = true
-            mTitleView.setAlpha(0f)
-            initActivityAnimation()
-        } else {
-            mAdapter.disableInsertAnimation()
-        }
+        // Only animate the cards when the page is first opened, not when the screen rotates
+        if (animated) mAdapter.disableInsertAnimation()
+        animated = true
 
-        Service.increaseNavigationDrawerEdge(binding.followedChannelsDrawerLayout)
-
-        checkForTip()
         customizeActivity()
         setupNavigation()
         setupLoginPrompt()
@@ -203,7 +159,6 @@ abstract class MainFragment<E> :
         Insetter.builder()
             .padding(WindowInsetsCompat.Type.displayCutout(), LEFT or RIGHT)
             .applyToView(binding.mainContent)
-            .applyToView(binding.drawerFragment)
 
         Insetter.builder()
             .paddingTop(WindowInsetsCompat.Type.systemBars(), false)
@@ -217,15 +172,11 @@ abstract class MainFragment<E> :
                     resources.getDimension(R.dimen.additional_toolbar_height)
                         .toInt() + insets.top
                 )
-            }.applyToView(binding.getRoot())
+            }.applyToView(binding.mainDecorativeToolbar)
 
         Insetter.builder()
             .marginTop(WindowInsetsCompat.Type.systemBars(), false)
             .applyToView(binding.iconContainer)
-
-        Insetter.builder()
-            .paddingBottom(WindowInsetsCompat.Type.systemBars(), false)
-            .applyToView(binding.bottomNav.root)
 
         binding.listProtection.setProtections(
             listOf<Protection?>(
@@ -245,11 +196,6 @@ abstract class MainFragment<E> :
         view.viewTreeObserver.addOnWindowFocusChangeListener(this::onWindowFocusChanged)
     }
 
-    override fun onResume() {
-        super.onResume()
-        checkIsBackFromMainActivity()
-    }
-
     fun onWindowFocusChanged(hasFocus: Boolean) {
         if (hasFocus) {
             // Check if the user has changed any size or style setting.
@@ -259,28 +205,15 @@ abstract class MainFragment<E> :
         }
     }
 
-    override fun onDestroy() {
-        if (mTooltip != null && mTooltip!!.isTooltipShown) {
-            mTooltip!!.dismissTooltip()
-        }
-
-        super.onDestroy()
-    }
-
     fun onBackPressed(): Boolean {
-        val isFromOtherMain = handleBackPressed()
-
-        // If this activity was not started from another main activity, then just use the usual onBackPressed.
-        if (!isFromOtherMain) {
-            // With nothing to pop, let StartUpActivity go back to the previous tab or close the app
-            if (requireActivity().supportFragmentManager.backStackEntryCount == 0) return false
-            popBackStack()
-        }
+        // With nothing to pop, let StartUpActivity go back to the previous tab or close the app
+        if (requireActivity().supportFragmentManager.backStackEntryCount == 0) return false
+        popBackStack()
         return true
     }
 
     /**
-     * Sets up the header tabs and the bottom navigation bar, and marks where the user currently is
+     * Sets up the header tabs, and marks which one the user is on
      */
     private fun setupNavigation() {
         val current: Fragment = this
@@ -295,25 +228,6 @@ abstract class MainFragment<E> :
         binding.tabLiveLine.isInvisible = !onLive
         binding.tabFollowing.setOnClickListener { switchTo(MyStreamsFragment::class.java) }
         binding.tabLive.setOnClickListener { switchTo(TopStreamsFragment::class.java) }
-
-        val nav = binding.bottomNav
-        nav.navHome.setOnClickListener {
-            if (onHome) scrollToTopAndRefresh() else switchTo(MyStreamsFragment::class.java)
-        }
-        nav.navBrowse.setOnClickListener { switchTo(TopGamesFragment::class.java) }
-        nav.navSearch.setOnClickListener {
-            navigate(SearchFragment::class.java, enterAnim = Slide(), exitAnim = Fade())
-        }
-        nav.navChannels.setOnClickListener { switchTo(MyChannelsFragment::class.java) }
-        nav.navProfile.setOnClickListener {
-            binding.followedChannelsDrawerLayout.openDrawer(GravityCompat.START)
-        }
-
-        when {
-            onHome -> markSelected(nav.navHomeIcon, nav.navHomeLabel)
-            current is MyChannelsFragment -> markSelected(nav.navChannelsIcon, nav.navChannelsLabel)
-            else -> markSelected(nav.navBrowseIcon, nav.navBrowseLabel)
-        }
     }
 
     /**
@@ -324,16 +238,6 @@ abstract class MainFragment<E> :
         val current: Fragment = this
         binding.loginPrompt.root.isVisible = !isLoggedIn && current !is MyChannelsFragment
         binding.loginPrompt.loginPromptButton.setOnClickListener { navigateToLogin() }
-    }
-
-    private fun markSelected(icon: ImageView, label: TextView) {
-        val color = Service.getColorAttribute(
-            R.attr.accentTextColor,
-            R.color.violet_400,
-            requireContext()
-        )
-        icon.setColorFilter(color)
-        label.setTextColor(color)
     }
 
     /**
@@ -403,44 +307,6 @@ abstract class MainFragment<E> :
     }
 
     /**
-     * Check if usability Tips should be shown to the user
-     */
-    private fun checkForTip() {
-        if (!isTipsShown) {
-            try {
-                mTooltip = TooltipWindow(requireActivity(), TooltipWindow.POSITION_TO_RIGHT)
-                mMainToolbar.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
-                    override fun onLayoutChange(
-                        v: View,
-                        left: Int,
-                        top: Int,
-                        right: Int,
-                        bottom: Int,
-                        oldLeft: Int,
-                        oldTop: Int,
-                        oldRight: Int,
-                        oldBottom: Int
-                    ) {
-                        v.removeOnLayoutChangeListener(this)
-
-                        if (!mTooltip!!.isTooltipShown) {
-                            val anchor: View? = Service.getNavButtonView(mMainToolbar)
-                            anchor?.addOnLayoutChangeListener { v1: View?, left1: Int, top1: Int, right1: Int, bottom1: Int, oldLeft1: Int, oldTop1: Int, oldRight1: Int, oldBottom1: Int ->
-                                mTooltip!!.showToolTip(
-                                    anchor,
-                                    getString(R.string.tip_navigate)
-                                )
-                            }
-                        }
-                    }
-                })
-            } catch (e: Exception) {
-                Timber.e(e, "Failed to Show ToolTip")
-            }
-        }
-    }
-
-    /**
      * Checks if the user has changed the element style of this adapter type.
      * If it has Update the adapter element style and refresh the elements.
      */
@@ -471,181 +337,6 @@ abstract class MainFragment<E> :
          * @return The Recyclerview
          */
         get() = mRecyclerView
-
-    /**
-     * Decides which animation to run based the intent that started the activity.
-     */
-    fun initActivityAnimation() {
-        val intent = this.arguments ?: bundleOf()
-        fromToolbarPosition = intent.getFloat(
-            getString(R.string.decorative_toolbar_position_y), -1f
-        )
-
-        fromMainToolbarPosition = intent.getFloat(
-            getString(R.string.main_toolbar_position_y), -1f
-        )
-
-        // If the position is equal to the default value,
-        // then the intent was not put into from another MainActivity
-        if (fromToolbarPosition != -1f) {
-            AnimationService.setActivityToolbarReset(
-                mMainToolbar,
-                mDecorativeToolbar,
-                requireActivity(),
-                fromToolbarPosition,
-                fromMainToolbarPosition
-            )
-        }
-
-        AnimationService.setActivityIconRevealAnimation(mCircleIconWrapper, mTitleView)
-    }
-
-    /**
-     * Starts the transition animation to another Main Activity. The method takes an intent where the final result activity has been set.
-     * The method puts extra necessary information on the intent before it is started.
-     *
-     * @param aIntent Intent containing the destination Activity
-     */
-    fun transitionToOtherMainActivity(
-        aIntent: Class<out Fragment>,
-        extras: Bundle? = null
-    ) {
-        hideErrorView()
-        val manager = mRecyclerView.layoutManager as GridLayoutManager? ?: return
-        val firstVisibleItemPosition = manager.findFirstVisibleItemPosition()
-        val lastVisibleItemPosition = manager.findLastVisibleItemPosition()
-
-
-        val animationListener: Animation.AnimationListener = object : AnimationListenerAdapter() {
-            override fun onAnimationEnd(animation: Animation?) {
-                if (!isAdded) return
-                isTransitioned = true
-                navigate(
-                    aIntent,
-                    bundleOf(
-                        getString(R.string.decorative_toolbar_position_y) to mDecorativeToolbar.translationY,
-                        getString(R.string.main_toolbar_position_y) to mMainToolbar.translationY
-                    ).apply { if (extras != null) putAll(extras) },
-                    single = true
-                )
-            }
-        }
-
-        AnimationService.startAlphaHideAnimation(mCircleIconWrapper)
-        val alphaHideAnimation = AnimationService.startAlphaHideAnimation(mTitleView)
-        if (mRecyclerView.adapter != null && mRecyclerView.adapter!!
-                .itemCount != 0
-        ) {
-            AnimationService.animateFakeClearing(
-                lastVisibleItemPosition,
-                firstVisibleItemPosition,
-                mRecyclerView,
-                animationListener,
-                mAdapter is StreamsAdapter
-            )
-        } else {
-            alphaHideAnimation.setAnimationListener(animationListener)
-        }
-    }
-
-    /**
-     * Checks if the user started this activity by pressing the back button on another main activity.
-     * If so it runs the show animation for the activity's icon, text and visual elements.
-     */
-    open fun checkIsBackFromMainActivity() {
-        if (isTransitioned) {
-            val manager = mRecyclerView.layoutManager as GridLayoutManager? ?: return
-            val delayBetween = 50
-            val firstVisibleItemPosition = manager.findFirstVisibleItemPosition()
-            val lastVisibleItemPosition = manager.findLastVisibleItemPosition()
-
-            val startPositionCol =
-                AnimationService.getColumnPosFromIndex(firstVisibleItemPosition, mRecyclerView)
-            val startPositionRow =
-                AnimationService.getRowPosFromIndex(firstVisibleItemPosition, mRecyclerView)
-
-            // Show the Activity Icon and Text
-            AnimationService.startAlphaRevealAnimation(mCircleIconWrapper)
-            AnimationService.startAlphaRevealAnimation(mTitleView)
-
-            // Fake fill the RecyclerViews with children again
-            for (i in firstVisibleItemPosition..lastVisibleItemPosition) {
-                val mView = mRecyclerView.getChildAt(i - firstVisibleItemPosition)
-
-                val positionColumnDistance =
-                    abs(AnimationService.getColumnPosFromIndex(i, mRecyclerView) - startPositionCol)
-                val positionRowDistance =
-                    abs(AnimationService.getRowPosFromIndex(i, mRecyclerView) - startPositionRow)
-                val delay = (positionColumnDistance + positionRowDistance) * delayBetween
-
-                //int delay = (i - firstVisibleItemPosition) * DELAY_BETWEEN;
-                if (mView != null) {
-                    AnimationService.startAlphaRevealAnimation(
-                        delay,
-                        mView,
-                        mAdapter is StreamsAdapter
-                    )
-                }
-            }
-            isTransitioned = false
-        }
-    }
-
-    /**
-     * Starts appropriate animations if the activity has been started by another main activity. When the animations end super.onBackPressed() is called.
-     * Returns true if that activity has been started through another main activity, else return false;
-     */
-    fun handleBackPressed(): Boolean {
-        if (fromToolbarPosition != -1f) {
-            val animationListener: Animation.AnimationListener =
-                object : AnimationListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animation?) {
-                        try {
-                            requireActivity().onBackPressedDispatcher.onBackPressed()
-                        } catch (e: IllegalStateException) {
-                            Timber.e(e)
-                        }
-                    }
-                }
-
-            // Animate the Activity Icon and text away
-            AnimationService.startAlphaHideAnimation(mCircleIconWrapper)
-            val alphaHideAnimation = AnimationService.startAlphaHideAnimation(mTitleView)
-
-            val manager = mRecyclerView.layoutManager as GridLayoutManager?
-            val firstVisibleItemPosition = manager!!.findFirstVisibleItemPosition()
-            val lastVisibleItemPosition = manager.findLastVisibleItemPosition()
-            var duration = alphaHideAnimation.getDuration().toInt()
-            if (mRecyclerView.adapter != null && mRecyclerView.adapter!!
-                    .itemCount != 0
-            ) {
-                duration = AnimationService.animateFakeClearing(
-                    lastVisibleItemPosition,
-                    firstVisibleItemPosition,
-                    mRecyclerView,
-                    animationListener,
-                    mAdapter is StreamsAdapter
-                )
-            } else {
-                alphaHideAnimation.setAnimationListener(animationListener)
-            }
-            AnimationService.setActivityToolbarPosition(
-                duration,
-                mMainToolbar,
-                mDecorativeToolbar,
-                requireActivity(),
-                mDecorativeToolbar.translationY,
-                fromToolbarPosition,
-                mMainToolbar.translationY,
-                fromMainToolbarPosition
-            )
-
-            fromToolbarPosition = -1f
-
-            return true
-        }
-        return false
-    }
 
     fun scrollToTop() {
         mRecyclerView.scrollToPosition(0)

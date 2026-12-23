@@ -1,23 +1,16 @@
 package com.perflyst.twire.service
 
-import android.animation.ArgbEvaluator
-import android.animation.ObjectAnimator
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
-import android.graphics.drawable.ColorDrawable
 import android.util.DisplayMetrics
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.widget.ImageButton
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorRes
-import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
-import androidx.customview.widget.ViewDragHelper
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
@@ -108,21 +101,6 @@ object Service {
     }
 
     /**
-     * Animates the background color of a view from one color to another color.
-     *
-     * @param v         The view to animate
-     * @param toColor   The To Color
-     * @param fromColor The From Color
-     * @param duration  The Duration of the animation
-     */
-    fun animateBackgroundColorChange(v: View?, toColor: Int, fromColor: Int, duration: Int) {
-        val colorFade =
-            ObjectAnimator.ofObject(v, "backgroundColor", ArgbEvaluator(), fromColor, toColor)
-        colorFade.setDuration(duration.toLong())
-        colorFade.start()
-    }
-
-    /**
      * Finds and returns an attribute color. If it was not found the method returns the default color
      */
     @JvmStatic
@@ -138,21 +116,6 @@ object Service {
         } else {
             ContextCompat.getColor(context, defaultColor)
         }
-    }
-
-    /**
-     * @param view         The view to get the color from
-     * @param defaultColor The color to return if the view's background isn't a ColorDrawable
-     * @return The color
-     */
-    fun getBackgroundColorFromView(view: View?, defaultColor: Int): Int {
-        var color = defaultColor
-        val background = view?.background
-        if (background is ColorDrawable) {
-            color = background.color
-        }
-
-        return color
     }
 
     /**
@@ -172,29 +135,6 @@ object Service {
         return color
     }
 
-    /**
-     * Method for increasing a Navigation Drawer's edge size.
-     */
-    fun increaseNavigationDrawerEdge(aDrawerLayout: DrawerLayout) {
-        // Increase the area from which you can open the navigation drawer.
-        try {
-            val mDragger = aDrawerLayout.javaClass.getDeclaredField("mLeftDragger")
-            mDragger.isAccessible = true
-            val draggerObj = mDragger.get(aDrawerLayout) as ViewDragHelper?
-
-            val mEdgeSize = draggerObj!!.javaClass.getDeclaredField("mEdgeSize")
-            mEdgeSize.isAccessible = true
-            val edgeSize = mEdgeSize.getInt(draggerObj) * 3
-
-            mEdgeSize.setInt(
-                draggerObj,
-                edgeSize
-            ) //optimal value as for me, you may set any constant in dp
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
     fun startNotifications(context: Context?) {
     }
 
@@ -209,28 +149,6 @@ object Service {
             parent.removeView(v)
             parent.addView(v, 0)
         }
-    }
-
-    /**
-     * Gets the navigation drawer toggle view from a toolbar
-     *
-     * @param toolbar The toolbar containing the navigation button
-     * @return The ImageButton
-     */
-    fun getNavButtonView(toolbar: Toolbar?): ImageButton? {
-        try {
-            val toolbarClass: Class<*> = Toolbar::class.java
-            val navButtonField = toolbarClass.getDeclaredField("mNavButtonView")
-            navButtonField.isAccessible = true
-
-            return navButtonField.get(toolbar) as ImageButton?
-        } catch (e: IllegalAccessException) {
-            Timber.e(e)
-        } catch (e: NoSuchFieldException) {
-            Timber.e(e)
-        }
-
-        return null
     }
 
     /**
@@ -294,10 +212,25 @@ object Service {
         val query =
             "[{\"operationName\":\"$operation\",\"variables\":${JSONObject(variables)},\"extensions\":{\"persistedQuery\":{\"version\":1,\"sha256Hash\":\"$hash\"}}}]"
 
+        return sendGraphQL(query)
+    }
+
+    /**
+     * Runs a written out query, for data that none of Twitch's stored operations return
+     */
+    fun graphQL(query: String, variables: Map<String, Any?> = emptyMap()): JSONObject? {
+        val operation = JSONObject()
+            .put("query", query)
+            .put("variables", JSONObject(variables))
+
+        return sendGraphQL(JSONArray().put(operation).toString())
+    }
+
+    private fun sendGraphQL(body: String): JSONObject? {
         val request = Request.Builder()
             .url("https://gql.twitch.tv/gql")
             .header("Client-ID", SecretKeys.TWITCH_GRAPHQL_ID)
-            .post(query.toRequestBody("application/json".toMediaType()))
+            .post(body.toRequestBody("application/json".toMediaType()))
             .build()
 
         val result = urlToJSONString(request) ?: return null

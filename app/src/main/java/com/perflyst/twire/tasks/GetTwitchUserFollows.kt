@@ -8,7 +8,6 @@ import com.perflyst.twire.service.Settings.generalTwitchUserID
 import com.perflyst.twire.service.Settings.isLoggedIn
 import com.perflyst.twire.service.SubscriptionsDbHelper
 import com.perflyst.twire.service.TempStorage
-import com.perflyst.twire.utils.Execute
 import timber.log.Timber
 import java.lang.ref.WeakReference
 import java.util.concurrent.Callable
@@ -81,7 +80,7 @@ class GetTwitchUserFollows(baseContext: Context?) : Callable<List<ChannelInfo>> 
         // If there are any streamers to add to the DB - Create a task and do so.
         if (!streamersToAddToDB.isEmpty()) {
             Timber.d("Starting task to add ${streamersToAddToDB.size} to the db")
-            Execute.background(AddFollowsToDB(baseContext.get(), streamersToAddToDB))
+            AddFollowsToDB(baseContext.get(), streamersToAddToDB).run()
         } else {
             Timber.d("Found no new streamers to add to the database")
         }

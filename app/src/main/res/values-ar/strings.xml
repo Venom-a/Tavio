@@ -5,7 +5,6 @@
     <string name="cancel">ألغ</string>
     <string name="stop">أوقف</string>
     <string name="done">تم</string>
-    <string name="welcome_text_line_one">مرحبًا بك في</string>
     <string name="my_streams_cell_current_viewers">%,d مشاهد</string>
     <string name="chat_status_connection_failed">فشل الاتصال</string>
     <string name="chat_status_reconnecting">يعيد الاتصال…</string>
@@ -53,15 +52,12 @@
     <string name="play">شغّل</string>
     <string name="vods">فيديوهات</string>
     <string name="no_elements_added_notice">لم يُعثر على %s</string>
-    <string name="drawer_close">أغلق</string>
-    <string name="drawer_open">افتح</string>
     <string name="settings_activity_title">الاعدادات</string>
     <string name="action_settings">إعدادات</string>
     <string name="hours_short">س</string>
     <string name="minutes_short">د</string>
     <string name="disabled">معطّل</string>
     <string name="enabled">مفعّل</string>
-    <string name="login_text_line_two">أولا، لِج إلى تويتش.</string>
     <string name="chat_status_connecting">يتصل بالمحادثة…</string>
     <string name="my_channels_activity_label">المتابِعون</string>
     <string name="preview_game_viewers">1337 مشاهدًا</string>

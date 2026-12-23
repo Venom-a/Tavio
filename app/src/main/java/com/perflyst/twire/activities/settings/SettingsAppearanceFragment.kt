@@ -16,8 +16,6 @@ import com.perflyst.twire.fragments.BindingFragment
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.misc.setupToolbar
 import com.perflyst.twire.service.DialogService
-import com.perflyst.twire.service.Settings.appearanceChannelSize
-import com.perflyst.twire.service.Settings.appearanceChannelStyle
 import com.perflyst.twire.service.Settings.appearanceGameSize
 import com.perflyst.twire.service.Settings.appearanceGameStyle
 import com.perflyst.twire.service.Settings.appearanceStreamSize
@@ -29,10 +27,8 @@ class SettingsAppearanceFragment :
     private lateinit var themeSummary: TextView
     private lateinit var streamsStyleSummary: TextView
     private lateinit var gameStyleSummary: TextView
-    private lateinit var followStyleSummary: TextView
     private lateinit var streamSizeSummary: TextView
     private lateinit var gameSizeSummary: TextView
-    private lateinit var streamerSizeSummary: TextView
     private lateinit var themeSummaryColor: ImageView
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -43,11 +39,9 @@ class SettingsAppearanceFragment :
 
         streamsStyleSummary = binding.appearanceStreamsStyleSummary
         gameStyleSummary = binding.appearanceGameStyleSummary
-        followStyleSummary = binding.appearanceStreamerStyleSummary
 
         streamSizeSummary = binding.appearanceStreamsSizeSummary
         gameSizeSummary = binding.appearanceGameSizeSummary
-        streamerSizeSummary = binding.appearanceStreamerSizeSummary
 
         initSummaries()
         initOnClicks()
@@ -65,8 +59,6 @@ class SettingsAppearanceFragment :
         binding.appearanceStreamsSizeWrapper.setOnClickListener { onClickStreamSize() }
         binding.appearanceGameStyleWrapper.setOnClickListener { onClickGameStyle() }
         binding.appearanceGameSizeWrapper.setOnClickListener { onClickGameSize() }
-        binding.appearanceStreamerStyleWrapper.setOnClickListener { onClickStreamerStyle() }
-        binding.appearanceStreamerSizeWrapper.setOnClickListener { onClickStreamerSize() }
     }
 
     private fun initSummaries() {
@@ -82,12 +74,10 @@ class SettingsAppearanceFragment :
         // Style Summary
         streamsStyleSummary.text = appearanceStreamStyle
         gameStyleSummary.text = appearanceGameStyle
-        followStyleSummary.text = appearanceChannelStyle
 
         // Size Summary
         streamSizeSummary.text = appearanceStreamSize
         gameSizeSummary.text = appearanceGameSize
-        streamerSizeSummary.text = appearanceChannelSize
     }
 
     private fun onClickThemeColor() {
@@ -179,33 +169,6 @@ class SettingsAppearanceFragment :
         }.show()
     }
 
-    private fun onClickStreamerStyle() {
-        DialogService.getChooseStreamerCardStyleDialog(
-            requireActivity()
-        ) { title: String?, index: Int, previewView: View? ->
-            val nameView = previewView!!.findViewById<View>(R.id.displayName)
-            val streamerLogo = previewView.findViewById<ImageView>(R.id.profileLogoImageView)
-            streamerLogo.setImageResource(R.drawable.preview_streamer)
-
-            val lp = FrameLayout.LayoutParams(
-                requireContext().resources
-                    .getDimension(R.dimen.subscription_card_preview_width).toInt(),
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
-            lp.gravity = Gravity.CENTER
-            previewView.setLayoutParams(lp)
-
-            if (title == getString(R.string.card_style_normal)) {
-                nameView.visibility = View.VISIBLE
-            } else if (title == getString(R.string.card_style_minimal)) {
-                nameView.visibility = View.GONE
-            }
-
-            appearanceChannelStyle = title!!
-            initSummaries()
-        }.show()
-    }
-
     private fun onClickStreamSize() {
         DialogService.getChooseCardSizeDialog(
             requireActivity(),
@@ -213,18 +176,6 @@ class SettingsAppearanceFragment :
             appearanceStreamSize
         ) { dialog: MaterialDialog?, itemView: View?, which: Int, text: CharSequence? ->
             appearanceStreamSize = text.toString()
-            initSummaries()
-            true
-        }.show()
-    }
-
-    private fun onClickStreamerSize() {
-        DialogService.getChooseCardSizeDialog(
-            requireActivity(),
-            R.string.appearance_streamer_size_title,
-            appearanceChannelSize
-        ) { dialog: MaterialDialog?, itemView: View?, which: Int, text: CharSequence? ->
-            appearanceChannelSize = text.toString()
             initSummaries()
             true
         }.show()

@@ -24,7 +24,6 @@ import com.github.stephenvinouze.materialnumberpickercore.MaterialNumberPicker
 import com.perflyst.twire.PlaybackService
 import com.perflyst.twire.R
 import com.perflyst.twire.model.Theme
-import com.perflyst.twire.service.Settings.appearanceChannelStyle
 import com.perflyst.twire.service.Settings.appearanceGameStyle
 import com.perflyst.twire.service.Settings.appearanceStreamStyle
 import com.perflyst.twire.service.Settings.playbackSpeed
@@ -169,27 +168,6 @@ object DialogService {
 
         return getBaseThemedDialog(activity)
             .title(R.string.appearance_game_style_title)
-            .customView(layoutSelector.build(), true)
-            .positiveText(R.string.done)
-            .build()
-    }
-
-    fun getChooseStreamerCardStyleDialog(
-        activity: Activity,
-        onLayoutSelected: OnLayoutSelected
-    ): MaterialDialog {
-        val layoutSelector = LayoutSelector(
-            R.layout.cell_channel,
-            R.array.FollowCardStyles,
-            onLayoutSelected,
-            activity
-        )
-            .setSelectedLayoutTitle(appearanceChannelStyle)
-            .setTextColorAttr(R.attr.navigationDrawerTextColor)
-            .setPreviewMaxHeightRes(R.dimen.subscription_card_preview_max_height)
-
-        return getBaseThemedDialog(activity)
-            .title(R.string.appearance_streamer_style_title)
             .customView(layoutSelector.build(), true)
             .positiveText(R.string.done)
             .build()

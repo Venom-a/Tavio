@@ -7,8 +7,6 @@
     <string name="enabled">പ്രവർത്തനക്ഷമമാക്കി</string>
     <string name="retry">വീണ്ടും ശ്രമിക്കുക</string>
     <string name="settings_activity_title">ക്രമീകരണങ്ങൾ</string>
-    <string name="drawer_open">തുറക്കുക</string>
-    <string name="drawer_close">അടയ്ക്കുക</string>
     <string name="subscription_card_displayName">പേര്</string>
     <string name="vods">വീഡിയോകൾ</string>
     <string name="play">കളിക്കുക</string>
@@ -32,15 +30,7 @@
     <string name="my_channels_activity_label">പിന്തുടരുന്നു</string>
     <string name="chat_status_reconnecting">വീണ്ടും ബന്ധിപ്പിക്കുന്നു…</string>
     <string name="my_streams_cell_current_viewers">%,d കാഴ്ചക്കാർ</string>
-    <string name="title_activity_welcome">ട്വയർ സജ്ജീകരണം</string>
-    <string name="welcome_text_line_one">സ്വാഗതം</string>
-    <string name="welcome_text_line_two">ട്വയർ</string>
-    <string name="login_text_line_one">നിങ്ങൾക്ക് സജ്ജീകരിക്കാം!</string>
-    <string name="login_user_cancel_action">മനസ്സിലായി</string>
     <string name="login_user_no_internet_action">വീണ്ടും ശ്രമിക്കുക</string>
-    <string name="login_on_success_message">നമസ്കാരം, %s</string>
-    <string name="login_invalid_token_text_line_one">നിർഭാഗ്യവശാൽ നിങ്ങൾ</string>
-    <string name="skip_text">ഒഴിവാക്കുക</string>
     <string name="settings_general_name">പൊതുവായ</string>
     <string name="settings_general_image_proxy_url_button">സംരക്ഷിക്കുക</string>
     <string name="settings_stream_player_summary">നിലവിലെ കാഴ്ചക്കാരുടെ എണ്ണം, കളിക്കാരുടെ പെരുമാറ്റം</string>
@@ -67,5 +57,4 @@
     <string name="stream_forward">10 സെക്കൻഡ് മുന്നോട്ട്</string>
     <string name="card_style_normal">സാധാരണ</string>
     <string name="card_style_minimal">തകർന്ന്</string>
-    <string name="gen_twitch_name">ട്വിച്ചിലെ ഉപയോക്തൃനാമം</string>
 </resources>

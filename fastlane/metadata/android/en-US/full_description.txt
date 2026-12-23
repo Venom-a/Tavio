@@ -1,1 +1,20 @@
-Supports VODs with chat replay, custom emotes (BTTV, FFZ and 7TV) and picture-in-picture mode.
+Tavio is a free, open source Twitch client for Android. Watch live streams, past broadcasts and clips in a lightweight Twitch player, and chat with your Twitch account.
+
+Watch
+- Live streams, VODs, highlights and clips
+- Mini player and picture-in-picture
+- Audio-only mode, background playback and a sleep timer
+- Playback speed and silence skipping
+- Ad blocking for live streams through an optional stream proxy
+
+Chat
+- 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes
+- Replies, mentions and badges
+- Chat replay for past broadcasts
+
+Find streams
+- See which of your followed channels are live
+- Search streams, streamers and categories
+- Dark and light themes
+
+Tavio needs a Twitch account. It is based on Twire and is not affiliated with Twitch.

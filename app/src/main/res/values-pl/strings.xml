@@ -2,8 +2,6 @@
 <resources>
     <string name="blue_theme_name">Niebieski</string>
     <string name="theme_dialog_title">Motywy</string>
-    <string name="navigation_drawer_not_logged_in">Nie zalogowany</string>
-    <string name="navigation_drawer_logged_in_textview">Zalogowany jako %s</string>
     <string name="navigation_drawer_settings_title">Ustawienia</string>
     <string name="navigation_drawer_search_title">Szukaj</string>
     <string name="navigation_drawer_top_games_title">Najpopularniejsze gry</string>
@@ -15,12 +13,9 @@
     <string name="streams_tab">TRANSMISJE</string>
     <string name="search_hint">Szukaj</string>
     <string name="appearance_game_header">Gry</string>
-    <string name="appearance_streamer_header">Profile</string>
     <string name="appearance_stream_header">Transmisje</string>
-    <string name="appearance_streamer_size_title">Rozmiar profili</string>
     <string name="appearance_game_size_title">Rozmiar gier</string>
     <string name="appearance_streams_size_title">Rozmiar transmisji</string>
-    <string name="appearance_streamer_style_title">Styl profili</string>
     <string name="appearance_game_style_title">Styl gier</string>
     <string name="appearance_streams_style_title">Wygląd transmisji</string>
     <string name="appearance_theme_color_title">Motyw</string>
@@ -37,10 +32,7 @@
     <string name="chat_message_size">Rozmiar wiadomości</string>
     <string name="chat_emote_size">Rozmiar emotek</string>
     <string name="gen_language_filter">Filtruj najpopularniejsze transmisje według języka</string>
-    <string name="gen_tips_have_been_reset">Zresetowano wskazówki z tutoriala</string>
-    <string name="gen_reset_tips">Zresetuj wskazówki z tutoriala</string>
     <string name="gen_start_page">Strona startowa</string>
-    <string name="gen_twitch_name">Nazwa użytkownika Twitcha</string>
     <string name="gen_dialog_login_or_out_logout_action">WYLOGUJ SIĘ</string>
     <string name="gen_dialog_login_or_out_login_action">ZALOGUJ SIĘ</string>
     <string name="gen_dialog_login_or_out_content">Chcesz zalogować się na nowe konto lub wylogować się z konta %s\?</string>
@@ -51,21 +43,9 @@
     <string name="settings_appearance_name">Wygląd</string>
     <string name="settings_stream_player_summary">Aktualna liczba widzów, zachowanie odtwarzacza</string>
     <string name="settings_stream_player_name">Odtwarzacz</string>
-    <string name="settings_general_name_summary">Konto Twitch\'a, strona startowa</string>
     <string name="settings_general_name">Ogólne</string>
-    <string name="confirm_text_line_two">Pobierany twoje obserwowane kanały z Twitch\'a.</string>
-    <string name="confirm_text_line_one">Trzymaj się mocno!</string>
-    <string name="skip_text">POMIŃ</string>
-    <string name="login_invalid_token_text_line_two">musisz zalogować się ponownie</string>
-    <string name="login_invalid_token_text_line_one">Niestety ty</string>
-    <string name="login_on_success_message">Cześć, %s</string>
     <string name="login_user_no_internet_action">SPRÓBUJ JESZCZE RAZ</string>
     <string name="login_user_no_internet">Potrzebujesz połączenia z internetem aby skonfigurować Tavio.</string>
-    <string name="login_user_cancel_action">OK</string>
-    <string name="login_text_line_two">Najpierw, zaloguj się do Twitch\'a.</string>
-    <string name="login_text_line_one">Rozpocznijmy konfigurację!</string>
-    <string name="welcome_text_line_one">Witaj w</string>
-    <string name="title_activity_welcome">Konfiguracja Tavio</string>
     <string name="my_streams_cell_current_viewers">%,d widzów</string>
     <string name="my_streams_preview_image">Podgląd kanału na żywo</string>
     <string name="chat_status_connection_failed">Połączenie Nieudane</string>
@@ -103,7 +83,6 @@
     <string name="stream_sleep_timer_title">Wyłącznik czasowy</string>
     <string name="stream_sleep_timer_started_minutes_only">Minutnik włączony. Stream zostanie zapauzowany za %d minut.</string>
     <string name="login_user_cancel">Aby korzystać z Tavio, musisz się zalogować…</string>
-    <string name="welcome_text_line_two">Tavio</string>
     <string name="card_style_minimal">Zmniejszone</string>
     <string name="stream_seek_dialog_title">Przeszukaj do</string>
     <string name="router_channel_error">Nie udało się załadować kanału.</string>
@@ -116,7 +95,6 @@
     <string name="chat_message_option_block">Zablokuj</string>
     <string name="chat_message_option_duplicate">Zduplikuj wiadomość</string>
     <string name="chat_message_option_mention">Wspomnij</string>
-    <string name="tip_navigate">Naciśnij aby się poruszać</string>
     <string name="true_night_theme_name">Prawdziwie Nocny</string>
     <string name="night_theme_name">Nocny</string>
     <string name="black_theme_name">Czarny</string>
@@ -146,8 +124,6 @@
     <string name="content_desc_twitchLogo_imageView">Obraz logo streamera z Twitch\'a</string>
     <string name="content_desc_twitchProfileBanner_imageView">Baner profilu wybrany przez użytkownika</string>
     <string name="subscription_card_displayName">Nazwa</string>
-    <string name="drawer_close">Zamknij</string>
-    <string name="drawer_open">Otwórz</string>
     <string name="settings_activity_title">Ustawienia</string>
     <string name="action_settings">Ustawienia</string>
     <string name="hours_short">h</string>

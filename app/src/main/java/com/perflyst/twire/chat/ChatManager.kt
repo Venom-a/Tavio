@@ -233,7 +233,9 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
                     }
 
                     if (dataObject.getJSONObject("video").isNull("comments")) {
+                        // Twitch has no chat for this moment, so don't ask again right away
                         cursor = ""
+                        SystemClock.sleep(2500)
                         continue
                     }
 
@@ -387,7 +389,9 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
         val emotes: MutableMap<Int, Emote> = HashMap()
         try {
             emotes.putAll(
-                IrcMessageReader.findTwitchEmotes(event.getTagValue("emotes").orElse(""), line.text)
+                IrcMessageReader.findTwitchEmotes(
+                    event.getTagValue("emotes").orElse(""), line.text, line.replyMention
+                )
             )
             emotes.putAll(mEmoteManager.findCustomEmotes(line.text))
         } catch (e: Exception) {
@@ -403,8 +407,9 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
         val chatMessage = ChatMessage(line.text, line.name, line.color, badges, emotes, false)
         chatMessage.id = line.id
         chatMessage.systemMessage = line.systemMessage
+        chatMessage.reply = line.reply
 
-        if (line.text.contains("@${this.userDisplayName}", ignoreCase = true)) {
+        if ((line.replyMention + line.text).contains("@${this.userDisplayName}", ignoreCase = true)) {
             Timber.d("Highlighting message with mention: %s", line.text)
             chatMessage.isHighlight = true
         }
@@ -440,16 +445,17 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
      * Send a message to a hashChannel on Twitch (Don't need to be on that hashChannel)
      *
      * @param message The message that will be sent
+     * @param replyTo The id of the message that this one replies to, if any
      * @return false if the chat isn't connected yet and the message was not sent
      */
-    fun sendMessage(message: String?): Boolean {
+    fun sendMessage(message: String?, replyTo: String? = null): Boolean {
         val chat = twitchChat
         if (chat == null) {
             Timber.w("Tried to send a message before the chat was connected")
             return false
         }
 
-        chat.sendMessage(channel.login, message)
+        chat.sendMessage(channel.login, message, null, replyTo)
         return true
     }
 

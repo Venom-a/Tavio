@@ -34,6 +34,4 @@
     <string name="stream_sleep_timer_stopped">Temporisator de somno stoppate</string>
     <string name="cancel">CANCELLAR</string>
     <string name="settings_activity_title">Parametros</string>
-    <string name="drawer_open">Aperir</string>
-    <string name="drawer_close">Clauder</string>
 </resources>

@@ -26,9 +26,6 @@
     <item name="colorActiveIcon" type="color">#ff5f5f5f</item>
     <item name="colorSecondaryTextLight" type="color">#b2ffffff</item>
     <item name="colorInactiveNavigationDrawerItem" type="color">#E0E0E0</item>
-    <item name="colorSetupFABShadow" type="color">#1c000000</item>
-    <item name="colorSetupMain" type="color">@color/primary</item>
-    <item name="colorSetupSecond" type="color">#FFFFFF</item>
     <item name="spinnerSelected" type="color">@color/grey_300</item>
     <item name="colorPreviewBackground" type="color">@color/grey_700</item>
 

@@ -31,7 +31,7 @@ class HandlerUserLoginTask(mLoginActivity: LoginFragment?) : Runnable {
         } catch (e: Exception) {
             Timber.e(e, "Failed to fetch the logged in user")
             isLoggedIn = false
-            Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.handleNoInternet() }
+            Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.showError() }
             return
         }
 
@@ -53,6 +53,6 @@ class HandlerUserLoginTask(mLoginActivity: LoginFragment?) : Runnable {
         // Now that we have the user, update the credential
         TwireApplication.updateCredential()
 
-        Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.handleLoginSuccess() }
+        Execute.ui { mLoginActivity.get()?.takeIf { it.isAdded }?.onLoggedIn() }
     }
 }

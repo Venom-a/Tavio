@@ -66,10 +66,6 @@ import androidx.media3.ui.PlayerView
 import androidx.media3.ui.PlayerView.ControllerVisibilityListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.transition.Fade
-import androidx.transition.Slide
-import androidx.transition.Transition
-import androidx.transition.TransitionManager
 import com.balysv.materialripple.MaterialRippleLayout
 import com.bumptech.glide.Glide
 import com.bumptech.glide.signature.ObjectKey
@@ -82,6 +78,8 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.perflyst.twire.PlaybackService
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.ChannelFragment
+import com.perflyst.twire.activities.PlayingVideo
+import com.perflyst.twire.activities.StartUpActivity
 import com.perflyst.twire.activities.stream.VideoFragment
 import com.perflyst.twire.adapters.PanelAdapter
 import com.perflyst.twire.chat.ChatManager
@@ -217,9 +215,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         val args = arguments
         setHasOptionsMenu(true)
 
-
-        postponeEnterTransition()
-
         if (args != null) {
             mUserInfo =
                 args.getParcelable(getString(R.string.stream_fragment_streamerInfo))
@@ -274,7 +269,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         setupLandscapeChat()
         setupShowChatButton()
 
-        if (savedInstanceState == null) setPreviewAndCheckForSharedTransition()
+        if (savedInstanceState == null) loadPreview()
 
         setVideoViewLayout()
 
@@ -285,9 +280,12 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             )
         }
 
-        initializePlayer {
-            if (autoPlay || vodId != null) {
-                startStreamWithQuality(prefStreamQuality)
+        onPlayerReady.clear() // These were meant for the previous view
+        if (!continueFromMiniPlayer()) {
+            initializePlayer {
+                if (autoPlay || vodId != null) {
+                    startStreamWithQuality(prefStreamQuality)
+                }
             }
         }
 
@@ -420,57 +418,148 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         }
     }
 
+    /** What to do once the connection to the player is there */
+    private val onPlayerReady = ArrayList<Runnable>()
+
     private fun initializePlayer(callback: Runnable) {
-        if (player == null) {
-            val sessionToken = SessionToken(
-                requireContext(),
-                ComponentName(requireContext(), PlaybackService::class.java)
-            )
-            controllerFuture = MediaController.Builder(requireContext(), sessionToken).buildAsync()
-            val playerFragment = this
-            Futures.addCallback<MediaController?>(
-                controllerFuture,
-                object : FutureCallback<MediaController?> {
-                    override fun onSuccess(result: MediaController?) {
-                        // The user already left the stream
-                        if (view == null || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-                            result?.release()
-                            return
-                        }
-
-                        player = result
-                        player?.let { player ->
-                            callback.run()
-
-                            player.addListener(playerFragment)
-                            mVideoView.setPlayer(player)
-
-                            if (vodId != null) {
-                                player.setPlaybackSpeed(playbackSpeed)
-                                PlaybackService.sendSkipSilenceUpdate(player)
-                            }
-
-                            currentMediaItem?.let { currentMediaItem ->
-                                player.setMediaItem(currentMediaItem, false)
-                                player.prepare()
-                            }
-                        }
-                    }
-
-                    override fun onFailure(t: Throwable) {
-                        Timber.e(t, "Failed to create MediaController")
-                    }
-                },
-                ContextCompat.getMainExecutor(requireContext())
-            )
-        } else {
+        if (player != null) {
             callback.run()
+            return
         }
+
+        // One connection is enough, even if several parts of the page are waiting for it. The
+        // service can't stop while there is a connection left that nobody closes.
+        onPlayerReady.add(callback)
+        if (controllerFuture != null) return
+
+        // The mini player can hold on to the connection for longer than this page or its activity
+        val context = requireContext().applicationContext
+        val sessionToken =
+            SessionToken(context, ComponentName(context, PlaybackService::class.java))
+        val future = MediaController.Builder(context, sessionToken).buildAsync()
+        controllerFuture = future
+        Futures.addCallback(
+            future,
+            object : FutureCallback<MediaController> {
+                override fun onSuccess(result: MediaController) {
+                    // The user already left the stream
+                    if (view == null || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                        controllerFuture = null
+                        onPlayerReady.clear()
+                        result.release()
+                        return
+                    }
+
+                    attachPlayer(result)
+                    restoreMediaItem(result)
+
+                    val callbacks = ArrayList(onPlayerReady)
+                    onPlayerReady.clear()
+                    callbacks.forEach { it.run() }
+                }
+
+                override fun onFailure(t: Throwable) {
+                    Timber.e(t, "Failed to create MediaController")
+                    controllerFuture = null
+                    onPlayerReady.clear()
+                }
+            },
+            ContextCompat.getMainExecutor(context)
+        )
+    }
+
+    private fun attachPlayer(controller: MediaController) {
+        player = controller
+        controller.addListener(this)
+        mVideoView.setPlayer(controller)
+        mMuteSelector.isChecked = controller.volume == 0f
+
+        if (vodId != null) {
+            controller.setPlaybackSpeed(playbackSpeed)
+            PlaybackService.sendSkipSilenceUpdate(controller)
+        }
+    }
+
+    /**
+     * Puts back what this page was playing, as the player may have been stopped or used by another
+     * page since then
+     */
+    private fun restoreMediaItem(controller: MediaController) {
+        val item = currentMediaItem ?: return
+        val vodId = vodId
+        if (vodId == null) {
+            controller.setMediaItem(item, false)
+        } else if (controller.currentMediaItem?.mediaId != vodId) {
+            controller.setMediaItem(
+                item, com.perflyst.twire.service.Settings.getVodProgress(vodId) * 1000L
+            )
+        }
+        controller.prepare()
+    }
+
+    /** Is the same for every page that plays this stream or video */
+    private val videoKey: String
+        get() = if (vodId == null) "live:${mUserInfo!!.userId}" else "video:$vodId"
+
+    /**
+     * Takes the video back from the mini player if it is the one of this page
+     *
+     * @return false if this page has to load the video itself
+     */
+    private fun continueFromMiniPlayer(): Boolean {
+        val video = (activity as? StartUpActivity)?.miniPlayer?.take(videoKey) ?: return false
+
+        controllerFuture = video.playerFuture
+        currentMediaItem = video.mediaItem
+        qualityURLs = video.qualities
+        hasPaused = false // It never stopped, so there is nothing to continue on return
+        attachPlayer(video.player)
+
+        mPreview.setVisibility(View.INVISIBLE)
+        updateQualitySelections(video.qualities)
+        showQualities()
+        updateSelectedQuality(prefStreamQuality)
+        if (video.player.playWhenReady) showPauseIcon() else showPlayIcon()
+        requireView().keepScreenOn = video.player.playWhenReady
+        if (video.player.playbackState == Player.STATE_IDLE) video.player.prepare()
+        if (vodId != null) vodRunnable.run()
+        updatePIPParameters()
+        return true
+    }
+
+    /**
+     * Lets the video continue in the corner of the app, while the user looks at other pages
+     *
+     * @return false if there is nothing to continue
+     */
+    fun moveToMiniPlayer(): Boolean {
+        val player = player ?: return false
+        val future = controllerFuture ?: return false
+        val mediaItem = currentMediaItem ?: return false
+        val qualities = qualityURLs ?: return false
+        val page = parentFragment ?: return false
+        val miniPlayer = (activity as? StartUpActivity)?.miniPlayer ?: return false
+        if (!player.playWhenReady || this.isAudioOnlyModeEnabled || castingViewVisible) return false
+
+        player.removeListener(this)
+        vodHandler.removeCallbacks(vodRunnable)
+        mVideoView.setPlayer(null)
+        mVideoView.setVisibility(View.INVISIBLE)
+        this.player = null
+        controllerFuture = null
+
+        miniPlayer.show(
+            PlayingVideo(
+                videoKey, page.javaClass, page.requireArguments(), player, future, mediaItem, qualities
+            )
+        )
+        return true
     }
 
     private fun releasePlayer() {
         if (player == null) return
         MediaController.releaseFuture(controllerFuture!!)
+        controllerFuture = null
         player!!.removeListener(this)
         player = null
         updatePIPParameters()
@@ -538,6 +627,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
+        vodHandler.removeCallbacks(vodRunnable)
         if (vodId != null && isPlaying) vodRunnable.run()
     }
 
@@ -559,6 +649,10 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     }
 
     fun backPressed() {
+        // Without a page to go back to the app closes, and the mini player with it
+        val canGoBack = requireActivity().supportFragmentManager.backStackEntryCount > 0
+        if (canGoBack && moveToMiniPlayer()) return
+
         mVideoView.setVisibility(View.INVISIBLE)
         player?.clearMediaItems()
         releasePlayer()
@@ -738,7 +832,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                     if (player != null) {
                         player?.pause()
                     } else {
-                        // App is minimized - connect to PlaybackService to pause
+                        // App is minimized or the video is in the mini player - connect to
+                        // PlaybackService to pause
                         pausePlaybackService()
                     }
                 }
@@ -758,10 +853,11 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
     /**
      * Connects to the PlaybackService and pauses playback.
-     * Used when the sleep timer fires while the app is minimized.
+     * Used when this page is no longer connected to the player, like when the app is minimized.
      */
-    private fun pausePlaybackService() {
-        val context = context ?: return
+    fun pausePlaybackService() {
+        if (!::mActivity.isInitialized) return
+        val context = mActivity.applicationContext
         val sessionToken = SessionToken(
             context,
             ComponentName(context, PlaybackService::class.java)
@@ -842,12 +938,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                     return false
                 }
 
-                if (chatOnlyViewVisible) {
-                    requireActivity().supportFragmentManager.popBackStack()
-                } else {
-                    requireActivity().supportFragmentManager.popBackStack()
-                    backPressed()
-                }
+                if (!chatOnlyViewVisible) backPressed()
+                (parentFragment as VideoFragment<*>).finish()
 
                 return true
             }
@@ -970,9 +1062,9 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     }
 
     /**
-     * Checks if the activity was started with a shared view in high API levels.
+     * Shows the thumbnail of the stream until the video starts
      */
-    private fun setPreviewAndCheckForSharedTransition() {
+    private fun loadPreview() {
         val args = arguments
         if (args != null && args.containsKey(getString(R.string.stream_preview_url))) {
             val imageUrl = args.getString(getString(R.string.stream_preview_url))
@@ -986,46 +1078,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                 .load(imageUrl)
                 .signature(ObjectKey(System.currentTimeMillis() / TimeUnit.MINUTES.toMillis(5))) // Refresh preview images every 5 minutes
                 .into(mPreview)
-        }
-
-        if (args != null && args.getBoolean(getString(R.string.stream_shared_transition), false)) {
-            mPreview.transitionName = getString(R.string.stream_preview_transition)
-            startPostponedEnterTransition()
-
-            val viewsToHide = arrayOf<View>(mToolbar, mControlToolbar)
-            for (view in viewsToHide) {
-                view.visibility = View.INVISIBLE
-            }
-
-            val showViews = {
-                TransitionManager.beginDelayedTransition(
-                    mVideoWrapper,
-                    Fade()
-                        .setDuration(340)
-                        .excludeTarget(mVideoView, true)
-                        .excludeTarget(mPreview, true)
-                )
-                for (view in viewsToHide) {
-                    view.visibility = View.VISIBLE
-                }
-            }
-
-            val enterTransition =
-                requireActivity().supportFragmentManager.findFragmentById(R.id.startup_activity)?.sharedElementEnterTransition as Transition?
-            if (enterTransition != null) {
-                enterTransition.addListener(object :
-                    androidx.transition.TransitionListenerAdapter() {
-                    override fun onTransitionEnd(transition: Transition) {
-                        showViews()
-                    }
-
-                    override fun onTransitionCancel(transition: Transition) {
-                        showViews()
-                    }
-                })
-            } else {
-                showViews()
-            }
         }
     }
 
@@ -1313,7 +1365,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         if (vodId != null) {
             var startPosition = com.perflyst.twire.service.Settings.getVodProgress(vodId!!) * 1000L
             // Don't lose the position if we're playing the same VOD
-            if (currentMediaItem != null && currentMediaItem!!.mediaId == vodId) {
+            if (player!!.currentMediaItem?.mediaId == vodId) {
                 startPosition = player!!.getCurrentPosition()
             }
 
@@ -1461,12 +1513,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             mProfileBottomSheet.dismiss()
             val args = Bundle()
             args.putParcelable(getString(R.string.channel_info_intent_object), mUserInfo)
-            navigate(
-                ChannelFragment::class.java,
-                args,
-                enterAnim = Slide(),
-                exitAnim = Fade()
-            )
+            navigate(ChannelFragment::class.java, args)
         }
 
         setupPanels(mPanelsRecyclerView)

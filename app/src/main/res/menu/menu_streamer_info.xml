@@ -1,2 +1,7 @@
-<menu xmlns:tools="http://schemas.android.com/tools"
-    tools:context="com.perflyst.twire.activities.ChannelFragment" />
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.perflyst.twire.activities.ChannelFragment">
+    <item
+        android:id="@+id/menu_item_share"
+        android:title="@string/menu_share" />
+</menu>

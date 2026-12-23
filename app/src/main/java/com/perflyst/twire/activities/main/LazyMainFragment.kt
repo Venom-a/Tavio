@@ -122,9 +122,9 @@ abstract class LazyMainFragment<T> : MainFragment<T>(), LazyFetchingFragment<T> 
          */
     }
 
-    override fun checkIsBackFromMainActivity() {
+    override fun onResume() {
+        super.onResume()
         shouldShowErrorView()
-        super.checkIsBackFromMainActivity()
     }
 
     override fun startProgress() {

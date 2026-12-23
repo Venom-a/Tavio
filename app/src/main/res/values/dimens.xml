@@ -9,7 +9,6 @@
     <dimen name="additional_toolbar_height">56dp</dimen>
     <dimen name="swipe_refresh_start_offset">30dp</dimen>
     <dimen name="swipe_refresh_end_offset">110dp</dimen>
-    <dimen name="drawer_layout_edge_size">80dp</dimen>
     <dimen name="button_size">14sp</dimen>
     <dimen name="toolbar_extra_padding">5dp</dimen>
     <dimen name="divider_height">2dp</dimen>
@@ -76,12 +75,13 @@
     <dimen name="font_card_body_size">13sp</dimen>
     <dimen name="font_activity_icon_size">20sp</dimen>
     <dimen name="font_settings_size">16sp</dimen>
-    <dimen name="font_navigation_drawer_size">14sp</dimen>
-    <dimen name="font_navigation_drawer_title">18sp</dimen>
     <dimen name="font_sub_settings_size">14sp</dimen>
     <dimen name="font_body_size">14sp</dimen>
 
     <!-- StreamerInfo Activity -->
+    <dimen name="channel_banner_height">80dp</dimen>
+    <dimen name="channel_avatar_size">88dp</dimen>
+    <dimen name="channel_avatar_margin_top">64dp</dimen>
     <dimen name="streamerInfo_stat_icons_padding">5dp</dimen>
     <dimen name="streamerInfo_displayName_height">56dp</dimen>
     <dimen name="streamerInfo_logo_width">140dp</dimen>
@@ -142,43 +142,18 @@
 
     <!-- Welcome Activity -->
     <!-- FAB -->
-    <dimen name="welcome_continue_circle_diameter">56dp</dimen>
-    <dimen name="welcome_continue_circle_shadow_diameter">60dp</dimen>
-    <dimen name="welcome_continue_arrow_diameter">24dp</dimen>
-    <dimen name="welcome_continue_circle_margin_bottom">20dp</dimen>
-    <dimen name="welcome_continue_circle_shadow_margin_bottom">18dp</dimen>
 
     <!-- Welcome Text -->
-    <dimen name="welcome_text_container_height">160sp</dimen>
-    <dimen name="welcome_text_line_one_margin_bottom">-7dp</dimen>
-    <dimen name="welcome_text_line_one_size">26sp</dimen>
-    <dimen name="welcome_text_line_two_size">28sp</dimen>
-    <dimen name="welcome_text_line_three_size">16sp</dimen>
 
     <!-- Twire Icon -->
-    <dimen name="welcome_icon_container_size">155dp</dimen>
-    <dimen name="welcome_icon_size">135dp</dimen>
-    <dimen name="welcome_icon_center_size">30dp</dimen>
-    <dimen name="welcome_icon_margin_top">50dp</dimen>
 
     <!-- Login Activity -->
     <!-- Login Text -->
-    <dimen name="login_text_container_height">160sp</dimen>
-    <dimen name="login_text_line_one_margin_bottom">-7dp</dimen>
-    <dimen name="login_text_line_one_size">28sp</dimen>
-    <dimen name="login_text_line_two_size">28sp</dimen>
-    <dimen name="login_text_line_three_size">16sp</dimen>
-    <dimen name="login_success_message_size">30sp</dimen>
-    <dimen name="login_skip_text_margin">25dp</dimen>
-    <dimen name="login_skip_text_size">@dimen/notification_skip</dimen>
 
 
     <!-- Gear Icon -->
-    <dimen name="login_icon_size">@dimen/welcome_icon_size</dimen>
-    <dimen name="login_icon_margin_top">60dp</dimen>
 
     <!-- Success Icon -->
-    <dimen name="login_icon_success_padding">20dp</dimen>
 
     <!-- Notification Activity -->
     <!-- Notification Text -->
@@ -192,7 +167,7 @@
     <dimen name="notification_skip">18sp</dimen>
 
     <!-- Notification Icon -->
-    <dimen name="notification_icon_size">@dimen/welcome_icon_size</dimen>
+    <dimen name="notification_icon_size">135dp</dimen>
     <dimen name="notification_icon_margin_top">60dp</dimen>
 
     <!-- StreamerInfo Fragment -->
@@ -210,6 +185,10 @@
     <dimen name="stream_card_bottom_margin">1dp</dimen>
     <dimen name="stream_card_right_margin">2dp</dimen>
     <dimen name="stream_card_left_margin">2dp</dimen>
+    <!-- Videos are rows with the thumbnail next to the text: one column on phones, more on tablets -->
+    <dimen name="video_row_min_width">320dp</dimen>
+    <dimen name="video_row_thumbnail_width">132dp</dimen>
+    <dimen name="video_row_thumbnail_height">74dp</dimen>
     <dimen name="stream_card_min_width">200dp</dimen>
     <dimen name="stream_divider_height">7dp</dimen>
     <dimen name="stream_divider_height_small">0dp</dimen>
@@ -262,24 +241,9 @@
     <dimen name="settings_card_elevation">4dp</dimen>
 
 
-    <!-- Navigation Drawer -->
-    <dimen name="navigation_drawer_divider_height">8dp</dimen>
-    <dimen name="navigation_drawer_width">300dp</dimen>
-    <dimen name="navigation_drawer_image_height">169dp</dimen>
-    <dimen name="navigation_drawer_item_height">48dp</dimen>
-    <dimen name="navigation_drawer_text_left_margin">72dp</dimen>
-    <dimen name="navigation_drawer_icon_left_margin">16dp</dimen>
-    <dimen name="navigation_drawer_app_icon_height_and_width">32dp</dimen>
-    <dimen name="navigation_drawer_icon_size">28dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
     <dimen name="appbar_padding_top">8dp</dimen>
 
-    <!-- Tooltip -->
-    <dimen name="tooltip_stroke_size">2dp</dimen>
-    <dimen name="tooltip_corner_radius">6dp</dimen>
-    <dimen name="tooltip_text_size">20sp</dimen>
-    <dimen name="tooltip_text_padding">10dp</dimen>
-    <dimen name="tooltip_nav_size">30dp</dimen>
 
     <!-- Stream mini player -->
     <dimen name="player_padding_left">16dp</dimen>
@@ -291,4 +255,14 @@
     <dimen name="cell_settings_category_icon_size">28dp</dimen>
     <dimen name="cell_settings_category_text_margin">64dp</dimen>
 
+
+    <!-- Channels in the search results, 16:9 like the thumbnails -->
+    <dimen name="channel_result_picture_width">144dp</dimen>
+    <dimen name="channel_result_picture_height">81dp</dimen>
+
+    <!-- Mini player, 16:9 like the videos -->
+    <dimen name="mini_player_width">192dp</dimen>
+    <dimen name="mini_player_height">108dp</dimen>
+    <dimen name="mini_player_margin">8dp</dimen>
+    <dimen name="mini_player_corner_radius">8dp</dimen>
 </resources>

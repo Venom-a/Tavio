@@ -1,7 +1,6 @@
 package com.perflyst.twire.adapters
 
 import android.content.Context
-import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.ImageView
@@ -10,8 +9,6 @@ import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.core.os.bundleOf
 import androidx.fragment.app.FragmentActivity
-import androidx.transition.Fade
-import androidx.transition.Slide
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.GameFragment
 import com.perflyst.twire.activities.main.MainFragment
@@ -68,25 +65,13 @@ class GamesAdapter(
         val itemPosition = recyclerView.getChildAdapterPosition(view)
         val gameClicked = elements[itemPosition]
 
-        when (parentFragment) {
-            null -> {}
+        if (parentFragment == null) return
 
-            is MainFragment<*> -> {
-                (parentFragment as MainFragment<*>).transitionToOtherMainActivity(
-                    GameFragment::class.java,
-                    bundleOf(context.getString(R.string.game_intent_key) to gameClicked)
-                )
-            }
-
-            else -> {
-                mActivity!!.navigate(
-                    GameFragment::class.java,
-                    bundleOf(context.getString(R.string.game_intent_key) to gameClicked),
-                    enterAnim = Slide(Gravity.END),
-                    exitAnim = Fade()
-                )
-            }
-        }
+        mActivity!!.navigate(
+            GameFragment::class.java,
+            bundleOf(context.getString(R.string.game_intent_key) to gameClicked),
+            single = parentFragment is MainFragment<*>
+        )
     }
 
     override fun setViewLayoutParams(view: View, position: Int) {

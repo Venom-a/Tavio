@@ -1,0 +1,15 @@
+<!-- The empty space at the start keeps the text away from the switch -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="26dp"
+    android:autoMirrored="true"
+    android:viewportWidth="60"
+    android:viewportHeight="26">
+    <path
+        android:fillAlpha="0.4"
+        android:fillColor="?attr/secondaryTextColor"
+        android:pathData="M29,0h18a13,13 0,0 1,0 26h-18a13,13 0,0 1,0 -26z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M19,13a10,10 0,1 0,20 0a10,10 0,1 0,-20 0z" />
+</vector>

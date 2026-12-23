@@ -12,7 +12,8 @@ class StreamInfo(
     @JvmField val previewTemplate: String?,
     @JvmField val startedAt: Long,
     @JvmField var title: String? = null,
-    @JvmField var avatarUrl: String? = null
+    @JvmField var avatarUrl: String? = null,
+    @JvmField val tags: List<String> = emptyList()
 ) : Comparable<StreamInfo>, Parcelable {
     constructor(stream: Stream) : this(
         UserInfo(stream.userId, stream.userLogin, stream.userName),
@@ -20,7 +21,9 @@ class StreamInfo(
         stream.viewerCount,
         stream.thumbnailUrlTemplate,
         stream.startedAtInstant.toEpochMilli(),
-        stream.title
+        stream.title,
+        // Streamers can remove all of their tags
+        tags = stream.tags.orEmpty().filterNot { it.isNullOrBlank() }
     )
 
     override fun equals(other: Any?): Boolean = when (other) {

@@ -155,6 +155,46 @@
         </LinearLayout>
     </RelativeLayout>
 
+    <!-- The message that the user is replying to -->
+    <LinearLayout
+        android:id="@+id/chat_reply"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/chat_input"
+        android:background="?attr/chatInputBackgroundColor"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/chat_reply_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawablePadding="8dp"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:textColor="?attr/secondaryTextColor"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_reply"
+            app:drawableTint="?attr/secondaryTextColor"
+            tools:text="Replying to @name: message" />
+
+        <ImageView
+            android:id="@+id/chat_reply_cancel"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/chat_reply_cancel"
+            android:padding="12dp"
+            android:src="@drawable/ic_close"
+            app:tint="?attr/secondaryTextColor" />
+    </LinearLayout>
+
     <FrameLayout
         android:id="@+id/chat_status_bar"
         android:layout_width="match_parent"
@@ -206,7 +246,7 @@
         android:id="@+id/chat_input_divider"
         android:layout_width="match_parent"
         android:layout_height="@dimen/chat_input_divider_height"
-        android:layout_above="@id/chat_input"
+        android:layout_above="@id/chat_reply"
         android:background="?attr/chatStatusBarColor" />
 
     <com.perflyst.twire.views.recyclerviews.ChatRecyclerView

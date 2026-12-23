@@ -17,6 +17,7 @@ import com.perflyst.twire.model.VideoOnDemand
 import com.perflyst.twire.service.DialogService
 import com.perflyst.twire.service.ReportErrors
 import com.perflyst.twire.service.Service
+import com.perflyst.twire.service.Settings.isSetup
 import com.perflyst.twire.service.Settings.reportErrors
 import io.sentry.Sentry
 import io.sentry.SentryEvent
@@ -35,6 +36,9 @@ class DeepLinkActivity : StartUpActivity() {
             withContext(Dispatchers.Main) { reportErrorDialog() }
             return null
         }
+
+        // Links can't be used to get around the login
+        if (!isSetup) return super.resolveStartupIntent()
 
         val data = getUri(intent) ?: return null
         val params: MutableList<String> = LinkedList(data.pathSegments)
@@ -123,7 +127,7 @@ class DeepLinkActivity : StartUpActivity() {
 
             vod.channelInfo = ChannelInfo(users[0]!!)
 
-            return VODFragment.createVODIntent(vod, this, false)
+            return VODFragment.createVODIntent(vod, this)
         } else if (paramSize == 1) { // twitch.tv/<channel>
             errorMessage = R.string.router_channel_error
 
@@ -139,7 +143,7 @@ class DeepLinkActivity : StartUpActivity() {
             ).execute().streams
             if (!streams.isEmpty()) {
                 val stream = StreamInfo(streams[0]!!)
-                return LiveStreamFragment.createLiveStreamIntent(stream, false, this)
+                return LiveStreamFragment.createLiveStreamIntent(stream, this)
             }
 
             val users = TwireApplication.helix.getUsers(null, null, listOf(params[0]))
@@ -171,7 +175,7 @@ class DeepLinkActivity : StartUpActivity() {
             val clip = clips[0]
             val channel = Service.getStreamerInfoFromUserId(clip.broadcasterId)
 
-            return createClipIntent(clip, channel, this, false)
+            return createClipIntent(clip, channel, this)
         }
 
         return null

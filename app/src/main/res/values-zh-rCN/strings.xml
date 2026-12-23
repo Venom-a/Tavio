@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gen_start_page">起始页面</string>
-    <string name="gen_twitch_name">Twitch 用户名</string>
     <string name="gen_dialog_login_or_out_logout_action">登出</string>
     <string name="gen_dialog_login_or_out_content">您想登录其他账号或登出 %s 吗？</string>
     <string name="gen_dialog_login_or_out_login_action">登录</string>
@@ -12,21 +11,10 @@
     <string name="settings_appearance_name">外观</string>
     <string name="settings_stream_player_summary">观众数量、播放器设置</string>
     <string name="settings_stream_player_name">播放器</string>
-    <string name="settings_general_name_summary">Twitch账号、起始页面</string>
     <string name="settings_general_name">一般</string>
-    <string name="confirm_text_line_two">我们正在获取您关注的主播。</string>
-    <string name="confirm_text_line_one">坐稳啦！</string>
-    <string name="skip_text">跳过</string>
-    <string name="login_on_success_message">您好，%s</string>
     <string name="login_user_no_internet_action">重试</string>
     <string name="login_user_no_internet">您需要网络连接以完成初始化。</string>
-    <string name="login_user_cancel_action">知道了</string>
     <string name="login_user_cancel">您需要登录才能使用Tavio…</string>
-    <string name="login_text_line_two">首先，请登录您的Twitch账号。</string>
-    <string name="login_text_line_one">让我们帮您设置Tavio！</string>
-    <string name="welcome_text_line_two">Tavio</string>
-    <string name="welcome_text_line_one">欢迎使用</string>
-    <string name="title_activity_welcome">设置Tavio</string>
     <string name="my_streams_cell_current_viewers">%,d 人观看中</string>
     <string name="my_streams_preview_image">直播预览图</string>
     <string name="chat_status_connection_failed">连接失败</string>
@@ -76,15 +64,12 @@
     <string name="chat_message_option_block">屏蔽</string>
     <string name="chat_message_option_duplicate">重复消息</string>
     <string name="chat_message_option_mention">提及</string>
-    <string name="tip_navigate">点此前往分页</string>
     <string name="true_night_theme_name">纯黑模式</string>
     <string name="night_theme_name">夜间模式</string>
     <string name="black_theme_name">黑</string>
     <string name="purple_theme_name">紫</string>
     <string name="blue_theme_name">蓝</string>
     <string name="theme_dialog_title">主题</string>
-    <string name="navigation_drawer_not_logged_in">未登录</string>
-    <string name="navigation_drawer_logged_in_textview">%s 已登录</string>
     <string name="navigation_drawer_settings_title">设置</string>
     <string name="navigation_drawer_search_title">搜索</string>
     <string name="navigation_drawer_top_games_title">热门游戏</string>
@@ -96,12 +81,9 @@
     <string name="streams_tab">视频</string>
     <string name="search_hint">搜索</string>
     <string name="appearance_game_header">游戏</string>
-    <string name="appearance_streamer_header">主播</string>
     <string name="appearance_stream_header">视频</string>
-    <string name="appearance_streamer_size_title">主播图示大小</string>
     <string name="appearance_game_size_title">游戏图示大小</string>
     <string name="appearance_streams_size_title">视频图示大小</string>
-    <string name="appearance_streamer_style_title">主播资料卡样式</string>
     <string name="appearance_game_style_title">游戏资料卡样式</string>
     <string name="appearance_streams_style_title">视频资料卡样式</string>
     <string name="appearance_theme_color_title">主题</string>
@@ -118,8 +100,6 @@
     <string name="chat_message_size">消息字体大小</string>
     <string name="chat_emote_size">表情大小</string>
     <string name="gen_language_filter">以语言过滤热门直播</string>
-    <string name="gen_tips_have_been_reset">页面提示已重置</string>
-    <string name="gen_reset_tips">重置页面提示</string>
     <string name="stream_sleep_timer_stopped">暂停定时停止播放</string>
     <string name="quality_auto">自动</string>
     <string name="available_qualities">画质设置</string>
@@ -144,10 +124,8 @@
     <string name="content_desc_twitchLogo_imageView">主播Twitch的图示</string>
     <string name="content_desc_twitchProfileBanner_imageView">用户自订横幅</string>
     <string name="subscription_card_displayName">名称</string>
-    <string name="drawer_close">关闭</string>
     <string name="hours_short">小时</string>
     <string name="minutes_short">分钟</string>
-    <string name="drawer_open">打开</string>
     <string name="settings_activity_title">设置</string>
     <string name="action_settings">设置</string>
     <string name="disabled">禁用</string>
@@ -158,8 +136,6 @@
     <string name="done">完成</string>
     <string name="resume">继续</string>
     <string name="chat_enable_ssl">使用 SSL 进行连接</string>
-    <string name="login_invalid_token_text_line_two">必须再次登录</string>
-    <string name="login_invalid_token_text_line_one">很不幸，你</string>
     <string name="playback_speed">%.2f</string>
     <string name="playback_speed_display">×%.2f</string>
     <string name="player_show_runtime">显示流运行时间</string>

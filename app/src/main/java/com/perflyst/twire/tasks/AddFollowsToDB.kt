@@ -8,7 +8,6 @@ import com.perflyst.twire.service.SubscriptionsDbHelper
 import com.perflyst.twire.service.TempStorage
 import timber.log.Timber
 import java.lang.ref.WeakReference
-import java.util.Objects
 import java.util.TreeMap
 
 /**
@@ -53,10 +52,8 @@ class AddFollowsToDB(baseContext: Context?, private val subsToAdd: List<ChannelI
             values.put(SubscriptionsDbHelper.COLUMN_STREAMER_NAME, subToAdd.login)
             values.put(SubscriptionsDbHelper.COLUMN_DISPLAY_NAME, subToAdd.displayName)
             values.put(SubscriptionsDbHelper.COLUMN_DESCRIPTION, subToAdd.streamDescription)
-            values.put(
-                SubscriptionsDbHelper.COLUMN_FOLLOWERS,
-                Objects.requireNonNullElse<Int?>(subToAdd.fetchFollowers(), 0)
-            )
+            // Unknown. Asking Twitch takes a request per channel, so that waits until it is needed
+            values.put(SubscriptionsDbHelper.COLUMN_FOLLOWERS, -1)
             values.put(
                 SubscriptionsDbHelper.COLUMN_NOTIFY_WHEN_LIVE,
                 if (subToAdd.isNotifyWhenLive && !disableForStreamer) 1 else 0

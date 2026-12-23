@@ -3,8 +3,6 @@ package com.perflyst.twire.activities.settings
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.widget.CheckedTextView
-import android.widget.TextView
 import com.afollestad.materialdialogs.MaterialDialog
 import com.perflyst.twire.R
 import com.perflyst.twire.databinding.ActivitySettingsStreamPlayerBinding
@@ -22,51 +20,24 @@ import com.perflyst.twire.service.Settings.streamPlayerType
 
 class SettingsStreamPlayerFragment :
     BindingFragment<ActivitySettingsStreamPlayerBinding>(ActivitySettingsStreamPlayerBinding::inflate) {
-    private lateinit var mShowViewCountSummary: TextView
-    private lateinit var mShowNavigationBarSummary: TextView
-    private lateinit var mAutoPlaybackSummary: TextView
-    private lateinit var mLockedPlaybackSummary: TextView
-    private lateinit var mShowRuntimeSummary: TextView
-    private lateinit var mPlayerTypeSummary: TextView
-    private lateinit var mPlayerProxySummary: TextView
-    private lateinit var mShowViewCountView: CheckedTextView
-    private lateinit var mShowNavigationBarView: CheckedTextView
-    private lateinit var mAutoPlaybackView: CheckedTextView
-    private lateinit var mLockedPlaybackView: CheckedTextView
-    private lateinit var mShowRuntimeView: CheckedTextView
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        mShowNavigationBarView = binding.playerShowNavigationTitle
-        mShowViewCountView = binding.playerShowViewercountTitle
-        mShowRuntimeView = binding.playerShowRuntime
-        mAutoPlaybackView = binding.playerAutoContinuePlaybackTitle
-        mLockedPlaybackView = binding.playerLockedPlaybackTitle
-        mPlayerTypeSummary = binding.playerTypeSummary
-        mPlayerProxySummary = binding.playerProxySummary
-
-        mShowViewCountSummary = binding.playerShowViewercountTitleSummary
-        mShowRuntimeSummary = binding.playerShowRuntimeSummary
-        mShowNavigationBarSummary = binding.playerShowNavigationSummary
-        mAutoPlaybackSummary = binding.playerAutoContinuePlaybackSummary
-        mLockedPlaybackSummary = binding.playerLockedPlaybackSummary
-
         setupToolbar(binding.settingsPlayerToolbar, R.string.settings_stream_player_name)
 
         updateSummaries()
 
-        binding.showViewercountButton.setOnClickListener { v: View? ->
+        binding.playerShowViewercountTitle.setOnClickListener { v: View? ->
             this.onClickShowViewerCount()
         }
-        binding.showRuntimeButton.setOnClickListener { v: View? ->
+        binding.playerShowRuntime.setOnClickListener { v: View? ->
             this.onClickShowRuntime()
         }
-        binding.showNavigationButton.setOnClickListener { v: View? ->
+        binding.playerShowNavigationTitle.setOnClickListener { v: View? ->
             this.onClickShowNavigationBar()
         }
-        binding.autoPlaybackButton.setOnClickListener { v: View? ->
+        binding.playerAutoContinuePlaybackTitle.setOnClickListener { v: View? ->
             this.onClickAutoPlayback()
         }
-        binding.lockedPlaybackButton.setOnClickListener { v: View? ->
+        binding.playerLockedPlaybackTitle.setOnClickListener { v: View? ->
             this.onClickLockedPlayback()
         }
         binding.playerTypeButton.setOnClickListener { view: View? ->
@@ -84,28 +55,16 @@ class SettingsStreamPlayerFragment :
         return super.onOptionsItemSelected(item)
     }
 
-    private fun updateSummary(checkView: CheckedTextView, summary: TextView, isEnabled: Boolean) {
-        checkView.isChecked = isEnabled
-        summary.setText(if (isEnabled) R.string.enabled else R.string.disabled)
-    }
-
     private fun updateSummaries() {
         val types = resources.getStringArray(R.array.PlayerType)
-        mPlayerTypeSummary.text = types[streamPlayerType]
-        mPlayerProxySummary.text = convertProxyOption(streamPlayerProxy)
-        updateSummary(mShowViewCountView, mShowViewCountSummary, streamPlayerShowViewerCount)
-        updateSummary(mShowRuntimeView, mShowRuntimeSummary, streamPlayerRuntime)
-        updateSummary(
-            mShowNavigationBarView,
-            mShowNavigationBarSummary,
-            streamPlayerShowNavigationBar
-        )
-        updateSummary(
-            mAutoPlaybackView,
-            mAutoPlaybackSummary,
+        binding.playerTypeSummary.text = types[streamPlayerType]
+        binding.playerProxySummary.text = convertProxyOption(streamPlayerProxy)
+        binding.playerShowViewercountTitle.isChecked = streamPlayerShowViewerCount
+        binding.playerShowRuntime.isChecked = streamPlayerRuntime
+        binding.playerShowNavigationTitle.isChecked = streamPlayerShowNavigationBar
+        binding.playerAutoContinuePlaybackTitle.isChecked =
             streamPlayerAutoContinuePlaybackOnReturn
-        )
-        updateSummary(mLockedPlaybackView, mLockedPlaybackSummary, streamPlayerLockedPlayback)
+        binding.playerLockedPlaybackTitle.isChecked = streamPlayerLockedPlayback
     }
 
     fun onClickShowNavigationBar() {

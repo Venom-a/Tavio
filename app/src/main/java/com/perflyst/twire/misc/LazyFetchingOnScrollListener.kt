@@ -33,6 +33,7 @@ class LazyFetchingOnScrollListener<T>(
     isMainActivity
 ) {
     private var getElementsTask: ListenableFuture<MutableList<T>>? = null
+    private var currentTask: GetVisualElementsTask<T>? = null
 
 
     constructor(aLazyFetchingFragment: LazyFetchingFragment<T>) : this(
@@ -52,6 +53,7 @@ class LazyFetchingOnScrollListener<T>(
     }
 
     fun resetAndFetch(recyclerView: RecyclerView) {
+        currentTask?.isCancelled = true
         if (getElementsTask != null) getElementsTask!!.cancel(true)
         getElementsTask = null
         checkForNewElements(recyclerView)
@@ -68,9 +70,12 @@ class LazyFetchingOnScrollListener<T>(
 
             // If there are only two rows left, then fetch more.
             if (lm!!.findLastCompletelyVisibleItemPosition() >= lm.getItemCount() - lm.spanCount * 2 - 1) {
-                getElementsTask = Execute.background(
-                    GetVisualElementsTask(mLazyFetchingFragment)
-                ) { elements -> getElementsTask = null }
+                val task = GetVisualElementsTask(mLazyFetchingFragment)
+                currentTask = task
+                getElementsTask = Execute.background(task) {
+                    // A newer one may have been started in the meantime
+                    if (currentTask === task) getElementsTask = null
+                }
                 mLazyFetchingFragment.startProgress()
             }
         }

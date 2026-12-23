@@ -1,25 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorPrimary"
+    android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context="com.perflyst.twire.activities.settings.SettingsFragment"
-    android:fitsSystemWindows="true">
+    tools:context="com.perflyst.twire.activities.settings.SettingsFragment">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/settings_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:height="@dimen/main_toolbar_height"
+        android:layout_height="@dimen/main_toolbar_height"
         android:background="?attr/colorPrimary"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/settings_category_list"
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="?attr/settingsBackgroundColor" />
+        android:background="?android:attr/colorBackground"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.cardview.widget.CardView
+                style="@style/SettingsCard"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    style="@style/SettingsCardContent">
+
+                    <LinearLayout
+                        android:id="@+id/settings_account"
+                        style="@style/SettingsRow"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <androidx.constraintlayout.utils.widget.ImageFilterView
+                            android:id="@+id/settings_account_picture"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="?attr/chipBackgroundColor"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            app:roundPercent="1" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/settings_account_name"
+                                style="@style/SettingsRowTitle"
+                                android:fontFamily="@string/font_roboto_medium"
+                                android:textSize="18sp"
+                                tools:text="Name" />
+
+                            <TextView
+                                style="@style/SettingsRowSummary"
+                                android:text="@string/settings_account" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="?attr/secondaryTextColor" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                style="@style/SettingsCard"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:id="@+id/settings_categories"
+                    style="@style/SettingsCardContent" />
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                style="@style/SettingsCard"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:id="@+id/settings_support"
+                    style="@style/SettingsCardContent" />
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

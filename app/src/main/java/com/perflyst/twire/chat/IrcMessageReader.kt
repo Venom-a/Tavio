@@ -1,6 +1,7 @@
 package com.perflyst.twire.chat
 
 import com.github.twitch4j.chat.events.channel.IRCMessageEvent
+import com.perflyst.twire.model.ChatReply
 import com.perflyst.twire.model.Emote
 import java.util.regex.Pattern
 
@@ -26,7 +27,11 @@ internal object IrcMessageReader {
         val color: String,
         val text: String,
         /** Text from Twitch itself, like "X subscribed for 5 months". Empty for normal messages. */
-        val systemMessage: String
+        val systemMessage: String,
+        /** The message that this one replies to */
+        val reply: ChatReply? = null,
+        /** The "@name " that Twitch puts in front of a reply. It isn't a part of [text]. */
+        val replyMention: String = ""
     )
 
     /**
@@ -54,13 +59,37 @@ internal object IrcMessageReader {
         // Some names are shown in another script. The login is what is needed to mention those people.
         val name = if (displayName.equals(login, ignoreCase = true)) displayName else login
 
+        val reply = readReply(event)
+        val replyMention = if (reply == null) "" else findReplyMention(event, text)
+
         return Line(
             tag(event, "id").ifEmpty { null },
             name,
             tag(event, "color").ifEmpty { defaultColor(name) },
-            text,
-            systemMessage
+            text.removePrefix(replyMention),
+            systemMessage,
+            reply,
+            replyMention
         )
+    }
+
+    private fun readReply(event: IRCMessageEvent): ChatReply? {
+        if (tag(event, "reply-parent-msg-id").isEmpty()) return null
+
+        val name = tag(event, "reply-parent-display-name")
+            .ifEmpty { tag(event, "reply-parent-user-login") }
+        return ChatReply(name, tag(event, "reply-parent-msg-body"))
+    }
+
+    private fun findReplyMention(event: IRCMessageEvent, text: String): String {
+        for (tag in listOf("reply-parent-display-name", "reply-parent-user-login")) {
+            val mention = "@${tag(event, tag)} "
+            // Without anything behind it, the mention is all there is to show
+            if (mention.length > 2 && text.length > mention.length &&
+                text.startsWith(mention, ignoreCase = true)
+            ) return text.take(mention.length)
+        }
+        return ""
     }
 
     private fun tag(event: IRCMessageEvent, name: String): String = event.getTagValue(name).orElse("")
@@ -77,17 +106,21 @@ internal object IrcMessageReader {
      * Finds the Twitch emotes in a message
      *
      * @param emotesTag The emote ids and their positions as sent by Twitch, like "25:0-4,12-16/1902:6-10"
+     * @param removed   What was taken off the start of the text. Twitch's positions still include it.
      * @return The emotes by the index in [text] where they start
      */
-    fun findTwitchEmotes(emotesTag: String, text: String): MutableMap<Int, Emote> {
+    fun findTwitchEmotes(
+        emotesTag: String, text: String, removed: String = ""
+    ): MutableMap<Int, Emote> {
         val emotes: MutableMap<Int, Emote> = HashMap()
         val codePoints = text.codePointCount(0, text.length)
+        val offset = removed.codePointCount(0, removed.length)
         val matcher = emotePattern.matcher(emotesTag)
 
         while (matcher.find()) {
             for (range in matcher.group(2)!!.split(",").filter { it.isNotEmpty() }) {
-                val (first, last) = range.split("-").map { it.toInt() }
-                if (first > last || last >= codePoints) continue
+                val (first, last) = range.split("-").map { it.toInt() - offset }
+                if (first < 0 || first > last || last >= codePoints) continue
 
                 // Twitch counts characters, but an emoji takes up two places in a string
                 val start = text.offsetByCodePoints(0, first)

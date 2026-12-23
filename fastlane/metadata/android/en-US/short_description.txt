@@ -1,1 +1,1 @@
-Tavio is an open source, ad-free Twitch browser and stream player for Android.
+Open source Twitch client for Android with 7TV, BTTV and FFZ emotes

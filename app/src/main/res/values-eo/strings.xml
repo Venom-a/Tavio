@@ -25,8 +25,6 @@
     <string name="yesterday">Hieraŭ</string>
     <string name="today">Hodiaŭ</string>
     <string name="subscription_card_displayName">Nomo</string>
-    <string name="drawer_close">Fermi</string>
-    <string name="drawer_open">Malfermi</string>
     <string name="settings_activity_title">Agordoj</string>
     <string name="action_settings">Agordoj</string>
     <string name="hours_short">h</string>
@@ -63,14 +61,8 @@
     <string name="chat_send_message_hint">Tajpu mesaĝon</string>
     <string name="chat_status_connected">Preta por babili</string>
     <string name="my_streams_cell_current_viewers">%,d spektantoj</string>
-    <string name="welcome_text_line_one">Bonvenon al</string>
-    <string name="welcome_text_line_two">Tavio</string>
     <string name="login_user_no_internet_action">REPROVI</string>
-    <string name="login_user_cancel_action">BONE</string>
-    <string name="login_text_line_two">Unue, salutu Twitch.</string>
     <string name="login_user_cancel">Vi devas saluti por uzi Tavio…</string>
-    <string name="skip_text">PRETERPASI</string>
-    <string name="login_invalid_token_text_line_one">Bedaŭrinde, vi</string>
     <string name="settings_general_name">Ĝenerala</string>
     <string name="settings_appearance_name">Aspekto</string>
     <string name="gen_not_logged_in">Alklaku por saluti</string>
@@ -80,21 +72,17 @@
     <string name="router_activity_label">Spekti per Tavio</string>
     <string name="router_error_dialog_title">Eraro pri URI</string>
     <string name="router_unknown_error">Okazis nekonata eraro.</string>
-    <string name="tip_navigate">Alklaku por navigi</string>
     <string name="chat_message_option_duplicate">Duplikata mesaĝo</string>
     <string name="menu_profile">Profilo</string>
     <string name="preview_game_viewers">1337 spektantoj</string>
     <string name="chat_status_reconnecting">Rekonektante…</string>
-    <string name="login_on_success_message">Saluton, %s</string>
     <string name="quality_auto">Aŭtomate</string>
-    <string name="login_invalid_token_text_line_two">devas resaluti</string>
     <string name="menu_external">Uzi eksteran spektilon</string>
     <string name="streamerInfo_description">Sen priskribo</string>
     <string name="available_qualities">Agordoj pri kvalito</string>
     <string name="settings_general_image_proxy_url_button">Konservi</string>
     <string name="gen_dialog_login_or_out_login_action">SALUTI</string>
     <string name="gen_dialog_login_or_out_logout_action">ADIAŬI</string>
-    <string name="gen_twitch_name">Salutnomo ĉe Twitch</string>
     <string name="settings_general_image_proxy">Uzi perilon por bildoj</string>
     <string name="settings_general_image_proxy_url_example">Ekzempla perilo: https://external-content.duckduckgo.com/iu/\?u=</string>
     <string name="chat_message_size">Grando de mesaĝoj</string>
@@ -110,13 +98,10 @@
     <string name="appearance_game_size_title">Grando de ludo</string>
     <string name="chat_enable_ssl">Uzi SSL por la konekto</string>
     <string name="appearance_stream_header">Dissendoj</string>
-    <string name="appearance_streamer_header">Dissendantoj</string>
     <string name="streams_tab">DISSENDOJ</string>
     <string name="streamers_tab">DISSENDANTOJ</string>
     <string name="appearance_streams_size_title">Grando de dissendo</string>
     <string name="navigation_drawer_my_streams_title">Miaj dissendoj</string>
-    <string name="navigation_drawer_logged_in_textview">Salutinta kiel %s</string>
-    <string name="navigation_drawer_not_logged_in">Ne salutinta</string>
     <string name="router_nonexistent_user">Tiu uzanto ne ekzistas.</string>
     <string name="router_channel_error">Malsukcesis ŝargi la kanalon.</string>
 </resources>

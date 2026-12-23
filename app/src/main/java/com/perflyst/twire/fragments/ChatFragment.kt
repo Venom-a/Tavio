@@ -68,6 +68,7 @@ import com.perflyst.twire.databinding.ViewEmoteShowcaseBinding
 import com.perflyst.twire.fragments.ChatFragment.EmoteGridFragment.EmoteAdapter.EmoteViewHolder
 import com.perflyst.twire.misc.ResizeHeightAnimation
 import com.perflyst.twire.model.ChatMessage
+import com.perflyst.twire.model.ChatReply
 import com.perflyst.twire.model.ChatMessage.Companion.getEmotesFromMessage
 import com.perflyst.twire.model.Emote
 import com.perflyst.twire.model.UserInfo
@@ -133,6 +134,9 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     private var chatConnected = false
     private var defaultBackgroundColor: ColorFilter? = null
     private var bottomSheetDialog: BottomSheetDialog? = null
+
+    /** The message that the next one will be a reply to */
+    private var replyTo: ChatMessage? = null
 
     private enum class KeyboardState {
         CLOSED,
@@ -672,7 +676,18 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         get() = (if (mSendText.getText() == null) Editable.Factory.getInstance()
             .newEditable("") else mSendText.getText())!!
 
+    private fun setReplyTo(message: ChatMessage?) {
+        replyTo = message
+        binding.chatReply.isVisible = message != null
+        if (message != null) {
+            binding.chatReplyText.text =
+                getString(R.string.chat_replying_to, message.name, message.message)
+        }
+    }
+
     private fun setupChatInput() {
+        setReplyTo(null)
+        binding.chatReplyCancel.setOnClickListener { setReplyTo(null) }
         mChatInputLayout.bringToFront()
         chatInputDivider.bringToFront()
 
@@ -892,8 +907,11 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
             getEmotesFromMessage(message, emotes),
             false
         )
+        val replyTo = replyTo
+        if (replyTo != null) chatMessage.reply = ChatReply(replyTo.name, replyTo.message)
+
         // Send before touching the UI, so a failure further down can't swallow the message.
-        if (!chatManager.sendMessage(message)) return
+        if (!chatManager.sendMessage(message, replyTo?.id)) return
 
         try {
             addMessage(chatMessage)
@@ -904,6 +922,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
 
         setKeyboardState(KeyboardState.CLOSED)
         mSendText.setText("")
+        setReplyTo(null)
     }
 
     /**
@@ -940,9 +959,8 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     }
 
     override fun onMessageClicked(
-        formattedMessage: SpannableStringBuilder?,
-        userName: String?,
-        message: String?
+        formattedMessage: SpannableStringBuilder,
+        message: ChatMessage
     ) {
         val binding = ChatMessageOptionsBinding.inflate(LayoutInflater.from(context))
         val v = binding.root
@@ -966,13 +984,26 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
             mDuplicateMessage.visibility = View.GONE
         }
 
+        // Twitch gives no id for the messages that were sent from here, and its own can't be answered
+        binding.textReply.isVisible = mChatInputLayout.isVisible && message.id != null &&
+                message.systemMessage.isEmpty()
+        binding.textReply.setOnClickListener {
+            setReplyTo(message)
+            bottomSheetDialog!!.dismiss()
+            mSendText.requestFocus()
+            // The keyboard can only open once the menu is gone
+            mSendText.postDelayed({
+                if (view != null && isResumed) setKeyboardState(KeyboardState.SOFT)
+            }, 200)
+        }
+
         mMessage.text = formattedMessage
         mMention.setOnClickListener { view: View? ->
-            insertSendText("@$userName")
+            insertSendText("@${message.name}")
             bottomSheetDialog!!.dismiss()
         }
         mDuplicateMessage.setOnClickListener { view: View? ->
-            insertSendText(message)
+            insertSendText(message.message)
             bottomSheetDialog!!.dismiss()
         }
 

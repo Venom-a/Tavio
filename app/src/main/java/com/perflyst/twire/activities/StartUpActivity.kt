@@ -1,14 +1,24 @@
 package com.perflyst.twire.activities
 
 import android.content.Intent
+import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import androidx.activity.OnBackPressedCallback
+import androidx.annotation.RequiresApi
+import androidx.core.graphics.Insets
 import androidx.core.os.bundleOf
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.setup.LoginFragment
-import com.perflyst.twire.activities.setup.WelcomeFragment
+import com.perflyst.twire.databinding.ActivityStartUpBinding
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.isLoggedIn
@@ -32,18 +42,30 @@ open class StartUpActivity : ThemeActivity() {
 
     val singleStack = Stack<Pair<Class<out Fragment>, Bundle?>>()
 
+    private lateinit var binding: ActivityStartUpBinding
+    private lateinit var bottomBar: BottomBar
+    lateinit var miniPlayer: MiniPlayer
+        private set
+    private var isPictureInPicture = false
+
     protected open suspend fun resolveStartupIntent(): Intent? {
         val fragmentClass: Class<out Fragment> = if (isSetup) {
             Service.getStartPageClass(baseContext)
         } else {
-            WelcomeFragment::class.java
+            LoginFragment::class.java
         }
         return Intent(this, fragmentClass)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_start_up)
+        binding = ActivityStartUpBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        bottomBar = BottomBar(this, binding.bottomNav)
+        miniPlayer = MiniPlayer(
+            this, binding.miniPlayer, ViewModelProvider(this)[MiniPlayerState::class.java]
+        )
+        setupPageFrame()
 
         if (isSetup) {
             if (isLoggedIn) {
@@ -71,7 +93,7 @@ open class StartUpActivity : ThemeActivity() {
                     singleStack.pop()
                     val data = singleStack.peek()
                     navigate(data.first, data.second, backStack = false)
-                } else {
+                } else if (!miniPlayer.enterPictureInPicture()) {
                     finish()
                 }
             }
@@ -86,6 +108,102 @@ open class StartUpActivity : ThemeActivity() {
         if (savedInstanceState != null) {
             restoreSingleStack(savedInstanceState)
         }
+    }
+
+    /**
+     * Keeps the bottom bar in step with the page above it, and divides the screen between the two
+     */
+    private fun setupPageFrame() {
+        supportFragmentManager.registerFragmentLifecycleCallbacks(
+            object : FragmentManager.FragmentLifecycleCallbacks() {
+                override fun onFragmentViewCreated(
+                    fm: FragmentManager, f: Fragment, v: View, savedInstanceState: Bundle?
+                ) = onPageChanged(f)
+
+                override fun onFragmentResumed(fm: FragmentManager, f: Fragment) = onPageChanged(f)
+
+                private fun onPageChanged(page: Fragment) {
+                    if (page.id != R.id.startup_activity) return // A dialog
+                    bottomBar.onPageChanged(page)
+                    updateBottomBar()
+                }
+            }, false
+        )
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            updateBottomBar()
+
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            if (!bottomBar.isVisible) {
+                val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+                miniPlayer.setInsets(bars.right, maxOf(bars.bottom, keyboard))
+                return@setOnApplyWindowInsetsListener insets
+            }
+
+            miniPlayer.setInsets(bars.right, 0)
+            bottomBar.setPadding(bars.left, bars.right, bars.bottom)
+
+            // The bar already keeps the pages away from the bottom of the screen
+            val navigation = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            WindowInsetsCompat.Builder(insets)
+                .setInsets(
+                    WindowInsetsCompat.Type.navigationBars(),
+                    Insets.of(navigation.left, navigation.top, navigation.right, 0)
+                )
+                .build()
+        }
+
+        // Older versions of Android resize the window for the keyboard instead of reporting it
+        binding.root.viewTreeObserver.addOnGlobalLayoutListener { updateBottomBar() }
+    }
+
+    private fun updateBottomBar() {
+        val isTyping = ViewCompat.getRootWindowInsets(binding.root)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        if (bottomBar.updateVisibility(!isTyping && !isPictureInPicture)) {
+            ViewCompat.requestApplyInsets(binding.root)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        miniPlayer.onStart()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) miniPlayer.onStop()
+    }
+
+    override fun onDestroy() {
+        miniPlayer.detach()
+        super.onDestroy()
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        // Newer versions do this by themselves
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) miniPlayer.enterPictureInPicture()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    override fun onPictureInPictureModeChanged(enabled: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(enabled, newConfig)
+        isPictureInPicture = enabled
+        miniPlayer.onPictureInPictureChanged(enabled)
+        updateBottomBar()
+
+        // Closing the small window stops the activity first, while expanding it doesn't
+        if (!enabled && !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            miniPlayer.close()
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        miniPlayer.resetPosition()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -123,10 +241,8 @@ open class StartUpActivity : ThemeActivity() {
         Execute.background(ValidateOauthTokenTask()) { validation: String? ->
             if (validation == null) {
                 Timber.e("Token invalid")
-                val args = bundleOf(
-                    getString(R.string.login_intent_part_of_setup) to false,
-                    getString(R.string.login_intent_token_not_valid) to true
-                )
+                val args =
+                    bundleOf(getString(R.string.login_intent_token_not_valid) to true)
 
                 navigate(LoginFragment::class.java, args, backStack = false)
             }

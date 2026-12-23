@@ -23,6 +23,12 @@
                 android:textIsSelectable="true" />
 
             <TextView
+                android:id="@+id/text_reply"
+                style="@style/stream_settings_item"
+                android:background="?attr/selectableItemBackground"
+                android:text="@string/chat_message_option_reply" />
+
+            <TextView
                 android:id="@+id/text_mention"
                 style="@style/stream_settings_item"
                 android:background="?attr/selectableItemBackground"

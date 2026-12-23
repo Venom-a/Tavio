@@ -19,8 +19,8 @@ android {
         targetSdk = 35
         // Raise both for every release: GitHub publishes a new version when versionName changes, and
         // phones only install an update when versionCode is not lower than before
-        versionCode = 539
-        versionName = "0.0.1"
+        versionCode = 540
+        versionName = "1.0.0"
 
         vectorDrawables.useSupportLibrary = true
 
@@ -98,7 +98,6 @@ dependencies {
     implementation("androidx.browser:browser:1.3.0")
     implementation("androidx.cardview:cardview:1.0.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.1")
-    implementation("androidx.palette:palette:1.0.0")
     implementation("androidx.preference:preference:1.1.1")
     implementation("androidx.recyclerview:recyclerview:1.2.1")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")

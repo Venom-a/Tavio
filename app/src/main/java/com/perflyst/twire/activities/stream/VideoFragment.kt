@@ -8,11 +8,6 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
-import android.transition.Fade
-import android.transition.Slide
-import android.transition.Transition
-import android.transition.TransitionSet
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -62,9 +57,6 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
         if (savedInstanceState == null) {
             val fm = childFragmentManager
 
-            window.setEnterTransition(constructTransitions())
-            window.setReturnTransition(constructTransitions())
-
             mChatFragment = getInstance(this.streamArguments)
             fm.beginTransaction().replace(R.id.chat_fragment, mChatFragment).commit()
 
@@ -95,6 +87,11 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         updateOrientation()
+    }
+
+    /** Called when the user goes to another page that isn't a video */
+    fun onLeaving() {
+        if (::mPlayerFragment.isInitialized) mPlayerFragment.moveToMiniPlayer()
     }
 
     protected fun resetStream() {
@@ -138,24 +135,6 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
         ) {
             requireActivity().enterPictureInPictureMode()
         }
-    }
-
-    private fun constructTransitions(): TransitionSet {
-        val slideTargets =
-            intArrayOf(R.id.ChatRecyclerView, R.id.chat_input, R.id.chat_input_divider)
-
-        val slideTransition: Transition = Slide(Gravity.BOTTOM)
-        val fadeTransition: Transition = Fade()
-
-        for (slideTarget in slideTargets) {
-            slideTransition.addTarget(slideTarget)
-            fadeTransition.excludeTarget(slideTarget, true)
-        }
-
-        val set = TransitionSet()
-        set.addTransition(slideTransition)
-        set.addTransition(fadeTransition)
-        return set
     }
 
     override fun onAttachFragment(fragment: Fragment) {
@@ -216,6 +195,8 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
         mBackstackLost = mBackstackLost or enabled
 
         if (!enabled && onStopCalled) {
+            // The user closed the small window, so don't leave the sound playing without it
+            mPlayerFragment.pausePlaybackService()
             finish()
         }
     }

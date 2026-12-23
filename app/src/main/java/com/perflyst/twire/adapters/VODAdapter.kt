@@ -9,21 +9,17 @@ import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
-import androidx.transition.Fade
-import androidx.transition.Slide
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.stream.VODFragment
 import com.perflyst.twire.activities.stream.VODFragment.Companion.createVODIntent
 import com.perflyst.twire.adapters.MainActivityAdapter.ElementsViewHolder
+import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.model.VideoOnDemand
 import com.perflyst.twire.service.Settings.appearanceStreamStyle
 import com.perflyst.twire.service.Settings.getVodProgress
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
-import java.time.Duration
-import java.time.ZonedDateTime
 
 /**
  * Created by Sebastian Rask on 16-06-2016.
@@ -35,7 +31,7 @@ class VODViewHolder(v: View) : ElementsViewHolder(v) {
     val vGame: TextView = v.findViewById(R.id.stream_game_and_viewers)
     val vTimeStamp: TextView = v.findViewById(R.id.timestamp)
     val vProgressBar: ProgressBar = v.findViewById(R.id.progressBar)
-    private val vCard: CardView = v.findViewById(R.id.card_view_vod_stream)
+    private val vCard: View = v.findViewById(R.id.card_view_vod_stream)
 
     override val previewView: ImageView get() = vPreviewImage
 
@@ -71,40 +67,26 @@ class VODAdapter(recyclerView: AutoSpanRecyclerView, private val fragment: Fragm
     override fun handleElementOnClick(view: View) {
         val itemPosition = recyclerView.getChildAdapterPosition(view)
         val item = elements[itemPosition]!!
-        if (fragment is VODFragment) {
-            fragment.requireArguments()
-                .putBoolean(context.getString(R.string.stream_shared_transition), false)
-            fragment.startNewVOD(item)
-        } else {
-            val intent = createVODIntent(item, context, true)
+        val intent = createVODIntent(item, context)
 
-            intent.putExtra(
-                context.getString(R.string.stream_preview_url),
-                getPreviewUrl(item)
-            )
-            intent.putExtra(
-                context.getString(R.string.stream_preview_alpha),
-                if (hasVodBeenWatched(item.videoId!!)) vodWatchedImageAlpha else 1.0f
-            )
+        intent.putExtra(
+            context.getString(R.string.stream_preview_url),
+            getPreviewUrl(item)
+        )
+        intent.putExtra(
+            context.getString(R.string.stream_preview_alpha),
+            if (hasVodBeenWatched(item.videoId!!)) vodWatchedImageAlpha else 1.0f
+        )
 
-            val sharedView = view.findViewById<View>(R.id.image_stream_preview)
-            sharedView.transitionName = context.getString(R.string.stream_preview_transition)
-
-            fragment.parentFragmentManager.setFragmentResultListener(
-                "fragmentFinished",
-                fragment.viewLifecycleOwner
-            ) { key, bundle ->
-                notifyItemChanged(itemPosition)
-                fragment.parentFragmentManager.clearFragmentResultListener("fragmentFinished")
-            }
-
-            fragment.navigate(
-                VODFragment::class.java, intent.extras,
-                enterAnim = Slide(),
-                exitAnim = Fade(),
-                sharedElement = sharedView
-            )
+        fragment.parentFragmentManager.setFragmentResultListener(
+            "fragmentFinished",
+            fragment.viewLifecycleOwner
+        ) { key, bundle ->
+            notifyItemChanged(itemPosition)
+            fragment.parentFragmentManager.clearFragmentResultListener("fragmentFinished")
         }
+
+        fragment.navigate(VODFragment::class.java, intent.extras)
     }
 
     override fun setViewLayoutParams(view: View, position: Int) {
@@ -134,18 +116,16 @@ class VODAdapter(recyclerView: AutoSpanRecyclerView, private val fragment: Fragm
     }
 
     override fun setViewData(element: VideoOnDemand, viewHolder: VODViewHolder) {
-        val metrics = context.resources.displayMetrics
-        viewHolder.vPreviewImage.layoutParams.width = metrics.widthPixels
-
-        var gameAndViewers = context.getString(R.string.vod_views, element.views)
-        if (!element.gameTitle!!.isEmpty()) {
-            gameAndViewers += " - ${element.gameTitle}"
-        }
         viewHolder.vTitle.text = element.videoTitle
-        viewHolder.vGame.text = gameAndViewers
+        viewHolder.vGame.text = Utils.getVideoDetails(
+            context,
+            element.gameTitle,
+            element.views,
+            element.recordedAt.toInstant().toEpochMilli()
+        )
         viewHolder.vPreviewImage.setVisibility(View.VISIBLE)
         viewHolder.vDisplayName.text = element.displayName
-        viewHolder.vTimeStamp.text = getFormattedLengthAndTime(element)
+        viewHolder.vTimeStamp.text = DateUtils.formatElapsedTime(element.length)
         if (!showName) {
             viewHolder.vDisplayName.visibility = View.GONE
         }
@@ -169,31 +149,6 @@ class VODAdapter(recyclerView: AutoSpanRecyclerView, private val fragment: Fragm
 
     private fun hasVodBeenWatched(id: String): Boolean {
         return getVodProgress(id) > 0
-    }
-
-    private fun getFormattedLengthAndTime(vod: VideoOnDemand): String {
-        val time: String?
-        val now = ZonedDateTime.now()
-        val vodDate = vod.recordedAt
-
-        val daysAgo = Duration.between(vodDate, now).toDays()
-        val milliseconds = vodDate.toInstant().toEpochMilli()
-        time = if (daysAgo <= 0) {
-            // today
-            context.getString(R.string.today)
-        } else if (daysAgo == 1L) {
-            // yesterday
-            context.getString(R.string.yesterday)
-        } else if (daysAgo <= 7) {
-            // a week ago -> show weekday only
-            DateUtils.formatDateTime(context, milliseconds, DateUtils.FORMAT_SHOW_WEEKDAY)
-        } else {
-            // if more than a week ago and less than a year -> show day and month only
-            // if over a year ago -> show full date
-            DateUtils.formatDateTime(context, milliseconds, DateUtils.FORMAT_SHOW_DATE)
-        }
-
-        return "$time - ${DateUtils.formatElapsedTime(vod.length)}"
     }
 
     override val layoutResource: Int get() = R.layout.cell_vod

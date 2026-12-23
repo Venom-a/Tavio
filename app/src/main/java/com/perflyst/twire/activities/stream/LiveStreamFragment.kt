@@ -12,14 +12,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.transition.Fade
-import androidx.transition.Slide
 import com.bumptech.glide.Glide
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.ChannelFragment
 import com.perflyst.twire.adapters.MentionAdapter
 import com.perflyst.twire.adapters.MentionAdapter.MentionAdapterDelegate
 import com.perflyst.twire.databinding.ActivityStreamBinding
+import com.perflyst.twire.databinding.ViewStreamTagBinding
 import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.model.ChannelInfo
@@ -52,8 +51,6 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
                 intent.getLong(getString(R.string.intent_key_stream_start_time), 0)
             val title = intent.getString(getString(R.string.stream_fragment_title))
             val previewUrl = intent.getString(getString(R.string.stream_preview_url))
-            val sharedTransition =
-                intent.getBoolean(getString(R.string.stream_shared_transition), false)
 
             val args = Bundle()
             args.putParcelable(getString(R.string.stream_fragment_streamerInfo), mUserInfo)
@@ -62,7 +59,6 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
             args.putBoolean(getString(R.string.stream_fragment_autoplay), true)
             args.putString(getString(R.string.stream_fragment_title), title)
             args.putString(getString(R.string.stream_preview_url), previewUrl)
-            args.putBoolean(getString(R.string.stream_shared_transition), sharedTransition)
             return args
         }
 
@@ -122,16 +118,18 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
         streamInfo.streamInfoGame.text = game
         streamInfo.streamInfoGame.isVisible = !game.isNullOrBlank()
 
+        val tags = args.getStringArrayList(getString(R.string.intent_key_stream_tags)).orEmpty()
+        streamInfo.streamInfoTagsScroll.isVisible = tags.isNotEmpty()
+        for (tag in tags) {
+            ViewStreamTagBinding.inflate(layoutInflater, streamInfo.streamInfoTags, true)
+                .root.text = tag
+        }
+
         var channel: UserInfo = userInfo
         streamInfo.root.setOnClickListener {
             val channelArgs = Bundle()
             channelArgs.putParcelable(getString(R.string.channel_info_intent_object), channel)
-            navigate(
-                ChannelFragment::class.java,
-                channelArgs,
-                enterAnim = Slide(),
-                exitAnim = Fade()
-            )
+            navigate(ChannelFragment::class.java, channelArgs)
         }
 
         Execute.background({
@@ -213,7 +211,6 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
         @JvmStatic
         fun createLiveStreamIntent(
             stream: StreamInfo,
-            sharedTransition: Boolean,
             context: Context
         ): Intent {
             val liveStreamIntent = Intent(context, LiveStreamFragment::class.java)
@@ -234,16 +231,16 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
                 Utils.getPreviewUrl(stream.previewTemplate)
             )
             liveStreamIntent.putExtra(
-                context.getString(R.string.stream_shared_transition),
-                sharedTransition
-            )
-            liveStreamIntent.putExtra(
                 context.getString(R.string.stream_fragment_title),
                 stream.title
             )
             liveStreamIntent.putExtra(
                 context.getString(R.string.intent_key_stream_game),
                 stream.game
+            )
+            liveStreamIntent.putStringArrayListExtra(
+                context.getString(R.string.intent_key_stream_tags),
+                ArrayList(stream.tags)
             )
             return liveStreamIntent
         }

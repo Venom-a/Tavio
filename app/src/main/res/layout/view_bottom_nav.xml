@@ -24,22 +24,6 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/nav_browse"
-        style="@style/bottom_nav_item">
-
-        <ImageView
-            android:id="@+id/nav_browse_icon"
-            style="@style/bottom_nav_icon"
-            android:src="@drawable/ic_games"
-            app:tint="?attr/textColor" />
-
-        <TextView
-            android:id="@+id/nav_browse_label"
-            style="@style/bottom_nav_label"
-            android:text="@string/bottom_nav_browse" />
-    </LinearLayout>
-
-    <LinearLayout
         android:id="@+id/nav_search"
         style="@style/bottom_nav_item">
 
@@ -72,19 +56,19 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/nav_profile"
+        android:id="@+id/nav_settings"
         style="@style/bottom_nav_item">
 
         <ImageView
-            android:id="@+id/nav_profile_icon"
+            android:id="@+id/nav_settings_icon"
             style="@style/bottom_nav_icon"
-            android:src="@drawable/ic_person"
+            android:src="@drawable/ic_settings"
             app:tint="?attr/textColor" />
 
         <TextView
-            android:id="@+id/nav_profile_label"
+            android:id="@+id/nav_settings_label"
             style="@style/bottom_nav_label"
-            android:text="@string/bottom_nav_profile" />
+            android:text="@string/navigation_drawer_settings_title" />
     </LinearLayout>
 
 </LinearLayout>

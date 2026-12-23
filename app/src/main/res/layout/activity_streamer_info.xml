@@ -6,117 +6,205 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
     android:fitsSystemWindows="true"
-    tools:context="com.perflyst.twire.activities.SearchFragment">
+    tools:context="com.perflyst.twire.activities.ChannelFragment">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/AppTheme.AppBarOverlay"
-        android:fitsSystemWindows="true">
+        android:background="?android:attr/colorBackground"
+        android:fitsSystemWindows="true"
+        app:elevation="0dp">
 
-        <RelativeLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:contentInsetEnd="@dimen/search_toolbar_padding"
-            app:contentInsetLeft="@dimen/search_toolbar_padding"
-            app:contentInsetRight="@dimen/search_toolbar_padding"
-            app:contentInsetStart="@dimen/search_toolbar_padding"
-            app:layout_scrollFlags="scroll|snap"
-            app:popupTheme="@style/AppTheme.PopupOverlay">
+            app:layout_scrollFlags="scroll">
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/StreamerInfo_Toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:background="?attr/colorPrimary"
-                android:minHeight="@dimen/main_toolbar_height"
-                android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
+            <ImageView
+                android:id="@+id/channel_banner"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/channel_banner_height"
+                android:background="?attr/colorAccent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/additional_toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/StreamerInfo_Toolbar"
-                android:background="?attr/colorPrimary"
-                android:minHeight="@dimen/streamerInfo_additional_toolbar_height" />
+            <!-- Overlaps the bottom of the banner -->
+            <androidx.constraintlayout.utils.widget.ImageFilterView
+                android:id="@+id/profileImageView"
+                android:layout_width="@dimen/channel_avatar_size"
+                android:layout_height="@dimen/channel_avatar_size"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="@dimen/channel_avatar_margin_top"
+                android:background="?attr/chipBackgroundColor"
+                android:contentDescription="@string/content_desc_twitchLogo_imageView"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_profile_template_300p"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:roundPercent="1" />
 
-            <RelativeLayout
+            <ImageButton
+                android:id="@+id/channel_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_banner_button"
+                android:contentDescription="@string/abc_action_bar_up_description"
+                android:src="@drawable/ic_chevron_left"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@+id/channel_more"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_banner_button"
+                android:contentDescription="@string/abc_action_menu_overflow_description"
+                android:src="@drawable/ic_more_vert"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/twitch_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerInParent="true">
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:fontFamily="@string/font_roboto_medium"
+                android:maxLines="1"
+                android:textColor="?attr/textColor"
+                android:textSize="24sp"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toStartOf="@id/channel_verified"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toEndOf="@id/profileImageView"
+                app:layout_constraintTop_toBottomOf="@id/channel_banner"
+                app:layout_goneMarginEnd="12dp"
+                tools:text="Name" />
 
-                <androidx.constraintlayout.utils.widget.ImageFilterView
-                    android:id="@+id/profileImageView"
-                    android:layout_width="@dimen/streamerInfo_logo_width"
-                    android:layout_height="@dimen/streamerInfo_logo_width"
-                    android:layout_centerHorizontal="true"
-                    android:contentDescription="@string/content_desc_twitchProfileBanner_imageView"
-                    android:src="@drawable/ic_profile_template_300p"
-                    app:roundPercent="1" />
+            <ImageView
+                android:id="@+id/channel_verified"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="12dp"
+                android:contentDescription="@string/channel_verified"
+                android:src="@drawable/ic_verified"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/twitch_name"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/twitch_name"
+                app:layout_constraintTop_toTopOf="@id/twitch_name"
+                app:tint="?attr/accentTextColor"
+                tools:visibility="visible" />
 
-                <TextView
-                    android:id="@+id/twitch_name"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/profileImageView"
-                    android:layout_centerHorizontal="true"
-                    android:textAppearance="@style/text_title"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/streamerInfo_name_size" />
+            <TextView
+                android:id="@+id/channel_live"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/badge_live"
+                android:paddingLeft="10dp"
+                android:paddingTop="5dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="5dp"
+                android:text="@string/stream_live_badge"
+                android:textAllCaps="true"
+                android:textAppearance="@style/cardBadgeText"
+                android:textSize="14sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="@id/twitch_name"
+                app:layout_constraintTop_toBottomOf="@id/twitch_name"
+                tools:visibility="visible" />
 
-            </RelativeLayout>
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/channel_top_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="profileImageView,twitch_name,channel_live" />
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_alignBottom="@id/additional_toolbar"
-                android:baselineAligned="false"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:padding="@dimen/streamerInfo_additional_info_padding">
+                android:orientation="vertical"
+                android:paddingTop="14dp"
+                android:paddingBottom="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/channel_top_barrier">
 
-                <FrameLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
+                <TextView
+                    android:id="@+id/channel_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="@string/font_roboto_regular"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="?attr/secondaryTextColor"
+                    android:textSize="15sp"
+                    android:visibility="gone"
+                    tools:text="Description"
+                    tools:visibility="visible" />
+
+                <!-- Keeps its place while loading, so the page doesn't jump -->
+                <TextView
+                    android:id="@+id/txt_followers"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@string/font_roboto_regular"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="?attr/textColor"
+                    android:textSize="15sp"
+                    tools:text="824.6K followers" />
+
+                <HorizontalScrollView
+                    android:id="@+id/channel_socials_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:clipToPadding="false"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="0dp"
+                    android:scrollbars="none"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
                     <LinearLayout
+                        android:id="@+id/channel_socials"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/txt_followers"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:textAppearance="@style/text_streamer_info"
-                            android:textSize="@dimen/streamerInfo_followers_size" />
-
-                        <ImageView
-                            android:layout_width="@dimen/streamerInfo_additional_info_icon_size"
-                            android:layout_height="@dimen/streamerInfo_additional_info_icon_size"
-                            android:layout_gravity="center"
-                            android:layout_marginLeft="@dimen/streamerInfo_stat_icons_padding"
-                            android:layout_marginRight="@dimen/streamerInfo_stat_icons_padding"
-                            android:src="@drawable/ic_person"
-                            app:tint="@color/white" />
-                    </LinearLayout>
-                </FrameLayout>
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
             </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-        </RelativeLayout>
-
+        <!-- Auto: the tabs share the width, and scroll if a translation is too long for that -->
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/streamer_info_tabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimaryDark"
-            app:tabIndicatorColor="?attr/accentOnPrimaryColor"
-            app:tabMode="scrollable" />
+            android:background="?android:attr/colorBackground"
+            app:tabGravity="center"
+            app:tabIndicatorColor="?attr/accentTextColor"
+            app:tabIndicatorFullWidth="false"
+            app:tabMode="auto"
+            app:tabPaddingEnd="12dp"
+            app:tabPaddingStart="12dp"
+            app:tabSelectedTextColor="?attr/textColor"
+            app:tabTextAppearance="@style/text_channel_tab"
+            app:tabTextColor="?attr/textColor" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

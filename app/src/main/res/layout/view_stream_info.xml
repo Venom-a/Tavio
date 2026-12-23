@@ -60,5 +60,22 @@
             android:maxLines="1"
             android:textAppearance="@style/cardSecondaryText"
             tools:text="Game" />
+
+        <!-- One row that scrolls, so many tags don't take space from the chat -->
+        <HorizontalScrollView
+            android:id="@+id/stream_info_tags_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:scrollbars="none"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/stream_info_tags"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
     </LinearLayout>
 </LinearLayout>

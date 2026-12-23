@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keeps the buttons on top of a channel's banner readable. The inset leaves a 36dp circle in a 48dp button -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="6dp">
+    <shape android:shape="oval">
+        <solid android:color="@color/badge_scrim" />
+    </shape>
+</inset>

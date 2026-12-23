@@ -1,12 +1,12 @@
 package com.perflyst.twire.misc
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.format.DateUtils
-import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
@@ -14,19 +14,18 @@ import androidx.annotation.FloatRange
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withStarted
+import androidx.transition.Fade
 import androidx.transition.Transition
-import androidx.transition.TransitionInflater
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.StartUpActivity
 import com.perflyst.twire.activities.setup.LoginFragment
-import com.perflyst.twire.utils.RoundTransition
+import com.perflyst.twire.activities.stream.VideoFragment
 import java.io.UnsupportedEncodingException
 import java.net.MalformedURLException
 import java.net.URL
@@ -77,6 +76,19 @@ object Utils {
     }
 
     /**
+     * Describes a video below its title, for example "Just Chatting · 1.9K views · 3 days ago"
+     */
+    fun getVideoDetails(context: Context, game: String?, views: Int, publishedAt: Long): String {
+        // The translations format the whole number, so put the short one in its place
+        val viewText = context.getString(R.string.vod_views).replace("%,d", compactNumber(views))
+        val age = DateUtils.getRelativeTimeSpanString(
+            publishedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS
+        )
+
+        return listOfNotNull(game?.ifEmpty { null }, viewText, age).joinToString(" · ")
+    }
+
+    /**
      * Sets the text of a [TextView] to a locale aware percent.
      *
      * @param textView The [TextView] to set.
@@ -122,48 +134,41 @@ private val FragmentActivity.singleStack: Stack<Pair<Class<out Fragment>, Bundle
     get() = (this as? StartUpActivity)?.singleStack
         ?: throw IllegalStateException("single=true navigation requires a StartUpActivity host")
 
+/**
+ * The animation all pages open and close with
+ */
+private fun pageTransition(): Transition = Fade().setDuration(200)
+
 fun Fragment.navigate(
     fragment: Class<out Fragment>,
     args: Bundle? = null,
-    enterAnim: Transition? = null,
-    exitAnim: Transition? = null,
     backStack: Boolean = true,
-    single: Boolean = false,
-    sharedElement: View? = null,
-    sharedName: String? = null
+    single: Boolean = false
 ) {
     // The page may already be gone when an animation or request that leads here finishes
     val activity = activity ?: return
-    activity.navigate(
-        fragment,
-        args,
-        enterAnim,
-        exitAnim,
-        backStack,
-        single,
-        sharedElement,
-        sharedName
-    )
+    activity.navigate(fragment, args, backStack, single)
 }
 
 fun FragmentActivity.navigate(
     fragment: Class<out Fragment>,
     args: Bundle? = null,
-    enterAnim: Transition? = null,
-    exitAnim: Transition? = null,
     backStack: Boolean = true,
-    single: Boolean = false,
-    sharedElement: View? = null,
-    sharedName: String? = null
+    single: Boolean = false
 ) {
     if (isFinishing || isDestroyed) return
 
     // Pages can't be changed while the app is in the background, so wait until it is visible again
     if (supportFragmentManager.isStateSaved) {
         lifecycleScope.launch {
-            withStarted { navigate(fragment, args, enterAnim, exitAnim, backStack, single) }
+            withStarted { navigate(fragment, args, backStack, single) }
         }
         return
+    }
+
+    val current = supportFragmentManager.findFragmentById(R.id.startup_activity)
+    if (current is VideoFragment<*> && !VideoFragment::class.java.isAssignableFrom(fragment)) {
+        current.onLeaving()
     }
 
     // The main screens and start pages have no way back to the pages before them. Clearing the history
@@ -175,24 +180,12 @@ fun FragmentActivity.navigate(
 
     supportFragmentManager.commit {
         setReorderingAllowed(true)
-        if (sharedElement != null) {
-            addSharedElement(sharedElement, sharedName ?: sharedElement.transitionName)
-        }
-
-        if (exitAnim != null) {
-            supportFragmentManager.findFragmentById(R.id.startup_activity)?.exitTransition =
-                exitAnim
-        }
+        // Going back plays the same transitions in reverse
+        current?.exitTransition = pageTransition()
 
         val fragmentInstance = fragment.getDeclaredConstructor().newInstance().apply {
             arguments = args
-            enterTransition = enterAnim
-            returnTransition = exitAnim
-            sharedElementEnterTransition = (TransitionInflater.from(baseContext)
-                .inflateTransition(R.transition.change_image_transform) as androidx.transition.TransitionSet)
-                .addTransition(
-                    RoundTransition()
-                )
+            enterTransition = pageTransition()
         }
 
         replace(R.id.startup_activity, fragmentInstance)
@@ -230,23 +223,27 @@ fun Fragment.addBackPressed(callback: () -> Boolean) {
 /**
  * Opens the login page on its own, outside of the first time setup
  */
-fun Fragment.navigateToLogin() {
-    navigate(
-        LoginFragment::class.java,
-        bundleOf(getString(R.string.login_intent_part_of_setup) to false)
-    )
-}
+fun Fragment.navigateToLogin() = navigate(LoginFragment::class.java)
 
 /**
  * Opens the page where people can support the development of the app
  */
 fun Fragment.openDonatePage() {
+    openUrl(getString(R.string.donate_url), R.string.donate_no_browser)
+}
+
+/**
+ * Opens a page in the browser, or in the app that belongs to it
+ *
+ * @param errorMessage Shown if there is no app for it
+ */
+fun Fragment.openUrl(url: String, errorMessage: Int = R.string.link_no_app) {
     val context = context ?: return
     try {
-        startActivity(Intent(Intent.ACTION_VIEW, getString(R.string.donate_url).toUri()))
+        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     } catch (e: ActivityNotFoundException) {
-        Timber.e(e, "No app can open the donation page")
-        Toast.makeText(context, R.string.donate_no_browser, Toast.LENGTH_LONG).show()
+        Timber.e(e, "No app can open $url")
+        Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
     }
 }
 

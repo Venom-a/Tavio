@@ -13,12 +13,13 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.github.twitch4j.helix.domain.HelixPagination
+import com.github.twitch4j.helix.domain.StreamList
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.perflyst.twire.R
 import com.perflyst.twire.TwireApplication
 import com.perflyst.twire.activities.main.LazyFetchingFragment
-import com.perflyst.twire.adapters.ChannelsAdapter
+import com.perflyst.twire.adapters.ChannelRowsAdapter
 import com.perflyst.twire.adapters.GamesAdapter
 import com.perflyst.twire.adapters.MainActivityAdapter
 import com.perflyst.twire.adapters.StreamsAdapter
@@ -30,15 +31,19 @@ import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.navigateToLogin
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.model.ChannelInfo
+import com.perflyst.twire.model.ChannelRow
+import com.perflyst.twire.model.ChannelStatus
 import com.perflyst.twire.model.Game
 import com.perflyst.twire.model.StreamInfo
+import com.perflyst.twire.service.Settings.generalFilterTopStreamsByLanguage
 import com.perflyst.twire.service.Settings.isLoggedIn
+import com.perflyst.twire.tasks.GetChannelStatusTask
 import com.perflyst.twire.tasks.withAvatars
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.AutoSpanBehaviour
-import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.ChannelAutoSpanBehaviour
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.GameAutoSpanBehaviour
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.StreamAutoSpanBehaviour
+import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.VODAutoSpanBehaviour
 import com.rey.material.widget.ProgressView
 import timber.log.Timber
 
@@ -110,15 +115,17 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
         override fun notifyUserNoElementsAdded() {
         }
 
-        override val visualElements: MutableList<Game>
-            get() {
-                if (query.isNullOrEmpty()) return mutableListOf()
+        override fun loadResults(query: String, cursor: String?): Page<Game> {
+            val search =
+                TwireApplication.helix.searchCategories(null, query, limit, cursor).execute()
+            return Page(search.results.orEmpty().map(::Game), search.pagination)
+        }
 
-                val games =
-                    TwireApplication.helix.searchCategories(null, query, limit, cursor)
-                        .execute().results
-                return games.map(::Game).toMutableList()
-            }
+        override fun loadTop(cursor: String?): Page<Game> {
+            val top =
+                TwireApplication.helix.getTopGames(null, cursor, null, limit.toString()).execute()
+            return Page(top.games.map(::Game), top.pagination)
+        }
 
         companion object {
             fun newInstance(): ResultsGamesFragment {
@@ -139,29 +146,28 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
         override fun notifyUserNoElementsAdded() {
         }
 
-        override val visualElements: MutableList<StreamInfo>
-            get() {
-                if (query.isNullOrEmpty()) return mutableListOf()
+        override fun loadResults(query: String, cursor: String?): Page<StreamInfo> {
+            val search =
+                TwireApplication.helix.searchChannels(null, query, limit, cursor, true).execute()
+            if (search.results.isEmpty()) return Page(emptyList(), search.pagination)
 
-                val search =
-                    TwireApplication.helix.searchChannels(null, query, limit, cursor, true)
-                        .execute()
-                setCursorFromResponse(search.pagination)
+            val streams = TwireApplication.helix.getStreams(
+                null,
+                null,
+                null,
+                limit,
+                null,
+                null,
+                search.results.map { it.id }.toList(),
+                null
+            ).execute().streams
+            return Page(streams.map(::StreamInfo).withAvatars(), search.pagination)
+        }
 
-                if (search.results.isEmpty()) return mutableListOf()
-
-                val streams = TwireApplication.helix.getStreams(
-                    null,
-                    null,
-                    null,
-                    limit,
-                    null,
-                    null,
-                    search.results.map { it.id }.toList(),
-                    null
-                ).execute()
-                return streams.streams.map(::StreamInfo).withAvatars()
-            }
+        override fun loadTop(cursor: String?): Page<StreamInfo> {
+            val top = getTopStreams(cursor, limit)
+            return Page(top.streams.map(::StreamInfo).withAvatars(), top.pagination)
+        }
 
         companion object {
             fun newInstance(): ResultsStreamsFragment {
@@ -170,29 +176,48 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
         }
     }
 
-    class ResultsChannelsFragment : ResultsFragment<ChannelInfo>() {
+    class ResultsChannelsFragment : ResultsFragment<ChannelRow>() {
+        // Puts the live channels first
+        override val isSorted = true
 
         override fun constructBehaviour(): AutoSpanBehaviour {
-            return ChannelAutoSpanBehaviour()
+            return VODAutoSpanBehaviour()
         }
 
-        override fun constructAdapter(): MainActivityAdapter<ChannelInfo, *> {
-            return ChannelsAdapter(mRecyclerView, requireContext(), this)
+        override fun constructAdapter(): MainActivityAdapter<ChannelRow, *> {
+            return ChannelRowsAdapter(mRecyclerView, this, isSearch = true)
         }
 
         override fun notifyUserNoElementsAdded() {
         }
 
-        override val visualElements: MutableList<ChannelInfo>
-            get() {
-                if (query.isNullOrEmpty()) return mutableListOf()
+        override fun loadResults(query: String, cursor: String?): Page<ChannelRow> {
+            val search =
+                TwireApplication.helix.searchChannels(null, query, limit, cursor, false).execute()
+            return Page(withStatus(search.results.map(::ChannelInfo)), search.pagination)
+        }
 
-                val streams =
-                    TwireApplication.helix.searchChannels(null, query, limit, cursor, false)
-                        .execute()
-                setCursorFromResponse(streams.pagination)
-                return streams.results.map(::ChannelInfo).toMutableList()
+        /**
+         * Twitch has no list of its biggest channels, so this takes the 100 most watched ones at
+         * the moment, and puts those with the most followers first
+         */
+        override fun loadTop(cursor: String?): Page<ChannelRow> {
+            val channels = getTopStreams(null, 100).streams.map {
+                ChannelInfo(StreamInfo(it).userInfo, null, -1, null, null, null)
             }
+            return Page(withStatus(channels) { it.followers ?: 0 }, null)
+        }
+
+        private fun withStatus(
+            channels: List<ChannelInfo>, highestFirst: ((ChannelStatus) -> Int)? = null
+        ): List<ChannelRow> {
+            if (channels.isEmpty()) return emptyList()
+
+            val statuses = GetChannelStatusTask(channels).call() ?: channels.map(::ChannelStatus)
+            val sorted =
+                if (highestFirst == null) statuses else statuses.sortedByDescending(highestFirst)
+            return sorted.map { ChannelRow.Channel(it) }
+        }
 
         companion object {
             fun newInstance(): ResultsChannelsFragment {
@@ -201,16 +226,27 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
         }
     }
 
+    /** A part of the results, and where the next part starts */
+    class Page<E>(val elements: List<E>, pagination: HelixPagination?) {
+        val nextCursor: String? = pagination?.cursor?.ifEmpty { null }
+    }
+
     abstract class ResultsFragment<E> :
         BindingFragment<FragmentSearchBinding>(FragmentSearchBinding::inflate),
         LazyFetchingFragment<E> {
         protected lateinit var mAdapter: MainActivityAdapter<E, *>
         protected lateinit var mRecyclerView: AutoSpanRecyclerView
         protected lateinit var mProgressView: ProgressView
-        var query: String? = null
+        private var query: String? = null
+
+        /** Whether the adapter puts the results in order, instead of keeping the one from Twitch */
+        protected open val isSorted = false
+
+        /** Changes with every reset, so that a part that arrives late can be recognized */
+        private var resets = 0
         private var lazyFetchingOnScrollListener: LazyFetchingOnScrollListener<E>? = null
         override var limit = 20
-        override var maxElementsToFetch = 500
+        override var maxElementsToFetch = MAX_ELEMENTS
         override var cursor: String? = null
 
         override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -244,7 +280,7 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
             mAdapter = constructAdapter()
             mAdapter.topMarginFirst =
                 resources.getDimension(R.dimen.search_new_adapter_top_margin).toInt()
-            mAdapter.setSortElements(false)
+            mAdapter.setSortElements(isSorted)
             mAdapter.parentFragment = this
 
             mRecyclerView.setAdapter(mAdapter)
@@ -253,10 +289,7 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
         private fun checkForQuery() {
             check(parentFragment is SearchFragment) { "This fragment can only be used with SearchActivity" }
 
-            val activityQuery = (parentFragment as SearchFragment).query
-            if (activityQuery != null) {
-                reset(activityQuery)
-            }
+            reset((parentFragment as SearchFragment).query)
         }
 
         open fun reset(searchQuery: String?) {
@@ -264,8 +297,12 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
             // and checkForQuery() picks up the current search when the tab's view is created.
             if (view == null) return
 
-            query = searchQuery
-            cursor = null
+            synchronized(this) {
+                resets++
+                query = searchQuery
+                cursor = null
+                maxElementsToFetch = MAX_ELEMENTS
+            }
             mAdapter.clearNoAnimation()
             mRecyclerView.scrollToPosition(0)
             startProgress()
@@ -274,9 +311,30 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
             mProgressView.start()
         }
 
-        protected fun setCursorFromResponse(pagination: HelixPagination) {
-            cursor = pagination.cursor
-        }
+        /** Shows what is popular until the user starts to search */
+        override val visualElements: MutableList<E>
+            get() {
+                val (current, query, cursor) = synchronized(this) { Triple(resets, query, cursor) }
+                val page = when {
+                    !query.isNullOrEmpty() -> loadResults(query, cursor)
+                    // Twitch refuses these without a login, which the page already asks for
+                    !isLoggedIn -> return mutableListOf()
+                    else -> loadTop(cursor)
+                }
+
+                synchronized(this) {
+                    if (current == resets) {
+                        this.cursor = page.nextCursor
+                        // Without a cursor, the next part would be the first one again
+                        if (page.nextCursor == null) maxElementsToFetch = 0
+                    }
+                }
+                return page.elements.toMutableList()
+            }
+
+        protected abstract fun loadResults(query: String, cursor: String?): Page<E>
+
+        protected abstract fun loadTop(cursor: String?): Page<E>
 
         override fun stopProgress() {
             mProgressView.stop()
@@ -319,5 +377,14 @@ class SearchFragment : BindingFragment<ActivitySearchBinding>(ActivitySearchBind
         private const val POSITION_CHANNELS = 1
         private const val POSITION_GAMES = 2
         private const val TOTAL_COUNT = 3
+        private const val MAX_ELEMENTS = 500
+
+        private fun getTopStreams(cursor: String?, limit: Int): StreamList {
+            val languages =
+                if (generalFilterTopStreamsByLanguage) listOf(Utils.systemLanguage) else listOf()
+            return TwireApplication.helix
+                .getStreams(null, cursor, null, limit, null, languages, null, null)
+                .execute()
+        }
     }
 }

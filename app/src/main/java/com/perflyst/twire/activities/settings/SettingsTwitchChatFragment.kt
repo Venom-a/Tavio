@@ -3,8 +3,6 @@ package com.perflyst.twire.activities.settings
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
-import android.widget.CheckedTextView
-import android.widget.TextView
 import com.afollestad.materialdialogs.DialogAction
 import com.afollestad.materialdialogs.MaterialDialog
 import com.perflyst.twire.R
@@ -28,46 +26,8 @@ import com.rey.material.widget.Slider
 
 class SettingsTwitchChatFragment :
     BindingFragment<ActivitySettingsTwitchChatBinding>(ActivitySettingsTwitchChatBinding::inflate) {
-    private lateinit var emoteSizeSummary: TextView
-    private lateinit var messageSizeSummary: TextView
-    private lateinit var chatLandscapeWidthSummary: TextView
-    private lateinit var chatLandscapeToggleSummary: TextView
-    private lateinit var chatLandscapeSwipeToShowSummary: TextView
-    private lateinit var chatEnableSslSummary: TextView
-    private lateinit var chatEnableAccountConnectSummary: TextView
-    private lateinit var chatEnableEmoteBBTVSummary: TextView
-    private lateinit var chatEnableEmoteFFZSummary: TextView
-    private lateinit var chatEnableEmoteSeventvSummary: TextView
-    private lateinit var chatLandscapeToggle: CheckedTextView
-    private lateinit var chatSwipeToShowToggle: CheckedTextView
-    private lateinit var chatEnableSsl: CheckedTextView
-    private lateinit var chatEnableAccountConnect: CheckedTextView
-    private lateinit var chatEnableEmoteBBTV: CheckedTextView
-    private lateinit var chatEnableEmoteFFZ: CheckedTextView
-    private lateinit var chatEnableEmoteSeventv: CheckedTextView
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         setupToolbar(binding.settingsPlayerToolbar, R.string.settings_chat_name)
-
-        emoteSizeSummary = binding.chatEmoteSizeSummary
-        messageSizeSummary = binding.messageSizeSummary
-        chatLandscapeWidthSummary = binding.chatLandscapeSummary
-        chatLandscapeToggleSummary = binding.chatLandscapeEnableSummary
-        chatLandscapeSwipeToShowSummary = binding.chatLandscapeSwipeSummary
-        chatEnableSslSummary = binding.chatEnableSslSummary
-        chatEnableEmoteBBTVSummary = binding.chatEnableEmoteBttvSummary
-        chatEnableEmoteFFZSummary = binding.chatEnableEmoteFfzSummary
-        chatEnableEmoteSeventvSummary = binding.chatEnableEmoteSeventvSummary
-        chatEnableAccountConnectSummary = binding.chatEnableAccountConnectSummary
-
-
-        chatLandscapeToggle = binding.chatLandscapeEnableTitle
-        chatSwipeToShowToggle = binding.chatLandscapeSwipeTitle
-        chatEnableSsl = binding.chatEnableSsl
-        chatEnableEmoteBBTV = binding.chatEnableEmoteBttv
-        chatEnableEmoteFFZ = binding.chatEnableEmoteFfz
-        chatEnableEmoteSeventv = binding.chatEnableEmoteSeventv
-        chatEnableAccountConnect = binding.chatEnableAccountConnect
 
         updateSummaries()
 
@@ -77,67 +37,47 @@ class SettingsTwitchChatFragment :
         binding.messageSizeButton.setOnClickListener { view: View? ->
             this.onClickMessageSize()
         }
-        binding.landscapeEnableButton.setOnClickListener { view: View? ->
+        binding.chatLandscapeEnableTitle.setOnClickListener { view: View? ->
             this.onClickChatLandscapeEnable()
         }
-        binding.landscapeSwipeButton.setOnClickListener { view: View? ->
+        binding.chatLandscapeSwipeTitle.setOnClickListener { view: View? ->
             this.onClickChatLandscapeSwipeable()
         }
         binding.landscapeWidthButton.setOnClickListener { view: View? ->
             this.onClickChatLandScapeWidth()
         }
-        binding.enableSslButton.setOnClickListener { view: View? ->
+        binding.chatEnableSsl.setOnClickListener { view: View? ->
             this.onClickChatEnableSSL()
         }
-        binding.accountConnectButton.setOnClickListener { view: View? ->
+        binding.chatEnableAccountConnect.setOnClickListener { view: View? ->
             this.onClickChatAccountConnect()
         }
-        binding.emoteBttvButton.setOnClickListener { view: View? ->
+        binding.chatEnableEmoteBttv.setOnClickListener { view: View? ->
             this.onClickChatEmoteBTTV()
         }
-        binding.emoteFfzButton.setOnClickListener { view: View? ->
+        binding.chatEnableEmoteFfz.setOnClickListener { view: View? ->
             this.onClickChatEmoteFFZ()
         }
-        binding.emoteSeventvButton.setOnClickListener { view: View? ->
+        binding.chatEnableEmoteSeventv.setOnClickListener { view: View? ->
             this.onClickChatEmoteSEVENTV()
         }
     }
 
-    private fun updateSummary(checkView: CheckedTextView, summary: TextView, isEnabled: Boolean) {
-        checkView.isChecked = isEnabled
-        summary.setText(if (isEnabled) R.string.enabled else R.string.disabled)
-    }
-
     private fun updateSummaries() {
         val sizes = resources.getStringArray(R.array.ChatSize)
-        emoteSizeSummary.text = sizes[emoteSize - 1]
-        messageSizeSummary.text = sizes[messageSize - 1]
-        Utils.setPercent(chatLandscapeWidthSummary, (chatLandscapeWidth / 100f).toDouble())
+        binding.chatEmoteSizeSummary.text = sizes[emoteSize - 1]
+        binding.messageSizeSummary.text = sizes[messageSize - 1]
+        Utils.setPercent(
+            binding.chatLandscapeSummary, (chatLandscapeWidth / 100f).toDouble()
+        )
 
-        // Chat enabled in landscape
-        updateSummary(chatLandscapeToggle, chatLandscapeToggleSummary, isChatInLandscapeEnabled)
-        // Chat showable by swiping
-        updateSummary(
-            chatSwipeToShowToggle,
-            chatLandscapeSwipeToShowSummary,
-            isChatLandscapeSwipeable
-        )
-        // Chat SSL Enabled
-        updateSummary(chatEnableSsl, chatEnableSslSummary, chatEnableSSL)
-        // Update Chat Emote Stuff
-        updateSummary(chatEnableEmoteBBTV, chatEnableEmoteBBTVSummary, chatEmoteBTTV)
-        updateSummary(chatEnableEmoteFFZ, chatEnableEmoteFFZSummary, chatEmoteFFZ)
-        updateSummary(
-            chatEnableEmoteSeventv,
-            chatEnableEmoteSeventvSummary,
-            chatEmoteSEVENTV
-        )
-        // Chat enable Login with Account
-        updateSummary(
-            chatEnableAccountConnect,
-            chatEnableAccountConnectSummary,
-            chatAccountConnect
-        )
+        binding.chatLandscapeEnableTitle.isChecked = isChatInLandscapeEnabled
+        binding.chatLandscapeSwipeTitle.isChecked = isChatLandscapeSwipeable
+        binding.chatEnableEmoteBttv.isChecked = chatEmoteBTTV
+        binding.chatEnableEmoteFfz.isChecked = chatEmoteFFZ
+        binding.chatEnableEmoteSeventv.isChecked = chatEmoteSEVENTV
+        binding.chatEnableAccountConnect.isChecked = chatAccountConnect
+        binding.chatEnableSsl.isChecked = chatEnableSSL
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

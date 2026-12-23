@@ -20,6 +20,7 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.toColorInt
 import androidx.core.net.toUri
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.perflyst.twire.R
 import com.perflyst.twire.adapters.ChatAdapter.ContactViewHolder
@@ -54,8 +55,7 @@ class ChatAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContactViewHolder {
         val itemView = ChatMessageBinding.inflate(
-            LayoutInflater
-                .from(parent.context)
+            LayoutInflater.from(parent.context), parent, false
         )
 
         return ContactViewHolder(itemView)
@@ -68,9 +68,9 @@ class ChatAdapter(
             val builder = SpannableStringBuilder()
             if (!message.systemMessage.isEmpty()) {
                 Utils.appendSpan(builder, message.systemMessage, ForegroundColorSpan(Color.GRAY))
-                holder.message.setBackgroundResource(R.drawable.system_message)
+                holder.itemView.setBackgroundResource(R.drawable.system_message)
             } else {
-                holder.message.setBackgroundResource(0)
+                holder.itemView.setBackgroundResource(0)
             }
 
             if (!message.message.isEmpty()) {
@@ -86,7 +86,7 @@ class ChatAdapter(
                         badge.getUrl(2),
                         holder.message,
                         36,
-                        1f,
+                        1f / CHAT_IMAGE_ZOOM,
                         badge.color
                     )
                     Utils.appendSpan(builder, "  ", badgeSpan).append(" ")
@@ -125,7 +125,7 @@ class ChatAdapter(
                         emote.getEmoteUrl(emoteSize, isNightTheme),
                         holder.message,
                         emotePixels,
-                        emote.getBestAvailableSize(emoteSize).toFloat() / emoteSize
+                        emote.getBestAvailableSize(emoteSize).toFloat() / emoteSize / CHAT_IMAGE_ZOOM
                     )
 
                     builder.setSpan(
@@ -138,7 +138,7 @@ class ChatAdapter(
             }
 
             if (message.isHighlight) {
-                holder.message.setBackgroundColor(
+                holder.itemView.setBackgroundColor(
                     Service.getColorAttribute(
                         androidx.appcompat.R.attr.colorAccent,
                         R.color.accent,
@@ -147,16 +147,20 @@ class ChatAdapter(
                 )
             }
 
+            val reply = message.reply
+            holder.reply.isVisible = reply != null
+            if (reply != null) {
+                holder.reply.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * REPLY_TEXT_SCALE)
+                holder.reply.text =
+                    context.getString(R.string.chat_replying_to, reply.name, reply.message)
+            }
+
             holder.message.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
             holder.message.text = builder
             holder.message.movementMethod = LinkMovementMethod.getInstance()
-            holder.message.setOnClickListener { view: View? ->
-                mCallback.onMessageClicked(
-                    builder,
-                    message.name,
-                    message.message
-                )
-            }
+            val onClick = View.OnClickListener { mCallback.onMessageClicked(builder, message) }
+            holder.message.setOnClickListener(onClick)
+            holder.reply.setOnClickListener(onClick)
         } catch (e: Exception) {
             //In case twitch doesn't comply to their own API.
             Timber.e(e, "Failed to show Message")
@@ -306,15 +310,19 @@ class ChatAdapter(
     }
 
     interface ChatAdapterCallback {
-        fun onMessageClicked(
-            formattedString: SpannableStringBuilder?,
-            userName: String?,
-            message: String?
-        )
+        fun onMessageClicked(formattedMessage: SpannableStringBuilder, message: ChatMessage)
     }
 
     class ContactViewHolder(binding: ChatMessageBinding) :
         BindingViewHolder<ChatMessageBinding>(binding) {
         val message: TextView = binding.txtMessage
+        val reply: TextView = binding.txtReply
+    }
+
+    companion object {
+        /** How much larger badges and emotes are drawn than the pictures Twitch provides */
+        private const val CHAT_IMAGE_ZOOM = 1.25f
+
+        private const val REPLY_TEXT_SCALE = 0.9f
     }
 }

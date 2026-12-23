@@ -39,6 +39,7 @@
     <!--Settings Activity -->
     <!-- ================ -->
     <attr name="settingsBackgroundColor" format="color" />
+    <attr name="settingsCardColor" format="color" />
     <attr name="settingsTextColor" format="color" />
     <attr name="settingsSecondaryTextColor" format="color" />
     <attr name="settingsDisabledTextColor" format="color" />

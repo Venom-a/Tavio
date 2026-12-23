@@ -7,20 +7,18 @@ import android.view.ViewGroup.MarginLayoutParams
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
 import com.github.twitch4j.helix.domain.Clip
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.stream.ClipFragment
 import com.perflyst.twire.activities.stream.ClipFragment.Companion.createClipIntent
 import com.perflyst.twire.adapters.MainActivityAdapter.ElementsViewHolder
+import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.appearanceStreamStyle
 import com.perflyst.twire.utils.Execute
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
-import java.time.Duration
-import java.time.ZonedDateTime
 import kotlin.math.roundToLong
 
 /**
@@ -32,7 +30,7 @@ class ClipViewHolder(v: View) : ElementsViewHolder(v) {
     val vTitle: TextView = v.findViewById(R.id.stream_title)
     val vGame: TextView = v.findViewById(R.id.stream_game_and_viewers)
     val vTimeStamp: TextView = v.findViewById(R.id.timestamp)
-    private val vCard: CardView = v.findViewById(R.id.card_view_vod_stream)
+    private val vCard: View = v.findViewById(R.id.card_view_vod_stream)
 
     override val previewView: ImageView get() = vPreviewImage
 
@@ -65,19 +63,14 @@ class ClipAdapter(recyclerView: AutoSpanRecyclerView, private val fragment: Frag
         val itemPosition = recyclerView.getChildAdapterPosition(view)
         val item = elements[itemPosition]!!
         if (fragment is ClipFragment) {
-            fragment.requireArguments()
-                .putBoolean(context.getString(R.string.stream_shared_transition), false)
             fragment.startNewClip(item)
         } else {
             val intent = createClipIntent(
                 item, Service.getStreamerInfoFromUserId(item.broadcasterId),
-                context, true
+                context
             )
 
             intent.putExtra(context.getString(R.string.stream_preview_url), item.thumbnailUrl)
-
-            val sharedView = view.findViewById<View>(R.id.image_stream_preview)
-            sharedView.transitionName = context.getString(R.string.stream_preview_transition)
 
             fragment.parentFragmentManager.setFragmentResultListener(
                 "fragmentFinished",
@@ -120,57 +113,24 @@ class ClipAdapter(recyclerView: AutoSpanRecyclerView, private val fragment: Frag
     }
 
     override fun setViewData(element: Clip, viewHolder: ClipViewHolder) {
-        val metrics = context.resources.displayMetrics
-        viewHolder.vPreviewImage.layoutParams.width = metrics.widthPixels
-
-        val gameAndViewers = context.getString(R.string.vod_views, element.viewCount)
+        val createdAt = element.createdAtInstant.toEpochMilli()
         if (element.gameId.isNotEmpty()) {
             Execute.background({ Service.gameNameCache[element.gameId] }, { name ->
                 if (name.isPresent && viewHolder.boundElement === element)
-                    viewHolder.vGame.text = "$gameAndViewers - ${name.get()}"
+                    viewHolder.vGame.text = Utils.getVideoDetails(
+                        context, name.get(), element.viewCount, createdAt
+                    )
             })
         }
         viewHolder.vTitle.text = element.title
-        viewHolder.vGame.text = gameAndViewers
+        viewHolder.vGame.text =
+            Utils.getVideoDetails(context, null, element.viewCount, createdAt)
         viewHolder.vPreviewImage.visibility = View.VISIBLE
         viewHolder.vDisplayName.text = element.broadcasterName
-        viewHolder.vTimeStamp.text = getFormattedLengthAndTime(element)
+        viewHolder.vTimeStamp.text = DateUtils.formatElapsedTime(element.duration.roundToLong())
         if (!showName) {
             viewHolder.vDisplayName.visibility = View.GONE
         }
-    }
-
-    private fun getFormattedLengthAndTime(clip: Clip): String {
-        val time: String
-        val now = ZonedDateTime.now()
-        val vodDate = clip.createdAtInstant
-
-        val daysAgo = Duration.between(vodDate, now).toDays()
-        val milliseconds = vodDate.toEpochMilli()
-        time = if (daysAgo <= 0) {
-            // today
-            context.getString(R.string.today)
-        } else if (daysAgo == 1L) {
-            // yesterday
-            context.getString(R.string.yesterday)
-        } else if (daysAgo <= 7) {
-            // a week ago -> show weekday only
-            DateUtils.formatDateTime(
-                context,
-                milliseconds,
-                DateUtils.FORMAT_SHOW_WEEKDAY
-            )
-        } else {
-            // if more than a week ago and less than a year -> show day and month only
-            // if over a year ago -> show full date
-            DateUtils.formatDateTime(
-                context,
-                milliseconds,
-                DateUtils.FORMAT_SHOW_DATE
-            )
-        }
-
-        return "$time - ${DateUtils.formatElapsedTime(clip.duration.roundToLong())}"
     }
 
     override val layoutResource: Int get() = R.layout.cell_vod

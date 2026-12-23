@@ -45,25 +45,17 @@
     <string name="chat_status_connecting">Σύνδεση στο Chat…</string>
     <string name="chat_status_reconnecting">Επανασύνδεση…</string>
     <string name="chat_status_connection_failed">Η σύνδεση με το chat απέτυχε</string>
-    <string name="login_text_line_two">Αρχικά, συνδεθείτε στο Twitch</string>
     <string name="login_user_cancel">Πρέπει να συνδεθείτε για να χρησιμοποιήσετε το Tavio όμως…</string>
     <string name="login_user_no_internet">Θα χρειαστείτε μία σύνδεση ίντερνετ για να</string>
-    <string name="login_invalid_token_text_line_one">Δυστυχώς</string>
-    <string name="login_invalid_token_text_line_two">πρέπει να συνδεθείτε ξανά</string>
     <string name="settings_general_image_proxy_url_example">Παράδειγμα Proxy: https://external-content.duckduckgo.com/iu/\?u=</string>
     <string name="settings_appearance_name">Εμφάνιση</string>
     <string name="gen_dialog_login_or_out_logout_action">ΑΠΟΣΥΝΔΕΣΗ</string>
-    <string name="gen_twitch_name">Όνομα χρήστη twitch</string>
     <string name="gen_dialog_export_follows_action">Εξαγωγή</string>
     <string name="gen_dialog_import_follows_action">Εισαγωγή</string>
     <string name="gen_local_follows_summary">Οι χρήστες που ακολουθούνται στο Tavio αποθηκεύονται τοπικά και δεν στέλνονται στο Twitch.</string>
-    <string name="drawer_open">Άνοιξε</string>
-    <string name="drawer_close">Κλείσε</string>
     <string name="today">Σήμερα</string>
     <string name="title_activity_streamer_info">Κανάλι</string>
     <string name="streamerInfo_desc_tab">Περιγραφή</string>
     <string name="my_streams_cell_current_viewers">%,d θεατές</string>
-    <string name="welcome_text_line_one">Καλωσορίσατε στο</string>
-    <string name="welcome_text_line_two">Tavio</string>
     <string name="settings_chat_name_summary">Μέγεθος εικονιδίων, μέγεθος μηνυμάτων</string>
 </resources>

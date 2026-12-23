@@ -251,23 +251,10 @@ object AnimationService {
         return (ceil(((indexPosition + 1.0f) / recyclerView.spanCount).toDouble()) - 1).toInt()
     }
 
-    fun setAdapterInsertAnimation(aCard: View, row: Int, height: Int) {
-        val ANIMATION_DURATION = 650
-        val BASE_DELAY = 50
-
-        val translationAnimation = TranslateAnimation(0f, 0f, height.toFloat(), 0f)
-
-        val alphaAnimation = AlphaAnimation(0f, 1f)
-
-        val animationSet = AnimationSet(true)
-        animationSet.addAnimation(translationAnimation)
-        animationSet.addAnimation(alphaAnimation)
-        animationSet.interpolator = AccelerateDecelerateInterpolator()
-        animationSet.setFillAfter(true)
-        animationSet.setFillBefore(true)
-        animationSet.setDuration(ANIMATION_DURATION + row.toLong() * BASE_DELAY)
-
-        aCard.setAnimation(animationSet)
+    fun setAdapterInsertAnimation(aCard: View) {
+        val fadeIn = AlphaAnimation(0f, 1f)
+        fadeIn.duration = 200
+        aCard.animation = fadeIn
     }
 
     fun setAdapterRemoveStreamAnimation(

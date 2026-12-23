@@ -3,6 +3,8 @@ package com.perflyst.twire.model
 import com.perflyst.twire.chat.ChatManager
 import java.util.Locale
 
+/** The message that another one replies to */
+data class ChatReply(@JvmField val name: String, @JvmField val message: String)
 
 data class ChatMessage(
     @JvmField val message: String,
@@ -16,6 +18,9 @@ data class ChatMessage(
 
     @JvmField
     var systemMessage: String = ""
+
+    @JvmField
+    var reply: ChatReply? = null
 
     init {
         ChatManager.ffzBadgeMap?.let { ffzBadgeMap ->

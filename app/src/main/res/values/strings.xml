@@ -12,8 +12,6 @@
     <string name="hours_short">h</string>
     <string name="action_settings">Settings</string>
     <string name="settings_activity_title">Settings</string>
-    <string name="drawer_open">Open</string>
-    <string name="drawer_close">Close</string>
     <string name="subscription_card_displayName">Name</string>
     <string name="content_desc_twitchProfileBanner_imageView">The user\'s specified profile banner</string>
     <string name="content_desc_twitchLogo_imageView">Picture of the streamer\'s Twitch logo</string>
@@ -22,6 +20,8 @@
     <string name="vods">Videos</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
+    <string name="mini_player_open">Open the video</string>
+    <string name="mini_player_close">Close the video</string>
 
     <!-- Time -->
     <string name="today">Today</string>
@@ -34,7 +34,9 @@
     <string name="streamerInfo_clips_tab">Clips</string>
     <string name="streamerInfo_highlights_tab">Highlights</string>
     <string name="streamerInfo_chat_tab">Chat</string>
-    <string name="streamerInfo_transition" translatable="false">streamerInfoPicTrans</string>
+    <string name="channel_followers">%1$s followers</string>
+    <string name="channel_verified">Verified</string>
+    <string name="link_no_app">No app found to open this link</string>
     <string name="streamerInfo_description">No description found</string>
 
     <!-- UniformMainActivity -->
@@ -68,9 +70,7 @@
     <string name="stream_fragment_autoplay" translatable="false">streamAutoPlay</string>
     <string name="stream_fragment_vod_id" translatable="false">stream_vod_id</string>
     <string name="stream_fragment_title" translatable="false">streamTitle</string>
-    <string name="stream_preview_transition" translatable="false">SharedViewPreviewTransition</string>
     <string name="stream_preview_url" translatable="false">stream_image_preview</string>
-    <string name="stream_shared_transition" translatable="false">stream_has_shared_transition</string>
     <string name="stream_preview_alpha" translatable="false">stream_image_alpha</string>
     <string name="stream_sleep_timer_title">Sleep timer</string>
     <string name="stream_seek_dialog_title">Seek to</string>
@@ -113,13 +113,15 @@
     <!-- Stream Card -->
     <string name="default_stream_title">%1$s playing %2$s</string>
     <string name="stream_live_badge">Live</string>
+    <string name="channel_live_ended">This stream has ended</string>
+    <string name="channel_live_failed">Couldn\'t open the stream. Try again.</string>
     <string name="preview_stream_title">Stream title</string>
     <string name="preview_stream_display_name">Name</string>
-    <string name="preview_stream_game_and_viewers">1337 viewers - Game title</string>
+    <string name="preview_stream_game_and_viewers">1337 viewers - Category name</string>
     <string name="preview_stream_online_since">00:30:00</string>
 
     <!-- Game Card -->
-    <string name="preview_game_title">Game title</string>
+    <string name="preview_game_title">Category name</string>
     <string name="preview_game_viewers">1337 viewers</string>
 
     <!-- Top Games Activity -->
@@ -135,6 +137,16 @@
     <!-- My Channels activity -->
     <string name="my_channels_activity_title" translatable="false">@string/navigation_drawer_follows_title</string>
     <string name="my_channels_activity_label">Following</string>
+    <string name="followed_live">Live Now</string>
+    <string name="followed_offline">Your Offline Channels</string>
+    <plurals name="followed_new_videos">
+        <item quantity="one">%d new video</item>
+        <item quantity="other">%d new videos</item>
+    </plurals>
+    <string name="followed_sort">Sort the live channels</string>
+    <string name="followed_sort_most_viewers">Most viewers first</string>
+    <string name="followed_sort_fewest_viewers">Fewest viewers first</string>
+    <string name="followed_sort_newest">Recently started first</string>
 
     <!-- Live Stream Activity -->
     <string name="stream_playback_failed">Failed to play stream. Try another quality.</string>
@@ -162,36 +174,34 @@
     <!-- OnlineStreamCardAdapter-->
     <string name="intent_key_streamer_info" translatable="false">StreamerInfoIntent</string>
     <string name="intent_key_stream_game" translatable="false">StreamGame</string>
+    <string name="intent_key_stream_tags" translatable="false">StreamTags</string>
     <string name="intent_key_stream_viewers" translatable="false">StreamViewers</string>
     <string name="intent_key_stream_start_time" translatable="false">StreamStartTime</string>
 
     <!-- Welcome Activity -->
-    <string name="title_activity_welcome">Tavio setup</string>
-    <string name="welcome_text_line_one">Welcome to</string>
-    <string name="welcome_text_line_two">Tavio</string>
 
     <!-- Login Activity-->
-    <string name="title_activity_login" translatable="false">@string/title_activity_welcome</string>
-    <string name="login_text_line_one">Let\'s get you set up!</string>
-    <string name="login_text_line_two">First, sign into Twitch.</string>
+    <string name="login_expired">Your Twitch login has expired. Please log in again.</string>
     <string name="login_user_cancel">You need to log in to use Tavio, though…</string>
-    <string name="login_user_cancel_action">GOT IT</string>
     <string name="login_user_no_internet">You\'ll need an internet connection to set up Tavio.</string>
     <string name="login_user_no_internet_action">TRY AGAIN</string>
-    <string name="login_on_success_message">Hello, %s</string>
-    <string name="login_intent_part_of_setup" translatable="false">login_intent_part_of_setup</string>
     <string name="login_intent_token_not_valid" translatable="false">login_intent_token_not_valid</string>
-    <string name="login_invalid_token_text_line_one">Unfortunately you </string>
-    <string name="login_invalid_token_text_line_two">have to log in again</string>
-    <string name="skip_text">SKIP</string>
 
     <!-- Confirm Setup Activity -->
-    <string name="confirm_text_line_one">Sit tight!</string>
-    <string name="confirm_text_line_two">We just need to get your follows from Twitch.</string>
 
     <!-- Settings -->
+    <string name="settings_account">Twitch account</string>
+    <string name="settings_section_browsing">Browsing</string>
+    <string name="settings_section_images">Images</string>
+    <string name="settings_section_problems">Problems</string>
+    <string name="settings_section_controls">On the player</string>
+    <string name="settings_section_playback">Playback</string>
+    <string name="settings_section_connection">Connection</string>
+    <string name="settings_section_size">Size</string>
+    <string name="settings_section_emotes">Emotes</string>
+    <string name="settings_section_landscape">Landscape</string>
     <string name="settings_general_name">General</string>
-    <string name="settings_general_name_summary">Twitch account, startup page</string>
+    <string name="settings_general_summary">Startup page, language filter, local follows</string>
     <string name="settings_general_image_proxy">Use an image proxy</string>
     <string name="settings_general_image_proxy_url_button">Save</string>
     <string name="settings_general_image_proxy_url_example">Example Proxy: https://external-content.duckduckgo.com/iu/?u=</string>
@@ -208,10 +218,7 @@
     <string name="gen_dialog_login_or_out_content">Do you want to log into a new account or log out as %s?</string>
     <string name="gen_dialog_login_or_out_login_action">LOG IN</string>
     <string name="gen_dialog_login_or_out_logout_action">LOG OUT</string>
-    <string name="gen_twitch_name">Twitch username</string>
     <string name="gen_start_page">Startup page</string>
-    <string name="gen_reset_tips">Reset tutorial tips</string>
-    <string name="gen_tips_have_been_reset">Tutorial tips have been reset</string>
     <string name="gen_language_filter">Filter top streams by language</string>
     <string name="gen_dialog_wipe_follows_content">Do you want to wipe all follows?</string>
     <string name="gen_dialog_wipe_follows_action">Wipe</string>
@@ -262,14 +269,11 @@
     <!-- Appearance settings -->
     <string name="appearance_theme_color_title">Theme</string>
     <string name="appearance_streams_style_title">Stream style</string>
-    <string name="appearance_game_style_title">Game style</string>
-    <string name="appearance_streamer_style_title">Streamer style</string>
+    <string name="appearance_game_style_title">Category style</string>
     <string name="appearance_streams_size_title">Stream size</string>
-    <string name="appearance_game_size_title">Game size</string>
-    <string name="appearance_streamer_size_title">Streamer size</string>
+    <string name="appearance_game_size_title">Category size</string>
     <string name="appearance_stream_header">Streams</string>
-    <string name="appearance_streamer_header">Streamers</string>
-    <string name="appearance_game_header">Games</string>
+    <string name="appearance_game_header">Categories</string>
 
     <!-- Game Activity -->
     <string name="game_intent_key" translatable="false">GAME_OBJECT</string>
@@ -278,22 +282,20 @@
     <string name="search_hint">Search</string>
     <string name="streams_tab">STREAMS</string>
     <string name="streamers_tab">STREAMERS</string>
-    <string name="games_tab">GAMES</string>
+    <string name="games_tab">CATEGORIES</string>
 
     <!-- Navigation Drawer -->
     <string name="login_prompt_title">Log in to see streams</string>
-    <string name="login_prompt_text">Twitch only shares streams, games and search results with logged-in users.</string>
+    <string name="login_prompt_text">Twitch only shares streams, categories and search results with logged-in users.</string>
     <string name="login_prompt_button">Log in</string>
     <string name="header_tab_following">Following</string>
     <string name="header_tab_live">Live</string>
     <string name="bottom_nav_home">Home</string>
-    <string name="bottom_nav_browse">Browse</string>
     <string name="bottom_nav_channels">Channels</string>
-    <string name="bottom_nav_profile">Profile</string>
     <string name="navigation_drawer_my_streams_title">My streams</string>
     <string name="navigation_drawer_top_streams_title">Top streams</string>
     <string name="navigation_drawer_follows_title">Followed streamers</string>
-    <string name="navigation_drawer_top_games_title">Top games</string>
+    <string name="navigation_drawer_top_games_title">Top categories</string>
     <string name="navigation_drawer_search_title">Search</string>
     <string name="navigation_drawer_settings_title">Settings</string>
 
@@ -302,8 +304,6 @@
     <string name="donate_summary">Support Tavio on Ko-fi</string>
     <string name="donate_no_browser">No app found to open the donation page</string>
     <string name="donate_url" translatable="false">https://ko-fi.com/venom21</string>
-    <string name="navigation_drawer_logged_in_textview">Logged in as %s</string>
-    <string name="navigation_drawer_not_logged_in">Not logged in</string>
 
     <!-- Theme Dialog -->
     <string name="theme_dialog_title">Themes</string>
@@ -319,9 +319,10 @@
     <string name="title_activity_game" translatable="false">GameActivity</string>
     <string name="title_activity_search" translatable="false">SearchActivity</string>
 
-    <!-- Tooltips -->
-    <string name="tip_navigate">Click to navigate</string>
 
+    <string name="chat_replying_to">Replying to @%1$s: %2$s</string>
+    <string name="chat_reply_cancel">Cancel the reply</string>
+    <string name="chat_message_option_reply">Reply</string>
     <string name="chat_message_option_mention">Mention</string>
     <string name="chat_message_option_duplicate">Duplicate message</string>
     <string name="chat_message_option_block">Block</string>

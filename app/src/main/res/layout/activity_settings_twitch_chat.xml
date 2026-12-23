@@ -1,429 +1,163 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorPrimary"
     android:fitsSystemWindows="true"
+    android:orientation="vertical"
     tools:context="com.perflyst.twire.activities.settings.SettingsTwitchChatFragment">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/settings_player_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:height="@dimen/main_toolbar_height"
+        android:layout_height="@dimen/main_toolbar_height"
         android:background="?attr/colorPrimary"
-        android:fitsSystemWindows="true"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/settings_player_toolbar"
-        android:background="?attr/settingsBackgroundColor">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="?android:attr/colorBackground"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
+            <TextView
+                style="@style/SettingsSection"
+                android:accessibilityHeading="true"
+                android:text="@string/settings_section_size"
+                tools:targetApi="p" />
 
-                <RelativeLayout
-                    android:id="@+id/emote_size_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
+            <androidx.cardview.widget.CardView
+                style="@style/SettingsCard">
 
-                    <TextView
-                        android:id="@+id/chat_emote_size_title"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/chat_emote_size"
-                        android:textAppearance="@style/text_settings_title" />
+                <LinearLayout
+                    style="@style/SettingsCardContent">
 
-                    <TextView
-                        android:id="@+id/chat_emote_size_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_emote_size_title"
-                        android:textAppearance="@style/sub_text_settings" />
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
+                    <LinearLayout
+                        android:id="@+id/emote_size_button"
+                        style="@style/SettingsRow">
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
+                        <TextView
+                            style="@style/SettingsRowTitle"
+                            android:text="@string/chat_emote_size" />
 
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
+                        <TextView
+                            android:id="@+id/chat_emote_size_summary"
+                            style="@style/SettingsRowSummary" />
+                    </LinearLayout>
 
-                <RelativeLayout
-                    android:id="@+id/message_size_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
+                    <LinearLayout
+                        android:id="@+id/message_size_button"
+                        style="@style/SettingsRow">
 
-                    <TextView
-                        android:id="@+id/message_size_title"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/chat_message_size"
-                        android:textAppearance="@style/text_settings_title" />
+                        <TextView
+                            style="@style/SettingsRowTitle"
+                            android:text="@string/chat_message_size" />
 
-                    <TextView
-                        android:id="@+id/message_size_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/message_size_title"
-                        android:textAppearance="@style/sub_text_settings" />
+                        <TextView
+                            android:id="@+id/message_size_summary"
+                            style="@style/SettingsRowSummary" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
+            <TextView
+                style="@style/SettingsSection"
+                android:accessibilityHeading="true"
+                android:text="@string/settings_section_emotes"
+                tools:targetApi="p" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
+            <androidx.cardview.widget.CardView
+                style="@style/SettingsCard">
 
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/landscape_enable_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
-
-                    <CheckedTextView
-                        android:id="@+id/chat_landscape_enable_title"
-                        style="@style/text_settings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-
-                        android:checkMark="?android:attr/listChoiceIndicatorMultiple"
-                        android:gravity="center_vertical"
-                        android:text="@string/chat_landscape_enable"
-                        android:textAppearance="@style/text_settings_title" />
-
-                    <TextView
-                        android:id="@+id/chat_landscape_enable_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_landscape_enable_title"
-                        android:textAppearance="@style/sub_text_settings" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/landscape_swipe_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
-
-                    <CheckedTextView
-                        android:id="@+id/chat_landscape_swipe_title"
-                        style="@style/text_settings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:checkMark="?android:attr/listChoiceIndicatorMultiple"
-                        android:gravity="center_vertical"
-                        android:text="@string/chat_landscape_swipe"
-                        android:textAppearance="@style/text_settings_title" />
-
-                    <TextView
-                        android:id="@+id/chat_landscape_swipe_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_landscape_swipe_title"
-                        android:textAppearance="@style/sub_text_settings" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/landscape_width_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
-
-                    <TextView
-                        android:id="@+id/chat_landscape_title"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/chat_landscape_width"
-                        android:textAppearance="@style/text_settings_title" />
-
-                    <TextView
-                        android:id="@+id/chat_landscape_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_landscape_title"
-                        android:textAppearance="@style/sub_text_settings" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/enable_ssl_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
-
-                    <CheckedTextView
-                        android:id="@+id/chat_enable_ssl"
-                        style="@style/text_settings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-
-                        android:checkMark="?android:attr/listChoiceIndicatorMultiple"
-                        android:gravity="center_vertical"
-                        android:text="@string/chat_enable_ssl"
-                        android:textAppearance="@style/text_settings_title" />
-
-                    <TextView
-                        android:id="@+id/chat_enable_ssl_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_enable_ssl"
-                        android:textAppearance="@style/sub_text_settings" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/account_connect_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
-
-                    <CheckedTextView
-                        android:id="@+id/chat_enable_account_connect"
-                        style="@style/text_settings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-
-                        android:checkMark="?android:attr/listChoiceIndicatorMultiple"
-                        android:gravity="center_vertical"
-                        android:text="@string/chat_enable_account_connect"
-                        android:textAppearance="@style/text_settings_title" />
-
-                    <TextView
-                        android:id="@+id/chat_enable_account_connect_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_enable_account_connect"
-                        android:textAppearance="@style/sub_text_settings" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/emote_bttv_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
+                <LinearLayout
+                    style="@style/SettingsCardContent">
 
                     <CheckedTextView
                         android:id="@+id/chat_enable_emote_bttv"
-                        style="@style/text_settings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-
-                        android:checkMark="?android:attr/listChoiceIndicatorMultiple"
-                        android:gravity="center_vertical"
-                        android:text="@string/chat_enable_emote_bttv"
-                        android:textAppearance="@style/text_settings_title" />
-
-                    <TextView
-                        android:id="@+id/chat_enable_emote_bttv_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_enable_emote_bttv"
-                        android:textAppearance="@style/sub_text_settings" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/emote_ffz_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
+                        style="@style/SettingsSwitch"
+                        android:text="@string/chat_enable_emote_bttv" />
 
                     <CheckedTextView
                         android:id="@+id/chat_enable_emote_ffz"
-                        style="@style/text_settings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-
-                        android:checkMark="?android:attr/listChoiceIndicatorMultiple"
-                        android:gravity="center_vertical"
-                        android:text="@string/chat_enable_emote_ffz"
-                        android:textAppearance="@style/text_settings_title" />
-
-                    <TextView
-                        android:id="@+id/chat_enable_emote_ffz_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_enable_emote_ffz"
-                        android:textAppearance="@style/sub_text_settings" />
-
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:mrl_rippleDelayClick="false">
-
-                <RelativeLayout
-                    android:id="@+id/emote_seventv_button"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/settings_small_item_height"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical">
+                        style="@style/SettingsSwitch"
+                        android:text="@string/chat_enable_emote_ffz" />
 
                     <CheckedTextView
                         android:id="@+id/chat_enable_emote_seventv"
-                        style="@style/text_settings"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
+                        style="@style/SettingsSwitch"
+                        android:text="@string/chat_enable_emote_seventv" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                        android:checkMark="?android:attr/listChoiceIndicatorMultiple"
-                        android:gravity="center_vertical"
-                        android:text="@string/chat_enable_emote_seventv"
-                        android:textAppearance="@style/text_settings_title" />
+            <TextView
+                style="@style/SettingsSection"
+                android:accessibilityHeading="true"
+                android:text="@string/settings_section_landscape"
+                tools:targetApi="p" />
 
-                    <TextView
-                        android:id="@+id/chat_enable_emote_seventv_summary"
-                        style="@style/text_settings"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/chat_enable_emote_seventv"
-                        android:textAppearance="@style/sub_text_settings" />
+            <androidx.cardview.widget.CardView
+                style="@style/SettingsCard">
 
-                </RelativeLayout>
-            </com.balysv.materialripple.MaterialRippleLayout>
+                <LinearLayout
+                    style="@style/SettingsCardContent">
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/settings_divider_height"
-                android:background="?attr/dividerColor" />
+                    <CheckedTextView
+                        android:id="@+id/chat_landscape_enable_title"
+                        style="@style/SettingsSwitch"
+                        android:text="@string/chat_landscape_enable" />
 
+                    <CheckedTextView
+                        android:id="@+id/chat_landscape_swipe_title"
+                        style="@style/SettingsSwitch"
+                        android:text="@string/chat_landscape_swipe" />
+
+                    <LinearLayout
+                        android:id="@+id/landscape_width_button"
+                        style="@style/SettingsRow">
+
+                        <TextView
+                            style="@style/SettingsRowTitle"
+                            android:text="@string/chat_landscape_width" />
+
+                        <TextView
+                            android:id="@+id/chat_landscape_summary"
+                            style="@style/SettingsRowSummary" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                style="@style/SettingsSection"
+                android:accessibilityHeading="true"
+                android:text="@string/settings_section_connection"
+                tools:targetApi="p" />
+
+            <androidx.cardview.widget.CardView
+                style="@style/SettingsCard">
+
+                <LinearLayout
+                    style="@style/SettingsCardContent">
+
+                    <CheckedTextView
+                        android:id="@+id/chat_enable_account_connect"
+                        style="@style/SettingsSwitch"
+                        android:text="@string/chat_enable_account_connect" />
+
+                    <CheckedTextView
+                        android:id="@+id/chat_enable_ssl"
+                        style="@style/SettingsSwitch"
+                        android:text="@string/chat_enable_ssl" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
         </LinearLayout>
     </ScrollView>
-</RelativeLayout>
+</LinearLayout>

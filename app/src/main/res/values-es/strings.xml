@@ -11,8 +11,6 @@
     <string name="hours_short">h</string>
     <string name="action_settings">Ajustes</string>
     <string name="settings_activity_title">Configuración</string>
-    <string name="drawer_open">Abrir</string>
-    <string name="drawer_close">Cerrar</string>
     <string name="subscription_card_displayName">Nombre</string>
     <string name="content_desc_twitchProfileBanner_imageView">El banner de perfil especificado por el usuario</string>
     <string name="content_desc_twitchLogo_imageView">Imagen del logo del streamer en Twitch</string>
@@ -97,25 +95,14 @@
     <!-- Online Streams Status -->
     <!-- OnlineStreamCardAdapter-->
     <!-- Welcome Activity -->
-    <string name="title_activity_welcome">Configuración inicial de Tavio</string>
-    <string name="welcome_text_line_one">Bienvenidos a</string>
-    <string name="welcome_text_line_two">Tavio</string>
     <!-- Login Activity-->
-    <string name="login_text_line_one">¡Empecemos a ajustar!</string>
-    <string name="login_text_line_two">Primero, inicia sesión en Twitch.</string>
     <string name="login_user_cancel">Realmente necesitas iniciar sesión para usar Tavio…</string>
-    <string name="login_user_cancel_action">ESTÁ BIEN</string>
     <string name="login_user_no_internet">Necesitas una conexión a Internet para usar Tavio.</string>
     <string name="login_user_no_internet_action">REINTENTAR</string>
-    <string name="login_on_success_message">Hola %s</string>
     <!-- Notification Activity -->
-    <string name="skip_text">SALTAR</string>
     <!-- Confirm Setup Activity -->
-    <string name="confirm_text_line_one">¡Quédate tranquilo!</string>
-    <string name="confirm_text_line_two">Sólo necesitamos obtener sus datos de Twitch.</string>
     <!-- Settings -->
     <string name="settings_general_name">General</string>
-    <string name="settings_general_name_summary">Cuenta de Twitch, página de inicio</string>
     <string name="settings_stream_player_name">Reproductor de la transmisión</string>
     <string name="settings_stream_player_summary">Conteo del visor actual, Comportamiento del reproductor</string>
     <string name="settings_appearance_name">Apariencia</string>
@@ -127,10 +114,7 @@
     <string name="gen_dialog_login_or_out_content">¿Deseas entrar a una nueva cuenta\? ¿O cerrar sesión como %s\?</string>
     <string name="gen_dialog_login_or_out_login_action">ACCEDER</string>
     <string name="gen_dialog_login_or_out_logout_action">SALIR</string>
-    <string name="gen_twitch_name">Nombre de usuario de Twitch</string>
     <string name="gen_start_page">Página de inicio</string>
-    <string name="gen_reset_tips">Reiniciar Tutorial</string>
-    <string name="gen_tips_have_been_reset">Los consejos del tutorial han sido reajustados</string>
     <!-- Chat Settings -->
     <string name="chat_emote_size">Tamaño de emote</string>
     <string name="chat_message_size">Tamaño del mensaje</string>
@@ -149,12 +133,9 @@
     <string name="appearance_theme_color_title">Tema</string>
     <string name="appearance_streams_style_title">Estilo de transmisiones</string>
     <string name="appearance_game_style_title">Estilo de juego</string>
-    <string name="appearance_streamer_style_title">Estilo de streamer</string>
     <string name="appearance_streams_size_title">Tamaño del transmisiones</string>
     <string name="appearance_game_size_title">Tamaño del juego</string>
-    <string name="appearance_streamer_size_title">Tamaño del streamer</string>
     <string name="appearance_stream_header">Transmisiones</string>
-    <string name="appearance_streamer_header">Streamers</string>
     <string name="appearance_game_header">Juegos</string>
     <!-- Notifications settings -->
     <!-- Game Activitiy -->
@@ -170,8 +151,6 @@
     <string name="navigation_drawer_top_games_title">Juegos populares</string>
     <string name="navigation_drawer_search_title">Buscar</string>
     <string name="navigation_drawer_settings_title">Ajustes</string>
-    <string name="navigation_drawer_logged_in_textview">Registrado en %s</string>
-    <string name="navigation_drawer_not_logged_in">No conectado</string>
     <!-- Menu Actions -->
     <!-- Theme Dialog -->
     <string name="theme_dialog_title">Temas</string>
@@ -181,8 +160,6 @@
     <string name="night_theme_name">Noche (Oscuro)</string>
     <string name="true_night_theme_name">Muy nocturno (Oscuro)</string>
     <!-- Shared Preferences -->
-    <!-- Tooltips -->
-    <string name="tip_navigate">Click para navegar</string>
     <!--Twitch language Code -->
     <string name="chat_message_option_mention">Mención</string>
     <string name="chat_message_option_duplicate">Mensaje duplicado</string>
@@ -196,8 +173,6 @@
     <string name="router_activity_label">Reproducir con Tavio</string>
     <string name="gen_language_filter">Filtrar los directos populares por idioma</string>
     <string name="title_activity_streamer_info">Canal</string>
-    <string name="login_invalid_token_text_line_two">Necesita acceder de nuevo</string>
-    <string name="login_invalid_token_text_line_one">Desafortunadamente tu</string>
     <string name="skip_silence">Saltar silencio</string>
     <string name="preview_stream_online_since">00:30:00</string>
     <string name="settings_general_image_proxy_url_button">Guardar</string>

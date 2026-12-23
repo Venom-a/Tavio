@@ -4,29 +4,21 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.MenuItem
 import android.view.View
-import android.widget.CheckedTextView
-import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
-import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import com.afollestad.materialdialogs.DialogAction
 import com.afollestad.materialdialogs.MaterialDialog
-import com.google.android.material.snackbar.Snackbar
 import com.perflyst.twire.R
-import com.perflyst.twire.activities.setup.LoginFragment
 import com.perflyst.twire.databinding.ActivitySettingsGeneralBinding
 import com.perflyst.twire.fragments.BindingFragment
-import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.misc.popBackStack
 import com.perflyst.twire.misc.setupToolbar
 import com.perflyst.twire.service.DialogService
 import com.perflyst.twire.service.ReportErrors
 import com.perflyst.twire.service.Settings.generalFilterTopStreamsByLanguage
-import com.perflyst.twire.service.Settings.generalTwitchDisplayName
 import com.perflyst.twire.service.Settings.generalUseImageProxy
 import com.perflyst.twire.service.Settings.imageProxyUrl
 import com.perflyst.twire.service.Settings.isLoggedIn
-import com.perflyst.twire.service.Settings.isTipsShown
 import com.perflyst.twire.service.Settings.reportErrors
 import com.perflyst.twire.service.Settings.startPage
 import com.perflyst.twire.service.SubscriptionsDbHelper
@@ -34,45 +26,19 @@ import timber.log.Timber
 
 class SettingsGeneralFragment :
     BindingFragment<ActivitySettingsGeneralBinding>(ActivitySettingsGeneralBinding::inflate) {
-    private lateinit var twitchNameView: TextView
-    private lateinit var startPageSubText: TextView
-    private lateinit var generalImageProxySummary: TextView
-    private lateinit var errorReportSubText: TextView
-    private lateinit var filterTopStreamsByLanguageView: CheckedTextView
-    private lateinit var generalImageProxy: CheckedTextView
-    private lateinit var mImageProxyUrl: EditText
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         setupToolbar(binding.settingsGeneralToolbar, R.string.settings_general_name)
 
-        twitchNameView = binding.generalCurrentTwitchName
-        startPageSubText = binding.startPageSubText
-        filterTopStreamsByLanguageView = binding.languageFilterTitle
-
-        generalImageProxySummary = binding.generalImageProxySummary
-        generalImageProxy = binding.generalImageProxy
-        mImageProxyUrl = binding.imageProxyUrlInput
-        errorReportSubText = binding.errorReportSubText
-
+        binding.imageProxyUrlInput.setText(imageProxyUrl)
         updateSummaries()
 
-        initTwitchDisplayName()
-        initStartPageText()
-        initFilterTopsStreamsByLanguage()
-
-        binding.twitchNameButton.setOnClickListener { v: View? ->
-            this.onClickTwitchName()
-        }
         binding.startPageButton.setOnClickListener { v: View? ->
             this.onClickStartPage()
         }
-        binding.resetTipsButton.setOnClickListener { v: View? ->
-            this.onClickResetTips()
-        }
-        binding.languageFilterButton.setOnClickListener { v: View? ->
+        binding.languageFilterTitle.setOnClickListener { v: View? ->
             this.onClickFiltersStreamsByLanguageEnable()
         }
-        binding.imageProxyButton.setOnClickListener { v: View? ->
+        binding.generalImageProxy.setOnClickListener { v: View? ->
             this.onClickImageProxy()
         }
         binding.imageProxyUrlButton.setOnClickListener { v: View? ->
@@ -107,91 +73,31 @@ class SettingsGeneralFragment :
         return super.onOptionsItemSelected(item)
     }
 
-    private fun updateSummary(checkView: CheckedTextView, summary: TextView, isEnabled: Boolean) {
-        checkView.isChecked = isEnabled
-        summary.setText(if (isEnabled) R.string.enabled else R.string.disabled)
-    }
-
     private fun updateSummaries() {
-        updateSummary(generalImageProxy, generalImageProxySummary, generalUseImageProxy)
-        mImageProxyUrl.setText(imageProxyUrl)
-        errorReportSubText.setText(reportErrors.stringRes)
-    }
-
-    private fun initStartPageText() {
-        startPageSubText.text = startPage
-    }
-
-    private fun initTwitchDisplayName() {
-        if (isLoggedIn) {
-            twitchNameView.text = generalTwitchDisplayName
-        } else {
-            twitchNameView.setText(R.string.gen_not_logged_in)
-        }
-    }
-
-    private fun initFilterTopsStreamsByLanguage() {
-        filterTopStreamsByLanguageView.isChecked = generalFilterTopStreamsByLanguage
-    }
-
-    fun onClickTwitchName() {
-        if (isLoggedIn) {
-            val dialog =
-                DialogService.getSettingsLoginOrLogoutDialog(
-                    requireActivity(),
-                    generalTwitchDisplayName
-                )
-            dialog.builder
-                .onPositive { dialog1: MaterialDialog?, which: DialogAction? -> navigateToLogin() }
-
-            dialog.builder
-                .onNegative { dialog12: MaterialDialog?, which: DialogAction? ->
-                    isLoggedIn = false
-                    initTwitchDisplayName()
-                }
-
-            dialog.show()
-        } else {
-            navigateToLogin()
-        }
+        binding.startPageSubText.text = startPage
+        binding.languageFilterTitle.isChecked = generalFilterTopStreamsByLanguage
+        binding.generalImageProxy.isChecked = generalUseImageProxy
+        // The address only matters while the proxy is used
+        binding.imageProxyUrl.isVisible = generalUseImageProxy
+        binding.errorReportSubText.setText(reportErrors.stringRes)
     }
 
     fun onClickStartPage() {
         val dialog = DialogService.getChooseStartUpPageDialog(
             requireActivity(),
-            startPageSubText.getText().toString()
+            startPage
         ) { dialog1: MaterialDialog?, view: View?, which: Int, text: CharSequence? ->
             startPage = text.toString()
-            startPageSubText.text = text.toString()
+            updateSummaries()
             true
         }
 
         dialog.show()
     }
 
-    private fun navigateToLogin() {
-        navigate(
-            LoginFragment::class.java, bundleOf(
-                getString(R.string.login_intent_part_of_setup) to false
-            )
-        )
-    }
-
-    fun onClickResetTips() {
-        if (isTipsShown) {
-            val topView = binding.containerSettingsGeneral
-            Snackbar.make(
-                topView,
-                getString(R.string.gen_tips_have_been_reset),
-                Snackbar.LENGTH_LONG
-            ).show()
-        }
-        isTipsShown = false
-    }
-
     fun onClickFiltersStreamsByLanguageEnable() {
         generalFilterTopStreamsByLanguage = !generalFilterTopStreamsByLanguage
-        initFilterTopsStreamsByLanguage()
+        updateSummaries()
     }
 
     // Database Stuff below
@@ -247,7 +153,7 @@ class SettingsGeneralFragment :
     }
 
     fun onClickImageProxyUrl() {
-        val proxyUrl = mImageProxyUrl.getText().toString()
+        val proxyUrl = binding.imageProxyUrlInput.text.toString()
 
         // app/src/main/java/com/perflyst/twire/activities/DeepLinkActivity.java 115
         val matcher = Patterns.WEB_URL.matcher(proxyUrl)

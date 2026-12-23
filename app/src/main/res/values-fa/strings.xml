@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscription_card_displayName">نام</string>
-    <string name="drawer_close">بستن</string>
-    <string name="drawer_open">باز کردن</string>
     <string name="settings_activity_title">تنظیمات</string>
     <string name="action_settings">تنظیمات</string>
     <string name="hours_short">س</string>

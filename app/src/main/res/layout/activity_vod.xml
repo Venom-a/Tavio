@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_content"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -23,55 +22,52 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <LinearLayout
+        android:id="@+id/video_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/video_fragment_container"
+        android:background="?attr/backgroundColor"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:paddingLeft="@dimen/activity_horizontal_margin"
+            android:paddingTop="10dp"
+            android:paddingRight="@dimen/activity_horizontal_margin"
+            android:textAppearance="@style/text_title"
+            android:textColor="?attr/textColor" />
+
+        <TextView
+            android:id="@+id/views"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="@dimen/activity_horizontal_margin"
+            android:paddingRight="@dimen/activity_horizontal_margin"
+            android:paddingBottom="8dp"
+            android:textAppearance="@style/text_title"
+            android:textColor="?attr/secondaryTextColor"
+            android:textSize="16sp" />
+    </LinearLayout>
+
     <FrameLayout
         android:id="@+id/chat_placement_wrapper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/video_fragment_container" />
+        android:layout_below="@id/video_info" />
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <!-- Covers the chat while it is visible, so it must also keep the touches to itself -->
+    <FrameLayout
+        android:id="@+id/additional_vods_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/video_fragment_container">
-
-        <com.google.android.material.appbar.AppBarLayout
-            android:id="@+id/appbar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/backgroundColor"
-            app:elevation="@dimen/toolbar_elevation">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:padding="@dimen/activity_horizontal_margin"
-                app:layout_scrollFlags="scroll|snap">
-
-                <TextView
-                    android:id="@+id/title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/text_title"
-                    android:textColor="?attr/textColor" />
-
-                <TextView
-                    android:id="@+id/views"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textAppearance="@style/text_title"
-                    android:textColor="?attr/secondaryTextColor"
-                    android:textSize="16sp" />
-            </LinearLayout>
-
-        </com.google.android.material.appbar.AppBarLayout>
-
-        <FrameLayout
-            android:id="@+id/additional_vods_container"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
-
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+        android:layout_below="@id/video_info"
+        android:background="?android:attr/colorBackground"
+        android:clickable="true"
+        android:focusable="false" />
 
 </RelativeLayout>

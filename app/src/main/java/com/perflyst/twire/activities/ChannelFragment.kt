@@ -1,92 +1,73 @@
 package com.perflyst.twire.activities
 
-import android.graphics.Bitmap
-import android.graphics.Color
-import android.graphics.drawable.Drawable
+import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.StyleSpan
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
-import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.widget.Toolbar
-import androidx.core.graphics.drawable.toDrawable
-import androidx.core.view.doOnPreDraw
+import android.widget.Toast
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.palette.graphics.Palette
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.Glide
-import com.bumptech.glide.request.target.CustomTarget
-import com.bumptech.glide.request.target.Target
-import com.bumptech.glide.request.transition.Transition
 import com.github.twitch4j.helix.domain.Clip
 import com.github.twitch4j.helix.domain.Video
-import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayoutMediator
 import com.perflyst.twire.R
 import com.perflyst.twire.TwireApplication
 import com.perflyst.twire.activities.main.LazyFetchingFragment
+import com.perflyst.twire.activities.stream.LiveStreamFragment
+import com.perflyst.twire.activities.stream.LiveStreamFragment.Companion.createLiveStreamIntent
 import com.perflyst.twire.adapters.ClipAdapter
-import com.perflyst.twire.adapters.PanelAdapter
 import com.perflyst.twire.adapters.VODAdapter
 import com.perflyst.twire.databinding.ActivityStreamerInfoBinding
-import com.perflyst.twire.databinding.FragmentChannelDescriptionBinding
 import com.perflyst.twire.databinding.FragmentChannelVodsBinding
+import com.perflyst.twire.databinding.ViewSocialLinkBinding
 import com.perflyst.twire.fragments.BindingFragment
 import com.perflyst.twire.fragments.ChatFragment.Companion.getInstance
 import com.perflyst.twire.misc.LazyFetchingOnScrollListener
 import com.perflyst.twire.misc.Utils
+import com.perflyst.twire.misc.navigate
+import com.perflyst.twire.misc.openUrl
 import com.perflyst.twire.misc.popBackStack
-import com.perflyst.twire.misc.setupToolbar
 import com.perflyst.twire.model.ChannelInfo
-import com.perflyst.twire.model.Panel
+import com.perflyst.twire.model.ChannelPage
+import com.perflyst.twire.model.SocialLink
+import com.perflyst.twire.model.StreamInfo
 import com.perflyst.twire.model.UserInfo
 import com.perflyst.twire.model.VideoOnDemand
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.isDarkTheme
-import com.perflyst.twire.tasks.GetPanelsTask
+import com.perflyst.twire.service.Settings.setChannelVisited
+import com.perflyst.twire.tasks.GetChannelPageTask
+import com.perflyst.twire.tasks.getVideoGames
 import com.perflyst.twire.utils.Execute
 import com.perflyst.twire.views.recyclerviews.AutoSpanRecyclerView
 import com.perflyst.twire.views.recyclerviews.auto_span_behaviours.VODAutoSpanBehaviour
 import com.rey.material.widget.ProgressView
 import java.util.Locale
-import java.util.concurrent.TimeUnit
+import timber.log.Timber
 
 class ChannelFragment :
     BindingFragment<ActivityStreamerInfoBinding>(ActivityStreamerInfoBinding::inflate) {
     private lateinit var info: ChannelInfo
-    private lateinit var streamerImage: ImageView
-    private lateinit var toolbar: Toolbar
-    private lateinit var additionalToolbar: Toolbar
-    private lateinit var mViewPager2: ViewPager2
-    private lateinit var mTabLayout: TabLayout
-    private lateinit var mAppBar: AppBarLayout
-    private val colorFadeDuration = 800
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Get the various handles of view and layouts that is part of this view
-        streamerImage = binding.profileImageView
-        val streamerInfoName = binding.twitchName
-        val streamerFollowers = binding.txtFollowers
-        toolbar = binding.StreamerInfoToolbar
-        additionalToolbar = binding.additionalToolbar
-        mViewPager2 = binding.streamerInfoViewPager2
-        mTabLayout = binding.streamerInfoTabLayout
-        mAppBar = binding.appbar
-
-        setupToolbar(toolbar)
+        binding.channelBack.setOnClickListener {
+            requireActivity().onBackPressedDispatcher.onBackPressed()
+        }
 
         val key = getString(R.string.channel_info_intent_object)
         val userInfo: UserInfo? = arguments?.getParcelable(key)
@@ -95,13 +76,16 @@ class ChannelFragment :
             return
         }
 
-        postponeEnterTransition(500, TimeUnit.MILLISECONDS)
+        // From now on, only videos that are added later count as new
+        setChannelVisited(userInfo.userId)
 
-        streamerInfoName.text = userInfo.displayName
-        streamerImage.transitionName = getString(R.string.streamerInfo_transition)
+        binding.twitchName.text = userInfo.displayName
+        binding.channelMore.setOnClickListener { showMenu(it, userInfo) }
+        binding.channelLive.setOnClickListener { openLiveStream(userInfo) }
+        loadChannelPage(userInfo)
 
         if (userInfo is ChannelInfo) {
-            showChannel(userInfo, streamerFollowers)
+            showChannel(userInfo)
             return
         }
 
@@ -113,53 +97,168 @@ class ChannelFragment :
             if (this.view !== view) return@background
 
             if (channelInfo != null) arguments?.putParcelable(key, channelInfo)
-            showChannel(
-                channelInfo ?: ChannelInfo(userInfo, null, -1, null, null, null),
-                streamerFollowers
-            )
+            showChannel(channelInfo ?: ChannelInfo(userInfo, null, -1, null, null, null))
         })
     }
 
-    private fun showChannel(channelInfo: ChannelInfo, followersView: TextView) {
+    private fun showChannel(channelInfo: ChannelInfo) {
         info = channelInfo
+        val currentView = view
+
+        showDescription(info.streamDescription)
         info.getFollowers({ followers: Int? ->
-            Utils.setNumber(followersView, followers!!.toLong())
-        }, 0)
+            if (view === currentView && followers != null && followers >= 0) {
+                showFollowers(followers)
+            }
+        }, -1)
         setUpTabs()
-        initStreamerImageAndColors()
+        loadStreamerImage()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        inflater.inflate(R.menu.menu_streamer_info, menu)
+    /**
+     * Fills in the banner, the badges and the social links. The page works without them.
+     */
+    private fun loadChannelPage(userInfo: UserInfo) {
+        val currentView = view
+        Execute.background(GetChannelPageTask(userInfo.userId)) { page: ChannelPage? ->
+            if (page == null || view !== currentView) return@background
+
+            if (page.bannerUrl != null) {
+                Glide.with(this).load(page.bannerUrl).into(binding.channelBanner)
+            }
+            // Channels from the search results come without a description
+            if (!binding.channelDescription.isVisible) showDescription(page.description)
+            binding.channelVerified.isVisible = page.isVerified
+            binding.channelLive.isVisible = page.isLive
+            showSocialLinks(page.socialLinks)
+        }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        popBackStack()
-        return super.onOptionsItemSelected(item)
+    private fun openLiveStream(userInfo: UserInfo) {
+        val currentView = view
+        val liveButton = binding.channelLive
+        liveButton.isEnabled = false // Tapping it again would open the stream twice
+
+        Execute.background({
+            try {
+                Result.success(
+                    TwireApplication.helix.getStreams(
+                        null,
+                        null,
+                        null,
+                        1,
+                        null,
+                        null,
+                        listOf(userInfo.userId),
+                        null
+                    ).execute().streams.firstOrNull()?.let(::StreamInfo)
+                )
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to load the live stream")
+                Result.failure(e)
+            }
+        }, { result: Result<StreamInfo?> ->
+            // The user went to another page in the meantime
+            if (view !== currentView) return@background
+
+            liveButton.isEnabled = true
+            val stream = result.getOrNull()
+            if (stream != null) {
+                navigate(
+                    LiveStreamFragment::class.java,
+                    createLiveStreamIntent(stream, requireContext()).extras
+                )
+                return@background
+            }
+
+            if (result.isSuccess) liveButton.isVisible = false
+            val message =
+                if (result.isSuccess) R.string.channel_live_ended else R.string.channel_live_failed
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+        })
+    }
+
+    private fun showDescription(description: String?) {
+        // Channels saved by older versions can have the text "null" as their description
+        val hasDescription = !description.isNullOrBlank() && description != "null"
+        binding.channelDescription.isVisible = hasDescription
+        if (hasDescription) binding.channelDescription.text = description
+    }
+
+    private fun showFollowers(followers: Int) {
+        val number = Utils.compactNumber(followers)
+        val text = SpannableString(getString(R.string.channel_followers, number))
+        val start = text.indexOf(number)
+        if (start >= 0) {
+            text.setSpan(
+                StyleSpan(Typeface.BOLD),
+                start,
+                start + number.length,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+        }
+        binding.txtFollowers.text = text
+    }
+
+    private fun showSocialLinks(links: List<SocialLink>) {
+        binding.channelSocialsScroll.isVisible = links.isNotEmpty()
+        binding.channelSocials.removeAllViews()
+
+        for (link in links) {
+            val linkView =
+                ViewSocialLinkBinding.inflate(layoutInflater, binding.channelSocials, true).root
+            val icon = when (link.name.lowercase(Locale.ROOT)) {
+                "twitter", "x" -> R.drawable.ic_social_x
+                "youtube" -> R.drawable.ic_social_youtube
+                "tiktok" -> R.drawable.ic_social_tiktok
+                "instagram" -> R.drawable.ic_social_instagram
+                else -> R.drawable.ic_link
+            }
+            linkView.text = link.title
+            linkView.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0)
+            linkView.setOnClickListener { openUrl(link.url) }
+        }
+    }
+
+    private fun showMenu(anchor: View, userInfo: UserInfo) {
+        val theme = if (isDarkTheme) {
+            androidx.appcompat.R.style.ThemeOverlay_AppCompat_Dark
+        } else {
+            androidx.appcompat.R.style.ThemeOverlay_AppCompat_Light
+        }
+
+        PopupMenu(ContextThemeWrapper(requireContext(), theme), anchor).apply {
+            inflate(R.menu.menu_streamer_info)
+            setOnMenuItemClickListener {
+                val sharingIntent = Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, "https://twitch.tv/${userInfo.login}")
+                startActivity(Intent.createChooser(sharingIntent, getString(R.string.menu_share)))
+                true
+            }
+            show()
+        }
     }
 
     private fun setUpTabs() {
-        mViewPager2.setAdapter(ChannelStateAdapter(this))
+        binding.streamerInfoViewPager2.setAdapter(ChannelStateAdapter(this))
 
         val tabTitles = intArrayOf(
-            R.string.streamerInfo_desc_tab,
             R.string.streamerInfo_broadcasts_tab,
             R.string.streamerInfo_highlights_tab,
             R.string.streamerInfo_clips_tab,
             R.string.streamerInfo_chat_tab
         )
         TabLayoutMediator(
-            mTabLayout,
-            mViewPager2
-        ) { tab: TabLayout.Tab?, position: Int -> tab!!.setText(tabTitles[position]) }.attach()
+            binding.streamerInfoTabLayout,
+            binding.streamerInfoViewPager2
+        ) { tab: TabLayout.Tab, position: Int -> tab.setText(tabTitles[position]) }.attach()
 
-        mTabLayout.addOnTabSelectedListener(object : OnTabSelectedListener {
+        val appBar = binding.appbar
+        binding.streamerInfoTabLayout.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
-                mAppBar.setExpanded(
-                    tab.text != null &&
-                            tab.text == getString(R.string.streamerInfo_desc_tab), true
-                )
-                mViewPager2.setCurrentItem(tab.position, true)
+                // The chat's input is at the bottom, which the header would push off the screen
+                if (tab.position == CHAT_TAB) appBar.setExpanded(false, true)
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab?) {
@@ -170,158 +269,11 @@ class ChannelFragment :
         })
     }
 
-    private fun initStreamerImageAndColors() {
-        var mTarget =
-            this.lightThemeTarget
-        if (isDarkTheme) {
-            mTarget = this.nightThemeTarget
-        }
-
-        Glide.with(this@ChannelFragment)
-            .asBitmap()
+    private fun loadStreamerImage() {
+        Glide.with(this)
             .load(info.logoURL?.toString())
-            .into<Target<Bitmap?>?>(mTarget)
+            .into(binding.profileImageView)
     }
-
-    private val nightThemeTarget: Target<Bitmap?>
-        get() = object : CustomTarget<Bitmap?>() {
-            override fun onResourceReady(
-                bitmap: Bitmap,
-                transition: Transition<in Bitmap?>?
-            ) {
-                if (!isAdded) return
-                val drawable = bitmap.toDrawable(resources)
-                streamerImage.setImageDrawable(drawable)
-
-                streamerImage.doOnPreDraw {
-                    startPostponedEnterTransition()
-                }
-            }
-
-            override fun onLoadCleared(placeholder: Drawable?) {
-            }
-
-            override fun onLoadFailed(errorDrawable: Drawable?) {
-                if (!isAdded) return
-                streamerImage.doOnPreDraw {
-                    startPostponedEnterTransition()
-                }
-            }
-        }
-
-    private val lightThemeTarget: Target<Bitmap?>
-        get() = object : CustomTarget<Bitmap?>() {
-            override fun onResourceReady(
-                bitmap: Bitmap,
-                transition: Transition<in Bitmap?>?
-            ) {
-                if (!isAdded) return
-                val drawable = bitmap.toDrawable(resources)
-                streamerImage.setImageDrawable(drawable)
-
-                val palette = Palette.from(bitmap).generate()
-                val defaultColor = Service.getColorAttribute(
-                    androidx.appcompat.R.attr.colorPrimary,
-                    R.color.primary,
-                    requireContext()
-                )
-                val defaultDarkColor = Service.getColorAttribute(
-                    androidx.appcompat.R.attr.colorPrimaryDark,
-                    R.color.primaryDark,
-                    requireContext()
-                )
-
-                val vibrant = palette.getVibrantColor(defaultColor)
-                val vibrantDark = palette.getDarkVibrantColor(defaultColor)
-                val vibrantLight = palette.getLightVibrantColor(defaultColor)
-
-                val muted = palette.getMutedColor(defaultColor)
-                val mutedDark = palette.getDarkMutedColor(defaultColor)
-
-                val swatch = if (vibrant != defaultColor) {
-                    palette.vibrantSwatch
-                } else if (vibrantDark != defaultColor) {
-                    palette.darkVibrantSwatch
-                } else if (vibrantLight != defaultColor) {
-                    palette.lightVibrantSwatch
-                } else if (muted != defaultColor) {
-                    palette.mutedSwatch
-                } else if (mutedDark != defaultColor) {
-                    palette.darkMutedSwatch
-                } else {
-                    palette.lightMutedSwatch
-                }
-
-                if (swatch != null) {
-                    val swatchValues = swatch.getHsl()
-                    val newSwatch =
-                        floatArrayOf(swatchValues[0], 0.85f, 0.85f)
-                    val newSwatchComposite = floatArrayOf(
-                        (swatchValues[0] + 180) % 360,
-                        newSwatch[1],
-                        newSwatch[2]
-                    )
-                    val newSwatchDark =
-                        floatArrayOf(newSwatch[0], newSwatch[1], 0.6f)
-
-                    val newColorDark = Color.HSVToColor(newSwatchDark)
-                    val newColor = Color.HSVToColor(newSwatch)
-                    val compositeNewColor =
-                        Color.HSVToColor(newSwatchComposite)
-
-                    val primaryColor =
-                        Service.getBackgroundColorFromView(
-                            toolbar,
-                            defaultColor
-                        )
-                    val primaryColorDark =
-                        Service.getBackgroundColorFromView(
-                            mTabLayout,
-                            defaultDarkColor
-                        )
-
-                    Service.animateBackgroundColorChange(
-                        toolbar,
-                        newColor,
-                        primaryColor,
-                        colorFadeDuration
-                    )
-                    Service.animateBackgroundColorChange(
-                        additionalToolbar,
-                        newColor,
-                        primaryColor,
-                        colorFadeDuration
-                    )
-                    Service.animateBackgroundColorChange(
-                        mTabLayout,
-                        newColorDark,
-                        primaryColorDark,
-                        colorFadeDuration
-                    )
-                    Service.animateBackgroundColorChange(
-                        mAppBar,
-                        newColorDark,
-                        Service.getBackgroundColorFromView(mAppBar, defaultDarkColor),
-                        colorFadeDuration
-                    )
-                    mTabLayout.setSelectedTabIndicatorColor(compositeNewColor)
-
-                    val window = requireActivity().window
-                    window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-                    window.statusBarColor = newColorDark
-                }
-
-                startPostponedEnterTransition()
-            }
-
-            override fun onLoadCleared(placeholder: Drawable?) {
-            }
-
-            override fun onLoadFailed(errorDrawable: Drawable?) {
-                if (!isAdded) return
-                startPostponedEnterTransition()
-            }
-        }
 
     abstract class ChannelFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGroup?, Boolean) -> T) :
         BindingFragment<T>(inflate) {
@@ -337,56 +289,6 @@ class ChannelFragment :
             mErrorEmote!!.visibility = View.VISIBLE
             mErrorText!!.visibility = View.VISIBLE
             mErrorEmote!!.text = Service.errorEmote
-        }
-    }
-
-    class InfoFragment :
-        ChannelFragment<FragmentChannelDescriptionBinding>(FragmentChannelDescriptionBinding::inflate) {
-        private var info: ChannelInfo? = null
-
-        private lateinit var mPanelsRecyclerView: RecyclerView
-
-        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-            super.onViewCreated(view, savedInstanceState)
-            if (arguments != null) {
-                info = requireArguments().getParcelable(FRAGMENT_STREAMER_INFO_ARG)
-            }
-
-            mPanelsRecyclerView = binding.panelRecyclerview
-            val mDescription = binding.description
-            findErrorView(view)
-
-            if (info != null && info!!.streamDescription != null && (info!!.streamDescription != "null") && !info!!.streamDescription!!.isEmpty()) {
-                mDescription.text = info!!.streamDescription
-            } else {
-                showError()
-            }
-
-            setupPanels()
-        }
-
-        private fun setupPanels() {
-            val mPanelsAdapter = PanelAdapter(requireActivity())
-            val llm = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-            mPanelsRecyclerView.setAdapter(mPanelsAdapter)
-            mPanelsRecyclerView.setLayoutManager(llm)
-
-            val mTask = GetPanelsTask(info!!.login)
-            Execute.background(
-                mTask
-            ) { panels: MutableList<Panel> ->
-                mPanelsAdapter.addPanels(panels)
-            }
-        }
-
-        companion object {
-            fun newInstance(info: ChannelInfo?): InfoFragment {
-                val fragment = InfoFragment()
-                val args = Bundle()
-                args.putParcelable(FRAGMENT_STREAMER_INFO_ARG, info)
-                fragment.setArguments(args)
-                return fragment
-            }
         }
     }
 
@@ -429,6 +331,7 @@ class ChannelFragment :
 
             mRecyclerView.setBehaviour(VODAutoSpanBehaviour())
             mAdapter = VODAdapter(mRecyclerView, this)
+            cursor = "" // The list is empty again after coming back from a video
             mAdapter.setShowName(false)
             progressView.start()
 
@@ -478,6 +381,7 @@ class ChannelFragment :
         override val visualElements: MutableList<VideoOnDemand>
             get() {
                 val result: MutableList<VideoOnDemand> = ArrayList()
+                val page = cursor ?: return result // The last page was already loaded
 
                 val response = TwireApplication.helix.getVideos(
                     null,
@@ -489,11 +393,12 @@ class ChannelFragment :
                     null,
                     if (broadcasts) Video.Type.ARCHIVE else Video.Type.HIGHLIGHT,
                     null,
-                    cursor,
+                    page,
                     null
                 ).execute()
+                val games = getVideoGames(response.videos.map { it.id })
                 for (video in response.videos) {
-                    val vod = VideoOnDemand(video)
+                    val vod = VideoOnDemand(video, games[video.id].orEmpty())
                     vod.channelInfo = channelInfo
                     vod.isBroadcast = broadcasts
                     result.add(vod)
@@ -556,6 +461,7 @@ class ChannelFragment :
 
             mRecyclerView.setBehaviour(VODAutoSpanBehaviour())
             mAdapter = ClipAdapter(mRecyclerView, this)
+            cursor = "" // The list is empty again after coming back from a clip
             mAdapter.setShowName(false)
             progressView.start()
 
@@ -604,12 +510,13 @@ class ChannelFragment :
 
         override val visualElements: MutableList<Clip>
             get() {
+                val page = cursor ?: return ArrayList() // The last page was already loaded
                 val response = TwireApplication.helix.getClips(
                     null,
                     channelInfo!!.userId,
                     null,
                     null,
-                    cursor,
+                    page,
                     null,
                     limit,
                     null,
@@ -634,20 +541,19 @@ class ChannelFragment :
 
     private inner class ChannelStateAdapter(fragment: Fragment) : FragmentStateAdapter(fragment) {
         override fun createFragment(position: Int): Fragment = when (position) {
-            0 -> InfoFragment.newInstance(info)
-            1 -> VodFragment.newInstance(true, info)
-            2 -> VodFragment.newInstance(false, info)
-            3 -> ClipFragment.newInstance(info)
+            0 -> VodFragment.newInstance(true, info)
+            1 -> VodFragment.newInstance(false, info)
+            2 -> ClipFragment.newInstance(info)
             else -> getInstance(Bundle().apply {
                 putParcelable(getString(R.string.stream_fragment_streamerInfo), info)
             })
         }
 
-        override fun getItemCount(): Int = 5
+        override fun getItemCount(): Int = CHAT_TAB + 1
     }
 
     companion object {
-        private const val FRAGMENT_STREAMER_INFO_ARG = "streamerInfoArg"
+        private const val CHAT_TAB = 3
         private const val FRAGMENT_VODS_BROAD_CASTS_ONLY_ARG = "vodsBroadcastsOnlyArg"
         private const val FRAGMENT_VODS_STREAMER_INFO_ARG = "streamerNameArg"
     }

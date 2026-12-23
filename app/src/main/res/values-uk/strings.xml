@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="gen_reset_tips">Скинути повчаючі підказки</string>
     <string name="gen_dialog_login_or_out_content">Чи бажаєте ви зайти в нову обліковку, чи вийти з %s\?</string>
-    <string name="confirm_text_line_two">Нам треба знайти усі ваші підписки на Twitch.</string>
     <string name="chat_status_reconnecting">Повторне з\'єднання…</string>
     <string name="router_channel_error">Не вдалося відкрити канал.</string>
     <string name="router_nonexistent_user">Цей користувач не існує.</string>
@@ -14,15 +12,12 @@
     <string name="chat_message_option_block">Заблокувати</string>
     <string name="chat_message_option_duplicate">Повторне повідомлення</string>
     <string name="chat_message_option_mention">Згадати</string>
-    <string name="tip_navigate">Натисніть щоб продовжити</string>
     <string name="true_night_theme_name">Насправді нічна</string>
     <string name="night_theme_name">Нічна</string>
     <string name="black_theme_name">Чорна</string>
     <string name="purple_theme_name">Фіолетова</string>
     <string name="blue_theme_name">Блакитна</string>
     <string name="theme_dialog_title">Теми</string>
-    <string name="navigation_drawer_not_logged_in">Ви не увійшли</string>
-    <string name="navigation_drawer_logged_in_textview">Ви увійшли як %s</string>
     <string name="navigation_drawer_settings_title">Налаштування</string>
     <string name="navigation_drawer_search_title">Пошук</string>
     <string name="navigation_drawer_top_games_title">Найпопулярніші ігри</string>
@@ -34,12 +29,9 @@
     <string name="streams_tab">ТРАНСЛЯЦІЇ</string>
     <string name="search_hint">Пошук</string>
     <string name="appearance_game_header">Ігри</string>
-    <string name="appearance_streamer_header">Стрімери</string>
     <string name="appearance_stream_header">Трансляції</string>
-    <string name="appearance_streamer_size_title">Розмір стрімера</string>
     <string name="appearance_game_size_title">Розмір гри</string>
     <string name="appearance_streams_size_title">Розмір трансляції</string>
-    <string name="appearance_streamer_style_title">Стиль стрімера</string>
     <string name="appearance_game_style_title">Стиль гри</string>
     <string name="appearance_streams_style_title">Стиль трансляції</string>
     <string name="appearance_theme_color_title">Тема</string>
@@ -56,9 +48,7 @@
     <string name="chat_message_size">Розмір повідомлень</string>
     <string name="chat_emote_size">Розмір образків</string>
     <string name="gen_language_filter">Цідити популярні трансляції за мовою</string>
-    <string name="gen_tips_have_been_reset">Повчаючі підказки скинуто</string>
     <string name="gen_start_page">Початкова сторінка</string>
-    <string name="gen_twitch_name">Нікнейм у Twitch</string>
     <string name="gen_dialog_login_or_out_logout_action">ВИЙТИ</string>
     <string name="gen_dialog_login_or_out_login_action">ЗАЙТИ</string>
     <string name="gen_not_logged_in">Натисніть для того щоб увійти</string>
@@ -68,22 +58,10 @@
     <string name="settings_appearance_name">Вигляд</string>
     <string name="settings_stream_player_summary">Кількість глядачів, поведінка програвача</string>
     <string name="settings_stream_player_name">Програвач</string>
-    <string name="settings_general_name_summary">Початкова сторінка Twitch обліківки</string>
     <string name="settings_general_name">Загальні</string>
-    <string name="confirm_text_line_one">Тримайтесь!</string>
-    <string name="skip_text">ПРОПУСТИТИ</string>
-    <string name="login_invalid_token_text_line_two">треба буде зайти знову</string>
-    <string name="login_invalid_token_text_line_one">Нажаль вам</string>
-    <string name="login_on_success_message">Привіт, %s</string>
     <string name="login_user_no_internet_action">СПРОБУВАТИ ЗНОВУ</string>
     <string name="login_user_no_internet">Вам потрібно буде інтернет з\'єднання щоб налаштувати Tavio.</string>
-    <string name="login_user_cancel_action">ЗРОЗУМІВ(-ЛА)</string>
     <string name="login_user_cancel">Вам потрібно залогінитися щоб користуватися Tavio-ом…</string>
-    <string name="login_text_line_two">Спочатку, зайдемо в Twitch.</string>
-    <string name="login_text_line_one">Давайте налаштуємося!</string>
-    <string name="welcome_text_line_one">Вітаємо у</string>
-    <string name="welcome_text_line_two">Tavio</string>
-    <string name="title_activity_welcome">Налаштування Tavio</string>
     <string name="my_streams_cell_current_viewers">%,d глядачів</string>
     <string name="my_streams_preview_image">Попередній перегляд прямого етеру</string>
     <string name="chat_status_connection_failed">З\'єднання втрачено</string>
@@ -146,8 +124,6 @@
     <string name="content_desc_twitchLogo_imageView">Зображення логотипу Twitch стрімера</string>
     <string name="content_desc_twitchProfileBanner_imageView">Вказаний користувачем банер профілю</string>
     <string name="subscription_card_displayName">Ім\'я</string>
-    <string name="drawer_close">Закрити</string>
-    <string name="drawer_open">Відкрити</string>
     <string name="settings_activity_title">Налаштування</string>
     <string name="action_settings">Налаштування</string>
     <string name="hours_short">г</string>

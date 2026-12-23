@@ -62,6 +62,33 @@ class IrcMessageReaderTest {
     }
 
     @Test
+    fun `a reply is shown with the message it answers`() {
+        val tags = "color=;display-name=kram;reply-parent-msg-id=xyz;reply-parent-user-login=ebrin123;" +
+                "reply-parent-display-name=Ebrin123;reply-parent-msg-body=buddy\\su'd\\sbe\\ssurprised\\:\\sreally"
+        val line = IrcMessageReader.read(message("kram", "@Ebrin123 Kappa hi", tags))!!
+
+        assertEquals("Ebrin123", line.reply!!.name)
+        assertEquals("buddy u'd be surprised; really", line.reply!!.message)
+        assertEquals("Kappa hi", line.text)
+
+        // Twitch counts from the start of the original text
+        val emotes = IrcMessageReader.findTwitchEmotes("25:10-14", line.text, line.replyMention)
+        assertEquals(setOf(0), emotes.keys)
+        assertEquals("Kappa", emotes[0]!!.keyword)
+    }
+
+    @Test
+    fun `a mention stays when the message is not a reply or has nothing else`() {
+        val normal = IrcMessageReader.read(message("kram", "@Ebrin123 hi"))!!
+        assertEquals("@Ebrin123 hi", normal.text)
+        assertNull(normal.reply)
+
+        val tags = "color=;display-name=kram;reply-parent-msg-id=xyz;reply-parent-user-login=ebrin123;" +
+                "reply-parent-display-name=Ebrin123;reply-parent-msg-body=hi"
+        assertEquals("@Ebrin123 ", IrcMessageReader.read(message("kram", "@Ebrin123 ", tags))!!.text)
+    }
+
+    @Test
     fun `subscriptions raids and announcements are shown`() {
         val sub = IrcMessageReader.read(
             notice("login=someone;display-name=SomeOne;color=;msg-id=resub;system-msg=SomeOne\\shas\\ssubscribed\\sfor\\s5\\smonths!", "love it")
