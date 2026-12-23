@@ -24,7 +24,6 @@ jobs:
           chmod +x gradlew .github/check.sh; mkdir -p /tmp/apk
           b(){ ./gradlew assembleDebug || (sleep 60; ./gradlew assembleDebug); }
           b && cp app/build/outputs/apk/debug/*.apk /tmp/apk/after.apk
-          git checkout HEAD~1 -- app && b && cp app/build/outputs/apk/debug/*.apk /tmp/apk/before.apk; git checkout HEAD -- app
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           target: google_apis
