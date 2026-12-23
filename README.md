@@ -21,7 +21,7 @@ Tavio is a Twitch stream player and browser for Android phones and tablets. Watc
 - Mini player inside the app, and picture-in-picture outside it
 - Audio-only mode, background playback and a sleep timer
 - Playback speed and silence skipping
-- Ad blocking for live streams through a stream proxy, which you turn on in the player settings
+- Ad block for live streams: looks for a copy without ads, and hides the ad if there is none. You can also use a stream proxy, or turn it off.
 
 **Chat**
 - 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes
@@ -49,7 +49,7 @@ New versions install over older ones. You need Android 5.0 or newer and a Twitch
 
 **Is Tavio free?** Yes. It is free and open source, and has no ads of its own.
 
-**Does it block Twitch ads?** It can, for live streams, through a stream proxy. This is off until you choose a proxy in the player settings.
+**Does it block Twitch ads?** In live streams, Tavio looks for a copy of the stream without ads (the "vaft" method). If Twitch has none at that moment, it hides and mutes the ad and shows how long it takes, so you may still have to wait. You can change this in the player settings.
 
 **Does it support 7TV, BTTV and FFZ emotes?** Yes, all three, in live chat and in chat replay.
 
@@ -78,6 +78,8 @@ The APK is saved in `app/build/outputs/apk/debug`.
 ## Credits
 
 Tavio is a modified version of [Twire](https://github.com/twireapp/Twire), with a new name, logo and design. Twire is itself a fork of [Pocket Plays for Twitch](https://github.com/SebastianRask/Pocket-Plays-for-Twitch).
+
+The ad block works like the vaft script of [TwitchAdSolutions](https://github.com/pixeltris/TwitchAdSolutions).
 
 Tavio is not affiliated with Twitch or with the Twire developers. Please don't report problems with Tavio to them.
 

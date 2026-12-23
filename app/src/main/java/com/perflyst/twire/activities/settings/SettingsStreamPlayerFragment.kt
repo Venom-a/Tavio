@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import com.afollestad.materialdialogs.MaterialDialog
+import androidx.core.view.isVisible
+import com.perflyst.twire.adblock.AdBlock
 import com.perflyst.twire.R
 import com.perflyst.twire.databinding.ActivitySettingsStreamPlayerBinding
 import com.perflyst.twire.fragments.BindingFragment
@@ -12,6 +14,7 @@ import com.perflyst.twire.misc.setupToolbar
 import com.perflyst.twire.service.DialogService
 import com.perflyst.twire.service.Settings.streamPlayerAutoContinuePlaybackOnReturn
 import com.perflyst.twire.service.Settings.streamPlayerLockedPlayback
+import com.perflyst.twire.service.Settings.streamPlayerAdBlock
 import com.perflyst.twire.service.Settings.streamPlayerProxy
 import com.perflyst.twire.service.Settings.streamPlayerRuntime
 import com.perflyst.twire.service.Settings.streamPlayerShowNavigationBar
@@ -44,6 +47,7 @@ class SettingsStreamPlayerFragment :
             this.onClickPlayerType(
             )
         }
+        binding.playerAdBlockButton.setOnClickListener { onClickAdBlock() }
         binding.playerProxyButton.setOnClickListener { view: View? ->
             this.onClickPlayerProxy(
             )
@@ -58,6 +62,14 @@ class SettingsStreamPlayerFragment :
     private fun updateSummaries() {
         val types = resources.getStringArray(R.array.PlayerType)
         binding.playerTypeSummary.text = types[streamPlayerType]
+        binding.playerAdBlockSummary.setText(
+            when (streamPlayerAdBlock) {
+                AdBlock.VAFT -> R.string.ad_block_vaft_summary
+                AdBlock.PROXY -> R.string.ad_block_proxy_summary
+                AdBlock.OFF -> R.string.ad_block_off_summary
+            }
+        )
+        binding.playerProxyButton.isVisible = streamPlayerAdBlock == AdBlock.PROXY
         binding.playerProxySummary.text = convertProxyOption(streamPlayerProxy)
         binding.playerShowViewercountTitle.isChecked = streamPlayerShowViewerCount
         binding.playerShowRuntime.isChecked = streamPlayerRuntime
@@ -106,9 +118,34 @@ class SettingsStreamPlayerFragment :
         dialog.show()
     }
 
+    private fun onClickAdBlock() {
+        DialogService.getBaseThemedDialog(requireActivity())
+            .title(R.string.ad_block)
+            .items(
+                AdBlock.entries.map {
+                    getString(
+                        when (it) {
+                            AdBlock.VAFT -> R.string.ad_block_vaft
+                            AdBlock.PROXY -> R.string.player_proxy
+                            AdBlock.OFF -> R.string.ad_block_off
+                        }
+                    )
+                }
+            )
+            .itemsCallbackSingleChoice(streamPlayerAdBlock.ordinal) { _, _, which, _ ->
+                streamPlayerAdBlock = AdBlock.entries[which]
+                if (streamPlayerAdBlock == AdBlock.PROXY && streamPlayerProxy.isEmpty()) {
+                    streamPlayerProxy = resources.getStringArray(R.array.PlayerProxies).first()
+                }
+                updateSummaries()
+                true
+            }
+            .show()
+    }
+
     private fun convertProxyOption(option: String): String {
         return if (option == "custom") getString(R.string.player_proxy_custom)
-        else option.ifEmpty { getString(R.string.disabled) }
+        else option
     }
 
     fun onClickPlayerProxy() {

@@ -6,7 +6,6 @@
     <string name="cancel">ANNULER</string>
     <string name="resume">RELANCER</string>
     <string name="enabled">Activé</string>
-    <string name="disabled">Désactivé</string>
     <string name="minutes_short">min</string>
     <string name="hours_short">h</string>
     <string name="action_settings">Paramètres</string>

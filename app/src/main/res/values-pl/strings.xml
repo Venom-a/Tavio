@@ -128,7 +128,6 @@
     <string name="action_settings">Ustawienia</string>
     <string name="hours_short">h</string>
     <string name="minutes_short">m</string>
-    <string name="disabled">Wyłączone</string>
     <string name="enabled">Włączone</string>
     <string name="resume">WZNÓW</string>
     <string name="cancel">ANULUJ</string>

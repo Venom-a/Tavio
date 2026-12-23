@@ -25,6 +25,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import com.google.common.util.concurrent.ListenableFuture
 import com.perflyst.twire.R
+import com.perflyst.twire.adblock.AdBlocker
 import com.perflyst.twire.databinding.ViewMiniPlayerBinding
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.model.Quality
@@ -36,6 +37,7 @@ import kotlin.math.abs
 /**
  * A video that was started on its own page, with everything needed to continue it somewhere else
  */
+@OptIn(UnstableApi::class)
 class PlayingVideo(
     /** The same for two pages that show the same video or stream */
     val key: String,
@@ -48,7 +50,7 @@ class PlayingVideo(
 ) {
     fun stop() {
         // The player is shared, so the next video must not start muted
-        player.volume = 1f
+        AdBlocker.setVolume(player, 1f)
         player.clearMediaItems()
         MediaController.releaseFuture(playerFuture)
     }
@@ -88,6 +90,7 @@ class MiniPlayer(
         binding.miniPlayerClose.setOnClickListener { close() }
         binding.miniPlayerPlayPause.setOnClickListener { togglePlayback() }
         setupDragging()
+        AdBlocker.coverAds(binding.miniPlayerVideo, activity)
         // The small window of the system grows out of this one, so it has to know where it is
         binding.root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updatePipParams() }
 

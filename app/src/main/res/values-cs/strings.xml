@@ -24,7 +24,6 @@
     <string name="subscription_card_displayName">Jméno</string>
     <string name="settings_activity_title">Nastavení</string>
     <string name="action_settings">Nastavení</string>
-    <string name="disabled">Vypnuto</string>
     <string name="enabled">Zapnuto</string>
     <string name="content_desc_twitchProfileBanner_imageView">Uživatelem zadaný banner profilu</string>
     <string name="router_channel_error">Načtení kanálu se nezdařilo.</string>

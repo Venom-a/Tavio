@@ -128,7 +128,6 @@
     <string name="minutes_short">分钟</string>
     <string name="settings_activity_title">设置</string>
     <string name="action_settings">设置</string>
-    <string name="disabled">禁用</string>
     <string name="enabled">启用</string>
     <string name="cancel">取消</string>
     <string name="stop">停止</string>

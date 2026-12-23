@@ -17,9 +17,13 @@ class GetStreamURL(
     private val playerType: String?,
     private val proxy: String,
     private val isClip: Boolean
-) : Callable<MutableMap<String, Quality>?> {
+) : Callable<MutableMap<String, Quality>> {
     private val channelOrVod: String
     private val isLive: Boolean = vod == null
+
+    /** What Twitch answered with the last time, which should be the list of qualities */
+    var overview: String? = null
+        private set
 
     init {
         this.channelOrVod = if (isLive) channel else vod!!
@@ -73,7 +77,7 @@ class GetStreamURL(
             e.printStackTrace()
         }
 
-        var streamUrl =
+        val streamUrl =
             ("https://usher.ttvnw.net/${if (isLive) "api/channel/hls" else "vod"}/$channelOrVod.m3u8") +
                     "?player=twitchweb&" +
                     "&token=${safeEncode(token)}" +
@@ -87,7 +91,11 @@ class GetStreamURL(
         if (isLive && !proxy.isEmpty()) {
             val parameters =
                 "$channelOrVod.m3u8?allow_source=true&allow_audio_only=true&fast_bread=true"
-            streamUrl = "$proxy/playlist/${safeEncode(parameters)}"
+            val qualities = parseM3U8("$proxy/playlist/${safeEncode(parameters)}")
+            if (overview?.startsWith("#EXTM3U") == true) return qualities
+
+            // A stream with ads is better than none
+            Timber.w("The proxy doesn't work, so the stream comes from Twitch")
         }
 
         Timber.d("HSL Playlist URL: %s", streamUrl)
@@ -104,6 +112,7 @@ class GetStreamURL(
         var result: String? = ""
         val response = Service.makeRequest(request)
         if (response != null) result = response.body
+        overview = result
 
         val resultList = LinkedHashMap<String, Quality>()
         if (result == null) return resultList

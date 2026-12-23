@@ -6,7 +6,6 @@
     <string name="stop">LEÁLLÍTÁS</string>
     <string name="resume">FOLYTATÁS</string>
     <string name="enabled">Engedélyezve</string>
-    <string name="disabled">Letiltva</string>
     <string name="minutes_short">p</string>
     <string name="hours_short">ó</string>
     <string name="settings_activity_title">Beállítások</string>

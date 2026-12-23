@@ -128,7 +128,6 @@
     <string name="action_settings">Налаштування</string>
     <string name="hours_short">г</string>
     <string name="minutes_short">хв</string>
-    <string name="disabled">Вимкнено</string>
     <string name="enabled">Увімкнено</string>
     <string name="resume">ПОНОВИТИ</string>
     <string name="cancel">СКАСУВАТИ</string>

@@ -8,6 +8,7 @@ import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.perflyst.twire.adblock.AdBlock
 import com.perflyst.twire.R
 import com.perflyst.twire.TwireApplication
 import com.perflyst.twire.misc.SecretKeys
@@ -48,6 +49,7 @@ object Settings {
     private const val STREAM_PLAYER_LOCKED_PLAYBACK = "streamPlayerLockedPlayback"
     private const val STREAM_PLAYER_TYPE = "streamPlayerType"
     private const val STREAM_PLAYER_PROXY = "streamPlayerProxy"
+    private const val STREAM_PLAYER_AD_BLOCK = "streamPlayerAdBlock"
     private const val APPEARANCE_STREAM_STYLE = "appStreamStyle"
     private const val APPEARANCE_GAME_STYLE = "appGameStyle"
     private const val APPEARANCE_STREAM_SIZE = "appStreamSize"
@@ -469,6 +471,12 @@ object Settings {
      */
     @JvmStatic
     var streamPlayerProxy by Pref(STREAM_PLAYER_PROXY, "")
+
+    /**
+     * Stream Player - What to do about ads
+     */
+    @JvmStatic
+    var streamPlayerAdBlock by Pref(STREAM_PLAYER_AD_BLOCK, AdBlock.VAFT)
 
     /**
      * Stream Player - Proxy

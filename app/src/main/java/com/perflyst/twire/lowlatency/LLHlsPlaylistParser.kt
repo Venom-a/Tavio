@@ -1214,6 +1214,11 @@ class LLHlsPlaylistParser
                 trailingParts.add(preloadPart)
             }
 
+            // Twitch lets live streams with an ad start at the ad, also long after it is over
+            if (playlistType == HlsMediaPlaylist.PLAYLIST_TYPE_UNKNOWN && !hasEndTag) {
+                startOffsetUs = C.TIME_UNSET
+            }
+
             return HlsMediaPlaylist(
                 playlistType,
                 baseUri,

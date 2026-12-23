@@ -37,7 +37,6 @@
     <string name="settings_activity_title">Ayarlar</string>
     <string name="action_settings">Ayarlar</string>
     <string name="hours_short">s</string>
-    <string name="disabled">Devre dışı</string>
     <string name="enabled">Etkin</string>
     <string name="resume">SÜRDÜR</string>
     <string name="cancel">İPTAL ET</string>

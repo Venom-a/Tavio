@@ -126,7 +126,6 @@
     <string name="action_settings">Настройки</string>
     <string name="hours_short">ч</string>
     <string name="minutes_short">м</string>
-    <string name="disabled">Отключено</string>
     <string name="enabled">Включено</string>
     <string name="resume">ВОЗОБНОВИТЬ</string>
     <string name="cancel">ОТМЕНА</string>

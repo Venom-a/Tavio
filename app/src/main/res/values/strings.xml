@@ -6,7 +6,6 @@
     <string name="cancel">CANCEL</string>
     <string name="resume">RESUME</string>
     <string name="enabled">Enabled</string>
-    <string name="disabled">Disabled</string>
     <string name="retry">Retry</string>
     <string name="minutes_short">m</string>
     <string name="hours_short">h</string>
@@ -263,6 +262,14 @@
     <string name="player_auto_player">Continue playback when returning</string>
     <string name="player_show_runtime">Show the stream runtime</string>
     <string name="player_type">Stream player type</string>
+    <string name="ad_block">Ad block</string>
+    <string name="ad_block_vaft">vaft (recommended)</string>
+    <string name="ad_block_vaft_summary">vaft: looks for a copy of the stream without ads, and hides the ad until there is one</string>
+    <string name="ad_block_proxy_summary">Stream proxy: opens live streams through a server in another country, which can see what you watch</string>
+    <string name="ad_block_off">Off</string>
+    <string name="ad_block_off_summary">Off: ads play as usual</string>
+    <string name="ad_hidden">Ad hidden\nThe stream is back soon</string>
+    <string name="ad_hidden_seconds">Ad hidden\nThe stream is back in about %d s</string>
     <string name="player_proxy">Stream proxy</string>
     <string name="player_proxy_custom">Custom proxy</string>
 

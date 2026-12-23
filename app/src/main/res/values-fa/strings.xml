@@ -5,7 +5,6 @@
     <string name="action_settings">تنظیمات</string>
     <string name="hours_short">س</string>
     <string name="minutes_short">د</string>
-    <string name="disabled">غیرفعال شده</string>
     <string name="enabled">فعال شده</string>
     <string name="resume">از سرگیری</string>
     <string name="cancel">لغو</string>

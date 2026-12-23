@@ -121,7 +121,6 @@
     <string name="action_settings">Innstillinger</string>
     <string name="hours_short">t</string>
     <string name="minutes_short">m</string>
-    <string name="disabled">Avskrudd</string>
     <string name="enabled">Påskrudd</string>
     <string name="resume">Fortsett</string>
     <string name="cancel">Avbryt</string>

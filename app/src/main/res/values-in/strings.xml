@@ -30,7 +30,6 @@
     <string name="stream_fullscreen">Layar penuh</string>
     <string name="start">MULAI</string>
     <string name="enabled">Diaktifkan</string>
-    <string name="disabled">Dinonaktifkan</string>
     <string name="minutes_short">m</string>
     <string name="content_desc_twitchProfileBanner_imageView">Spanduk profil yang ditentukan pengguna</string>
     <string name="no_elements_added_notice">Tidak ada %s yang bisa ditemukan</string>

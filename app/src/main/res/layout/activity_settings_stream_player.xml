@@ -108,6 +108,19 @@
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/player_ad_block_button"
+                        style="@style/SettingsRow">
+
+                        <TextView
+                            style="@style/SettingsRowTitle"
+                            android:text="@string/ad_block" />
+
+                        <TextView
+                            android:id="@+id/player_ad_block_summary"
+                            style="@style/SettingsRowSummary" />
+                    </LinearLayout>
+
+                    <LinearLayout
                         android:id="@+id/player_proxy_button"
                         style="@style/SettingsRow">
 

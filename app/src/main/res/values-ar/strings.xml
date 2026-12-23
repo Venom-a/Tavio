@@ -56,7 +56,6 @@
     <string name="action_settings">إعدادات</string>
     <string name="hours_short">س</string>
     <string name="minutes_short">د</string>
-    <string name="disabled">معطّل</string>
     <string name="enabled">مفعّل</string>
     <string name="chat_status_connecting">يتصل بالمحادثة…</string>
     <string name="my_channels_activity_label">المتابِعون</string>

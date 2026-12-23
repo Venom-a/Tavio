@@ -82,6 +82,9 @@ import com.perflyst.twire.activities.PlayingVideo
 import com.perflyst.twire.activities.StartUpActivity
 import com.perflyst.twire.activities.stream.VideoFragment
 import com.perflyst.twire.adapters.PanelAdapter
+import com.perflyst.twire.adblock.AdBlock
+import com.perflyst.twire.adblock.AdBlocker
+import com.perflyst.twire.adblock.StreamSessions
 import com.perflyst.twire.chat.ChatManager
 import com.perflyst.twire.databinding.FragmentStreamBinding
 import com.perflyst.twire.databinding.QualityItemBinding
@@ -106,6 +109,7 @@ import com.perflyst.twire.service.Settings.playbackSpeed
 import com.perflyst.twire.service.Settings.prefStreamQuality
 import com.perflyst.twire.service.Settings.streamPlayerAutoContinuePlaybackOnReturn
 import com.perflyst.twire.service.Settings.streamPlayerLockedPlayback
+import com.perflyst.twire.service.Settings.streamPlayerAdBlock
 import com.perflyst.twire.service.Settings.streamPlayerProxy
 import com.perflyst.twire.service.Settings.streamPlayerRuntime
 import com.perflyst.twire.service.Settings.streamPlayerShowNavigationBar
@@ -120,6 +124,7 @@ import com.rey.material.widget.ProgressView
 import dev.chrisbanes.insetter.Insetter
 import dev.chrisbanes.insetter.ViewState
 import timber.log.Timber
+import java.util.concurrent.Callable
 import java.util.concurrent.TimeUnit
 import java.util.function.Consumer
 import kotlin.math.abs
@@ -153,12 +158,14 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     private var startTime: Long = 0
     private var sleepTimer: SleepTimer? = null
     private var qualityURLs: MutableMap<String, Quality>? = null
+        get() = field?.let { StreamSessions.newest(it) }
     private var isLandscape = false
     private var fetchViewCountRunnable: Runnable? = null
     private lateinit var mVideoView: PlayerView
     private var player: MediaController? = null
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var currentMediaItem: MediaItem? = null
+        get() = field?.let { StreamSessions.newest(it) }
     private lateinit var mToolbar: Toolbar
     private lateinit var mTitleText: TextView
     private lateinit var mVideoInterface: ConstraintLayout
@@ -262,6 +269,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         mOverlay = mVideoView.overlayFrameLayout!!
 
         landscapeChatVisible = isChatInLandscapeEnabled
+        AdBlocker.coverAds(mVideoView, viewLifecycleOwner)
 
         setupToolbar()
         setupSpinner()
@@ -472,7 +480,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         player = controller
         controller.addListener(this)
         mVideoView.setPlayer(controller)
-        mMuteSelector.isChecked = controller.volume == 0f
+        mMuteSelector.isChecked = AdBlocker.getVolume(controller) == 0f
 
         if (vodId != null) {
             controller.setPlaybackSpeed(playbackSpeed)
@@ -1282,13 +1290,13 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         val types = resources.getStringArray(R.array.PlayerType)
 
         val isClip = requireArguments().containsKey(Constants.KEY_CLIP)
-        val task = GetStreamURL(
-            mUserInfo!!.login,
-            vodId,
-            types[streamPlayerType],
-            streamPlayerProxy,
-            isClip
-        )
+        val playerType = types[streamPlayerType]
+        val task = if (vodId == null && streamPlayerAdBlock == AdBlock.VAFT) {
+            Callable { StreamSessions.start(mUserInfo!!.login, playerType) }
+        } else {
+            val proxy = if (streamPlayerAdBlock == AdBlock.PROXY) streamPlayerProxy else ""
+            GetStreamURL(mUserInfo!!.login, vodId, playerType, proxy, isClip)
+        }
         Execute.background(task, callback)
     }
 
@@ -1628,9 +1636,9 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     private fun muteClicked() {
         mMuteSelector.isChecked = !mMuteSelector.isChecked
         if (mMuteSelector.isChecked) {
-            player!!.setVolume(0f)
+            AdBlocker.setVolume(player!!, 0f)
         } else {
-            player!!.setVolume(1f)
+            AdBlocker.setVolume(player!!, 1f)
         }
     }
 

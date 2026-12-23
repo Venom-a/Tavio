@@ -1,23 +1,16 @@
-Tavio 1.0.0 is the first full release of this open source Twitch client for Android.
+Tavio 1.0.1 adds a new ad block for live streams to this open source Twitch client for Android.
 
 **New**
-- Mini player: keep watching in a small player while you look around the app
-- Reply to messages in live chat, and see which message someone is answering
-- Chat replay next to past broadcasts, highlights and uploads
-- New channel page with the banner, links, broadcasts, videos, clips and chat. The LIVE button opens the stream.
-- Channels page shows who is live now and your offline channels
-- Search shows top streams, streamers and categories before you type, and puts live streamers first
-- Stream tags under the player
-- New design for all settings pages
+- Ad block for live streams, on by default. When an ad starts, Tavio looks for a copy of the stream without ads and switches to it. Until it finds one, the ad is covered and muted, with a countdown to when the stream is back. It works in the player, the mini player and the background.
+- Choose how ads are handled in Settings, under the player settings: **vaft** (the default), **stream proxy** or **off**
 
 **Changed**
-- You log in with Twitch when you first open the app. The old setup screens are gone.
-- The side menu is gone: everything is in the bottom bar, which now shows on every page except the player
-- Badges and emotes in chat are a little bigger
+- If you used a stream proxy before, pick it again in the Ad block setting. Your chosen proxy is still saved.
+- If the stream proxy doesn't answer, the stream now loads from Twitch instead of failing
+- Going back to a live stream within a few minutes continues where Twitch left off, instead of opening the stream again
 
 **Good to know**
-- Twitch doesn't let other apps follow or unfollow. Do that on Twitch itself and Tavio picks up the change.
-- Ad blocking for live streams uses a stream proxy. Turn it on in Settings, under the player settings.
-- Past broadcasts can't show which message a reply answers, because Twitch doesn't provide it.
+- The ad block is new. Twitch doesn't always have a copy without ads, so you may see the cover for as long as the ad takes, usually about 30 seconds.
+- The ad block works like the vaft script of [TwitchAdSolutions](https://github.com/pixeltris/TwitchAdSolutions).
 
 **Install:** download the `.apk` below and open it on your phone (Android 5.0 or newer). It installs over earlier versions.

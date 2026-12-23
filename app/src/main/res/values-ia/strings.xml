@@ -5,7 +5,6 @@
     <string name="stop">STOPPAR</string>
     <string name="resume">RESUMER</string>
     <string name="enabled">Activate</string>
-    <string name="disabled">Disactivate</string>
     <string name="retry">Retentar</string>
     <string name="minutes_short">m</string>
     <string name="hours_short">h</string>

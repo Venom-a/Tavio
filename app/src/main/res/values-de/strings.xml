@@ -6,7 +6,6 @@
     <string name="cancel">ABBRECHEN</string>
     <string name="resume">FORTSETZEN</string>
     <string name="enabled">Aktiviert</string>
-    <string name="disabled">Deaktiviert</string>
     <string name="minutes_short">Min.</string>
     <string name="hours_short">Std.</string>
     <string name="action_settings">Einstellungen</string>

@@ -31,6 +31,8 @@ import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionResult
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.perflyst.twire.adblock.AdBlocker
+import com.perflyst.twire.adblock.SessionDataSource
 import com.perflyst.twire.lowlatency.LLHlsPlaylistParserFactory
 import com.perflyst.twire.service.Settings.setVodProgress
 import com.perflyst.twire.service.Settings.skipSilence
@@ -38,6 +40,7 @@ import com.perflyst.twire.service.Settings.skipSilence
 @UnstableApi
 class PlaybackService : MediaSessionService() {
     private var mediaSession: MediaSession? = null
+    private lateinit var adBlocker: AdBlocker
 
     override fun onCreate() {
         super.onCreate()
@@ -49,6 +52,7 @@ class PlaybackService : MediaSessionService() {
             .build()
         mediaSession = MediaSession.Builder(this, player)
             .setCallback(MediaSessionCallback(player)).build()
+        adBlocker = AdBlocker(player)
 
         player.addListener(object : Player.Listener {
             override fun onPositionDiscontinuity(
@@ -123,6 +127,7 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        adBlocker.release()
         mediaSession!!.player.clearMediaItems()
         mediaSession!!.player.release()
         mediaSession!!.release()
@@ -217,7 +222,7 @@ class PlaybackService : MediaSessionService() {
                 )
 
                 if (type == C.CONTENT_TYPE_HLS) {
-                    return HlsMediaSource.Factory(dataSourceFactory)
+                    return HlsMediaSource.Factory(SessionDataSource.Factory(dataSourceFactory))
                         .setPlaylistParserFactory(LLHlsPlaylistParserFactory())
                         .createMediaSource(mediaItem)
                 }

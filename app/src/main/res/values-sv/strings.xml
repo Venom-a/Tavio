@@ -119,7 +119,6 @@
     <string name="menu_options">Alternativ</string>
     <string name="hours_short">t</string>
     <string name="minutes_short">m</string>
-    <string name="disabled">Inaktiverad</string>
     <string name="enabled">Aktiverad</string>
     <string name="no_server_response_message">Hoppsan, Twitchs servrar verkar inte svara. Förnya anslutningen\?</string>
     <string name="appearance_streams_size_title">Strömstorlek</string>

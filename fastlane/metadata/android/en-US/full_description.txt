@@ -5,7 +5,7 @@ Watch
 - Mini player and picture-in-picture
 - Audio-only mode, background playback and a sleep timer
 - Playback speed and silence skipping
-- Ad blocking for live streams through an optional stream proxy
+- Ad block that looks for a copy of the live stream without ads, or hides the ad
 
 Chat
 - 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes

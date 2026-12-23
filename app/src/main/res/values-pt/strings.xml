@@ -9,7 +9,6 @@
     <string name="cancel">CANCELAR</string>
     <string name="resume">RESUMIR</string>
     <string name="enabled">Ativado</string>
-    <string name="disabled">Desativado</string>
     <string name="retry">Repetir</string>
     <string name="minutes_short">m</string>
     <string name="hours_short">h</string>
