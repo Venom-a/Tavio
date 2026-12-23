@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="cancel">റദ്ദാക്കുക</string>
-    <string name="action_settings">ക്രമീകരണങ്ങൾ</string>
     <string name="stop">നിർത്തുക</string>
     <string name="resume">പുനരാരംഭിക്കുക</string>
     <string name="enabled">പ്രവർത്തനക്ഷമമാക്കി</string>

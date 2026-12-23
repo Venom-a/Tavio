@@ -4,7 +4,6 @@
     <string name="chat_size_medium">Keskikokoinen</string>
     <string name="chat_size_small">Pieni</string>
     <string name="settings_activity_title">Asetukset</string>
-    <string name="action_settings">Asetukset</string>
     <string name="navigation_drawer_settings_title">Asetukset</string>
     <string name="navigation_drawer_search_title">Etsi</string>
     <string name="pause">Tauko</string>
@@ -120,7 +119,6 @@
     <string name="options">Asetukset</string>
     <string name="menu_options">Asetukset</string>
     <string name="menu_sleep">Nukkumisajastin</string>
-    <string name="menu_profile">Profiili</string>
     <string name="menu_external">Käytä ulkoista soitinta</string>
     <string name="streamerInfo_description">Kuvausta ei löytynyt</string>
     <string name="streamerInfo_highlights_tab">Kohokohdat</string>

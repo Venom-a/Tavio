@@ -82,6 +82,7 @@
         <item name="chatStatusBarColor">@color/grey_300</item>
         <item name="chatStatusBarTextColor">@color/grey_900</item>
         <item name="chatBackgroundColor">@color/grey_100</item>
+        <item name="chatMenuColor">?attr/backgroundColor</item>
         <item name="streamToolbarColor">@color/black_transparent</item>
     </style>
 
@@ -121,6 +122,7 @@
         <item name="chatStatusBarColor">@color/ink_950</item>
         <item name="chatStatusBarTextColor">?attr/secondaryTextColor</item>
         <item name="chatBackgroundColor">@color/ink_950</item>
+        <item name="chatMenuColor">@color/ink_800</item>
         <item name="mainCardBackgroundColor">@color/ink_950</item>
         <item name="searchActivityCardColor">@color/ink_800</item>
         <item name="chipBackgroundColor">@color/ink_800</item>
@@ -196,6 +198,7 @@
         <item name="chatStatusBarColor">@color/black</item>
         <item name="chatStatusBarTextColor">?attr/secondaryTextColor</item>
         <item name="chatBackgroundColor">@color/grey_900</item>
+        <item name="chatMenuColor">@color/grey_800</item>
         <item name="chipBackgroundColor">@color/grey_800</item>
     </style>
 
@@ -334,12 +337,6 @@
         <item name="android:shadowDx">1</item>
         <item name="android:shadowDy">1</item>
         <item name="android:shadowRadius">1</item>
-    </style>
-
-    <style name="text_streamer_info">
-        <item name="android:fontFamily">@string/font_roboto_light</item>
-        <item name="android:textStyle">normal</item>
-        <item name="android:textColor">@color/white_text</item>
     </style>
 
     <style name="text_settings">
@@ -486,13 +483,60 @@
         <item name="android:textSize">13sp</item>
     </style>
 
-    <style name="stream_settings_item">
-        <item name="android:paddingLeft">@dimen/activity_horizontal_margin</item>
-        <item name="android:paddingRight">@dimen/activity_horizontal_margin</item>
-        <item name="android:gravity">center_vertical</item>
-        <item name="android:layout_height">48dp</item>
+    <!-- Video settings: like the settings pages, but tighter -->
+    <style name="StreamSettingsTitle">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:textAppearance">@style/text_settings_title</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">16dp</item>
+        <item name="android:layout_marginRight">16dp</item>
+        <item name="android:fontFamily">@string/font_roboto_medium</item>
+        <item name="android:textColor">?attr/textColor</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="StreamSettingsSection" parent="SettingsSection">
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/secondaryTextColor</item>
+    </style>
+
+    <style name="StreamSettingsCard" parent="SettingsCard">
+        <item name="cardCornerRadius">8dp</item>
+    </style>
+
+    <style name="StreamSettingsCardContent" parent="SettingsCardContent">
+        <item name="android:dividerPadding">0dp</item>
+    </style>
+
+    <style name="StreamSettingsRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:fontFamily">@string/font_roboto_medium</item>
+        <item name="android:textColor">?attr/settingsTextColor</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- A choice in the menu of a chat message -->
+    <style name="chat_menu_item">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:drawablePadding">12dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:fontFamily">@string/font_roboto_regular</item>
+        <item name="android:textSize">@dimen/font_settings_size</item>
+        <item name="android:textColor">?attr/textColor</item>
+        <item name="drawableTint">?attr/textColor</item>
     </style>
 
     <style name="CircularProgress" parent="Material.Drawable.CircularProgress">

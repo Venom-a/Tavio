@@ -108,7 +108,6 @@
     <string name="options">Параметри</string>
     <string name="menu_options">Параметри</string>
     <string name="menu_sleep">Таймер сну</string>
-    <string name="menu_profile">Профіль</string>
     <string name="menu_external">У зовнішньому програвачі</string>
     <string name="streamerInfo_description">Опису не знайдено</string>
     <string name="streamerInfo_highlights_tab">Моменти</string>
@@ -125,7 +124,6 @@
     <string name="content_desc_twitchProfileBanner_imageView">Вказаний користувачем банер профілю</string>
     <string name="subscription_card_displayName">Ім\'я</string>
     <string name="settings_activity_title">Налаштування</string>
-    <string name="action_settings">Налаштування</string>
     <string name="hours_short">г</string>
     <string name="minutes_short">хв</string>
     <string name="enabled">Увімкнено</string>

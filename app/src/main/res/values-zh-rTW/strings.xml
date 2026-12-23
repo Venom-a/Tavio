@@ -103,7 +103,6 @@
     <string name="subscription_card_displayName">名稱</string>
     <string name="resume">繼續</string>
     <string name="settings_activity_title">設定</string>
-    <string name="action_settings">設定</string>
     <string name="hours_short">小時</string>
     <string name="enabled">已啟用</string>
     <string name="cancel">取消</string>
@@ -112,7 +111,6 @@
     <string name="done">完成</string>
     <string name="settings_stream_player_summary">觀眾人數、播放器行爲</string>
     <string name="navigation_drawer_my_streams_title">直播中</string>
-    <string name="menu_profile">簡介</string>
     <string name="player_show_navigation">輕按顯示導覽列</string>
     <string name="stream_audio_only_active">只播放音訊中</string>
     <string name="audio_only">只播放音訊</string>

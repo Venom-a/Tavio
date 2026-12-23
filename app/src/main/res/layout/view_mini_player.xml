@@ -18,6 +18,15 @@
         app:surface_type="texture_view"
         app:use_controller="false" />
 
+    <!-- In place of the video when only the sound plays -->
+    <ImageView
+        android:id="@+id/mini_player_preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
     <FrameLayout
         android:id="@+id/mini_player_controls"
         android:layout_width="match_parent"
@@ -67,5 +76,16 @@
             android:padding="8dp"
             android:src="@drawable/ic_pause"
             app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/mini_player_audio_only"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="6dp"
+            android:text="@string/audio_only"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:visibility="gone" />
     </FrameLayout>
 </androidx.cardview.widget.CardView>

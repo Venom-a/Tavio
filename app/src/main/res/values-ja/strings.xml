@@ -108,7 +108,6 @@
     <string name="options">オプション</string>
     <string name="menu_options">オプション</string>
     <string name="menu_sleep">スリープタイマー</string>
-    <string name="menu_profile">プロフィール</string>
     <string name="menu_external">外部プレイヤーを使用</string>
     <string name="streamerInfo_description">概要が見つかりませんでした</string>
     <string name="streamerInfo_highlights_tab">ハイライト</string>
@@ -125,7 +124,6 @@
     <string name="content_desc_twitchProfileBanner_imageView">ユーザーが設定したプロフィールバナー</string>
     <string name="subscription_card_displayName">名前</string>
     <string name="settings_activity_title">設定</string>
-    <string name="action_settings">設定</string>
     <string name="hours_short">時</string>
     <string name="minutes_short">分</string>
     <string name="enabled">有効</string>

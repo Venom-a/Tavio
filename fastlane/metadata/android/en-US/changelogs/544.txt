@@ -1,0 +1,5 @@
+- Small menu next to the chat message you tap, which is highlighted
+- New design for the video settings, now with the sleep timer and external player
+- Audio only keeps playing in the background, without picture-in-picture
+- The mini player also works in Audio only mode
+- Chat only now stops the sound of the stream

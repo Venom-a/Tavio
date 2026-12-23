@@ -23,6 +23,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
+import com.bumptech.glide.Glide
 import com.google.common.util.concurrent.ListenableFuture
 import com.perflyst.twire.R
 import com.perflyst.twire.adblock.AdBlocker
@@ -46,7 +47,8 @@ class PlayingVideo(
     val player: MediaController,
     val playerFuture: ListenableFuture<MediaController>,
     val mediaItem: MediaItem,
-    val qualities: MutableMap<String, Quality>
+    val qualities: MutableMap<String, Quality>,
+    val audioOnly: Boolean
 ) {
     fun stop() {
         // The player is shared, so the next video must not start muted
@@ -82,7 +84,15 @@ class MiniPlayer(
     private var insetRight = 0
     private var insetBottom = 0
 
-    val isPlaying: Boolean get() = state.video?.player?.playWhenReady == true
+    private val isPlaying: Boolean get() = state.video?.player?.playWhenReady == true
+
+    private val isAudioOnly: Boolean get() = state.video?.audioOnly == true
+
+    /** Without a picture there is nothing to show in a small window: the sound plays on by itself */
+    private val canEnterPictureInPicture: Boolean get() = isPlaying && !isAudioOnly
+
+    /** Whether the sound goes on after leaving the app, without anything on the screen */
+    val playsInBackground: Boolean get() = isPlaying && isAudioOnly
 
     init {
         binding.miniPlayerOpen.setOnClickListener { open() }
@@ -110,8 +120,20 @@ class MiniPlayer(
         player.addListener(this)
         binding.miniPlayerVideo.player = player
         binding.root.isVisible = true
+        showPreview()
         updateControls()
         updatePipParams()
+    }
+
+    /** There is no picture when only the sound plays, so show the preview of the stream instead */
+    private fun showPreview() {
+        val video = state.video ?: return
+        binding.miniPlayerPreview.isVisible = video.audioOnly
+        binding.miniPlayerAudioOnly.isVisible = video.audioOnly
+        if (video.audioOnly) {
+            Glide.with(activity).load(video.mediaItem.mediaMetadata.artworkUri)
+                .into(binding.miniPlayerPreview)
+        }
     }
 
     /** Lets go of the video without stopping it */
@@ -192,7 +214,7 @@ class MiniPlayer(
             activity.getString(if (active) R.string.pause else R.string.play)
         binding.miniPlayerLoading.isVisible =
             active && player.playbackState == Player.STATE_BUFFERING
-        binding.root.keepScreenOn = active
+        binding.root.keepScreenOn = active && !isAudioOnly
     }
 
     /* Position */
@@ -289,7 +311,7 @@ class MiniPlayer(
     }
 
     fun onStop() {
-        if (isPlaying && !streamPlayerLockedPlayback) {
+        if (isPlaying && !isAudioOnly && !streamPlayerLockedPlayback) {
             state.video?.player?.pause()
             pausedInBackground = true
         }
@@ -298,10 +320,12 @@ class MiniPlayer(
     /**
      * Shrinks the app to a small window with only the video, which stays on top of other apps
      *
-     * @return false if nothing is playing, or the device can't do it
+     * @return false if no picture is playing, or the device can't do it
      */
     fun enterPictureInPicture(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !isPlaying || !supportsPip) return false
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !canEnterPictureInPicture || !supportsPip) {
+            return false
+        }
 
         return try {
             activity.enterPictureInPictureMode(pipParams())
@@ -331,7 +355,9 @@ class MiniPlayer(
             builder.setSourceRectHint(position)
         }
         // From Android 12 on, the system does the rest when the user goes to the home screen
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) builder.setAutoEnterEnabled(isPlaying)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            builder.setAutoEnterEnabled(canEnterPictureInPicture)
+        }
         return builder.build()
     }
 

@@ -45,6 +45,7 @@
     <color name="ink_500">#53535f</color>
     <color name="live_red">#d60400</color>
     <color name="badge_scrim">#b3000000</color>
+    <color name="chat_message_selected">#479147ff</color>
 
     <color name="red_50">#ffebee</color>
     <color name="red_100">#ffcdd2</color>

@@ -6,7 +6,6 @@
     <string name="start">ΕΚΚΙΝΗΣΗ</string>
     <string name="cancel">ΑΚΥΡΩΣΗ</string>
     <string name="enabled">Ενεργοποιημένο</string>
-    <string name="action_settings">Ρυθμίσεις</string>
     <string name="settings_activity_title">Ρυθμίσεις</string>
     <string name="subscription_card_displayName">Όνομα</string>
     <string name="no_elements_added_notice">Δεν βρέθηκαν %s</string>
@@ -14,7 +13,6 @@
     <string name="pause">Παύση</string>
     <string name="streamerInfo_description">Δεν βρέθηκε περιγραφή</string>
     <string name="menu_external">Χρήση εξωτερικού player</string>
-    <string name="menu_profile">Προφίλ</string>
     <string name="menu_share">Κοινή χρήση</string>
     <string name="audio_only">Μόνο ήχος</string>
     <string name="mute">Σίγαση</string>

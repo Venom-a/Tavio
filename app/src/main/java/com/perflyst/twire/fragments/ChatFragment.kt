@@ -1,6 +1,5 @@
 package com.perflyst.twire.fragments
 
-import android.content.DialogInterface
 import android.content.res.Configuration
 import android.graphics.ColorFilter
 import android.graphics.PorterDuff
@@ -9,9 +8,9 @@ import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
 import android.text.Editable
-import android.text.SpannableStringBuilder
 import android.text.TextWatcher
 import android.transition.Transition
+import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.LayoutInflater
@@ -25,6 +24,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.PopupWindow
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.TextView.OnEditorActionListener
@@ -34,6 +34,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -50,8 +51,6 @@ import com.github.twitch4j.chat.events.roomstate.SlowModeEvent
 import com.github.twitch4j.chat.events.roomstate.SubscribersOnlyEvent
 import com.github.twitch4j.client.websocket.domain.WebsocketConnectionState
 import com.github.twitch4j.helix.domain.Clip
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.tabs.TabLayout
 import com.google.common.collect.ImmutableMap
 import com.perflyst.twire.R
@@ -133,7 +132,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
     /** Messages can't be sent until the chat connection is up, and are held back while it's lost. */
     private var chatConnected = false
     private var defaultBackgroundColor: ColorFilter? = null
-    private var bottomSheetDialog: BottomSheetDialog? = null
+    private var messageMenu: PopupWindow? = null
 
     /** The message that the next one will be a reply to */
     private var replyTo: ChatMessage? = null
@@ -315,7 +314,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         super.onPause()
         saveRecentEmotes()
 
-        if (bottomSheetDialog != null) bottomSheetDialog!!.dismiss()
+        messageMenu?.dismiss()
     }
 
     override fun onStop() {
@@ -325,6 +324,8 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // It would stay where the message was before the screen turned
+        messageMenu?.dismiss()
     }
 
     private fun setupTransition() {
@@ -961,56 +962,100 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         }
     }
 
-    override fun onMessageClicked(
-        formattedMessage: SpannableStringBuilder,
-        message: ChatMessage
-    ) {
-        val binding = ChatMessageOptionsBinding.inflate(LayoutInflater.from(context))
-        val v = binding.root
-        bottomSheetDialog = BottomSheetDialog(requireContext())
-        bottomSheetDialog!!.setContentView(v)
-        val behavior = BottomSheetBehavior.from<View>(v.parent as View)
-        behavior.peekHeight = requireContext().resources.displayMetrics.heightPixels / 3
-
-        bottomSheetDialog!!.setOnDismissListener { dialogInterface: DialogInterface? ->
-            behavior.setState(
-                BottomSheetBehavior.STATE_COLLAPSED
-            )
-        }
-
-        val mMessage = binding.textChatMessage
-        val mMention = binding.textMention
-        val mDuplicateMessage = binding.textDuplicateMessage
-
-        if (vodID != null) {
-            mMention.visibility = View.GONE
-            mDuplicateMessage.visibility = View.GONE
-        }
+    override fun onMessageClicked(messageView: View, message: ChatMessage) {
+        val binding = ChatMessageOptionsBinding.inflate(LayoutInflater.from(requireContext()))
 
         // Twitch gives no id for the messages that were sent from here, and its own can't be answered
         binding.textReply.isVisible = mChatInputLayout.isVisible && message.id != null &&
                 message.systemMessage.isEmpty()
+        binding.textMention.isVisible = vodID == null
+        binding.textDuplicateMessage.isVisible = vodID == null
+        // The chat of a broadcast can't be answered, so there is nothing to choose
+        if (binding.root.children.none { it.isVisible }) return
+
+        val menu = createMessageMenu(binding.root)
+
         binding.textReply.setOnClickListener {
             setReplyTo(message)
-            bottomSheetDialog!!.dismiss()
+            menu.dismiss()
             mSendText.requestFocus()
             // The keyboard can only open once the menu is gone
             mSendText.postDelayed({
                 if (view != null && isResumed) setKeyboardState(KeyboardState.SOFT)
             }, 200)
         }
-
-        mMessage.text = formattedMessage
-        mMention.setOnClickListener { view: View? ->
+        binding.textMention.setOnClickListener {
             insertSendText("@${message.name}")
-            bottomSheetDialog!!.dismiss()
+            menu.dismiss()
         }
-        mDuplicateMessage.setOnClickListener { view: View? ->
+        binding.textDuplicateMessage.setOnClickListener {
             insertSendText(message.message)
-            bottomSheetDialog!!.dismiss()
+            menu.dismiss()
         }
 
-        bottomSheetDialog!!.show()
+        messageMenu?.dismiss()
+        messageMenu = menu
+        mChatAdapter.select(message)
+        menu.setOnDismissListener {
+            messageMenu = null
+            mChatAdapter.select(null)
+        }
+        showMessageMenu(menu, messageView)
+    }
+
+    private fun createMessageMenu(content: View): PopupWindow {
+        // Keeps the touch effect of the choices inside the round corners
+        content.clipToOutline = true
+        content.measure(
+            View.MeasureSpec.makeMeasureSpec(mRecyclerView.width, View.MeasureSpec.AT_MOST),
+            View.MeasureSpec.UNSPECIFIED
+        )
+
+        return PopupWindow(content, content.measuredWidth, content.measuredHeight, true).apply {
+            // Android 5 only closes a menu on a tap outside of it if it has a background
+            setBackgroundDrawable(
+                AppCompatResources.getDrawable(requireContext(), R.drawable.chat_menu_background)
+            )
+            elevation = resources.getDimension(R.dimen.chat_menu_elevation)
+            // An open keyboard stays open, or the chat would move away from under the menu
+            inputMethodMode = PopupWindow.INPUT_METHOD_NOT_NEEDED
+        }
+    }
+
+    /**
+     * Shows the menu right below the message, or above it if there is no room below
+     */
+    private fun showMessageMenu(menu: PopupWindow, messageView: View) {
+        val margin = resources.getDimensionPixelSize(R.dimen.chat_menu_margin)
+        val inWindow = IntArray(2)
+        val onScreen = IntArray(2)
+
+        mRecyclerView.getLocationInWindow(inWindow)
+        mRecyclerView.getLocationOnScreen(onScreen)
+        val chatLeft = inWindow[0]
+        val chatTop = inWindow[1]
+        val windowTop = onScreen[1] - inWindow[1]
+
+        // The part of the window that isn't covered by the system bars or the keyboard
+        val visible = Rect()
+        mRecyclerView.getWindowVisibleDisplayFrame(visible)
+        val top = visible.top - windowTop + margin
+        val bottom = visible.bottom - windowTop - margin
+
+        // A long message can reach out of the chat
+        val messageTop = chatTop + messageView.top.coerceAtLeast(0)
+        val messageBottom = chatTop + messageView.bottom.coerceAtMost(mRecyclerView.height)
+
+        val below = messageBottom + margin
+        val above = messageTop - margin - menu.height
+        val y = if (below + menu.height <= bottom) below else above
+        val x = if (mRecyclerView.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+            chatLeft + margin
+        } else {
+            chatLeft + mRecyclerView.width - menu.width - margin
+        }
+
+        menu.showAtLocation(mRecyclerView, Gravity.NO_GRAVITY, x, y.coerceAtLeast(top))
     }
 
     private fun insertSendText(message: String?) {

@@ -48,6 +48,12 @@ class ChatAdapter(
     private val isNightTheme: Boolean = isDarkTheme
     private val textSize: Float
 
+    /** The message whose menu is open */
+    private var selectedMessage: ChatMessage? = null
+
+    /** Whether the chat was at its newest message when the menu opened */
+    private var followedChat = false
+
     init {
         textSize =
             context.resources.getDimension(R.dimen.chat_message_text_size) * this.textScale
@@ -68,9 +74,6 @@ class ChatAdapter(
             val builder = SpannableStringBuilder()
             if (!message.systemMessage.isEmpty()) {
                 Utils.appendSpan(builder, message.systemMessage, ForegroundColorSpan(Color.GRAY))
-                holder.itemView.setBackgroundResource(R.drawable.system_message)
-            } else {
-                holder.itemView.setBackgroundResource(0)
             }
 
             if (!message.message.isEmpty()) {
@@ -137,15 +140,7 @@ class ChatAdapter(
                 }
             }
 
-            if (message.isHighlight) {
-                holder.itemView.setBackgroundColor(
-                    Service.getColorAttribute(
-                        androidx.appcompat.R.attr.colorAccent,
-                        R.color.accent,
-                        context
-                    )
-                )
-            }
+            updateBackground(holder, message)
 
             val reply = message.reply
             holder.reply.isVisible = reply != null
@@ -158,13 +153,71 @@ class ChatAdapter(
             holder.message.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
             holder.message.text = builder
             holder.message.movementMethod = LinkMovementMethod.getInstance()
-            val onClick = View.OnClickListener { mCallback.onMessageClicked(builder, message) }
+            val onClick = View.OnClickListener { mCallback.onMessageClicked(holder.itemView, message) }
             holder.message.setOnClickListener(onClick)
             holder.reply.setOnClickListener(onClick)
         } catch (e: Exception) {
             //In case twitch doesn't comply to their own API.
             Timber.e(e, "Failed to show Message")
         }
+    }
+
+    override fun onBindViewHolder(
+        holder: ContactViewHolder,
+        position: Int,
+        payloads: MutableList<Any>
+    ) {
+        if (payloads.isNotEmpty() && payloads.all { it === SELECTION_CHANGED }) {
+            updateBackground(holder, messages[position])
+        } else {
+            super.onBindViewHolder(holder, position, payloads)
+        }
+    }
+
+    private fun updateBackground(holder: ContactViewHolder, message: ChatMessage) {
+        val view = holder.itemView
+        when {
+            message === selectedMessage -> view.setBackgroundColor(
+                ContextCompat.getColor(context, R.color.chat_message_selected)
+            )
+
+            message.isHighlight -> view.setBackgroundColor(
+                Service.getColorAttribute(
+                    androidx.appcompat.R.attr.colorAccent,
+                    R.color.accent,
+                    context
+                )
+            )
+
+            message.systemMessage.isNotEmpty() ->
+                view.setBackgroundResource(R.drawable.system_message)
+
+            else -> view.setBackgroundResource(0)
+        }
+    }
+
+    /**
+     * Highlights the message whose menu is open, or none.
+     * The chat stands still meanwhile, so that the message stays next to its menu.
+     */
+    fun select(message: ChatMessage?) {
+        val previous = selectedMessage
+        if (previous === message) return
+
+        if (previous == null) followedChat = !mRecyclerView.isScrolled
+        selectedMessage = message
+        notifySelectionChanged(previous)
+        notifySelectionChanged(message)
+
+        if (message == null && followedChat && messages.isNotEmpty()) {
+            checkSize()
+            mRecyclerView.scrollToPosition(messages.size - 1)
+        }
+    }
+
+    private fun notifySelectionChanged(message: ChatMessage?) {
+        val position = messages.indexOfFirst { it === message }
+        if (position >= 0) notifyItemChanged(position, SELECTION_CHANGED)
     }
 
     fun getNamesThatMatches(match: String, suggestions: MutableList<String>) {
@@ -269,7 +322,7 @@ class ChatAdapter(
         messages.add(message)
 
         notifyItemInserted(messages.size - 1)
-        if (!mRecyclerView.isScrolled) {
+        if (selectedMessage == null && !mRecyclerView.isScrolled) {
             checkSize()
             mRecyclerView.scrollToPosition(messages.size - 1)
         }
@@ -310,7 +363,7 @@ class ChatAdapter(
     }
 
     interface ChatAdapterCallback {
-        fun onMessageClicked(formattedMessage: SpannableStringBuilder, message: ChatMessage)
+        fun onMessageClicked(messageView: View, message: ChatMessage)
     }
 
     class ContactViewHolder(binding: ChatMessageBinding) :
@@ -324,5 +377,8 @@ class ChatAdapter(
         private const val CHAT_IMAGE_ZOOM = 1.25f
 
         private const val REPLY_TEXT_SCALE = 0.9f
+
+        /** Tells that only the highlight of a message has to be redrawn */
+        private val SELECTION_CHANGED = Any()
     }
 }

@@ -130,7 +130,7 @@ abstract class VideoFragment<T : ViewBinding>(inflate: (LayoutInflater, ViewGrou
             return
         }
 
-        if (mPlayerFragment.playWhenReady && requireActivity().applicationContext.packageManager
+        if (mPlayerFragment.canEnterPictureInPicture && requireActivity().applicationContext.packageManager
                 .hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
         ) {
             requireActivity().enterPictureInPictureMode()

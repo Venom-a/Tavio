@@ -8,7 +8,6 @@
     <string name="retry">Retentar</string>
     <string name="minutes_short">m</string>
     <string name="hours_short">h</string>
-    <string name="action_settings">Parametros</string>
     <string name="subscription_card_displayName">Nomine</string>
     <string name="content_desc_twitchLogo_imageView">Imagine de logo del streamer de Twitch</string>
     <string name="vods">Videos</string>
@@ -20,7 +19,6 @@
     <string name="streamerInfo_desc_tab">Description</string>
     <string name="streamerInfo_highlights_tab">Eminente</string>
     <string name="streamerInfo_description">Nulle description trovate</string>
-    <string name="menu_profile">Profilo</string>
     <string name="menu_sleep">Temporisator de somno</string>
     <string name="menu_share">Compartir</string>
     <string name="menu_playback">Parametros de reproduction</string>

@@ -11,7 +11,6 @@
     <string name="audio_only">Pouze zvuk</string>
     <string name="options">Možnosti</string>
     <string name="menu_options">Možnosti</string>
-    <string name="menu_profile">Profil</string>
     <string name="menu_external">Použít externí přehrávač</string>
     <string name="streamerInfo_broadcasts_tab">Vysílání</string>
     <string name="streamerInfo_desc_tab">Popis</string>
@@ -23,7 +22,6 @@
     <string name="no_elements_added_notice">Nebyly nalezeny žádné %s</string>
     <string name="subscription_card_displayName">Jméno</string>
     <string name="settings_activity_title">Nastavení</string>
-    <string name="action_settings">Nastavení</string>
     <string name="enabled">Zapnuto</string>
     <string name="content_desc_twitchProfileBanner_imageView">Uživatelem zadaný banner profilu</string>
     <string name="router_channel_error">Načtení kanálu se nezdařilo.</string>

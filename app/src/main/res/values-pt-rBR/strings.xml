@@ -108,7 +108,6 @@
     <string name="audio_only">Apenas áudio</string>
     <string name="options">Opções</string>
     <string name="menu_options">Opções</string>
-    <string name="menu_profile">Perfil</string>
     <string name="menu_external">Usar player externo</string>
     <string name="streamerInfo_description">Nenhuma descrição encontrada</string>
     <string name="streamerInfo_highlights_tab">Destaques</string>
@@ -125,7 +124,6 @@
     <string name="content_desc_twitchProfileBanner_imageView">Banner de perfil especificado pelo usuário</string>
     <string name="subscription_card_displayName">Nome</string>
     <string name="settings_activity_title">Configurações</string>
-    <string name="action_settings">Configurações</string>
     <string name="hours_short">h</string>
     <string name="minutes_short">m</string>
     <string name="enabled">Ativado</string>

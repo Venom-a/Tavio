@@ -2,7 +2,6 @@
 <resources>
     <string name="subscription_card_displayName">نام</string>
     <string name="settings_activity_title">تنظیمات</string>
-    <string name="action_settings">تنظیمات</string>
     <string name="hours_short">س</string>
     <string name="minutes_short">د</string>
     <string name="enabled">فعال شده</string>

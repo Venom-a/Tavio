@@ -39,7 +39,6 @@
     <string name="options">الخيارات</string>
     <string name="menu_options">الخيارات</string>
     <string name="menu_sleep">مؤقت النوم</string>
-    <string name="menu_profile">اللاحة</string>
     <string name="menu_external">ايتخد مشغلًا خارجيًا</string>
     <string name="streamerInfo_description">لا يتوفر وصف</string>
     <string name="streamerInfo_highlights_tab">أبرز اللقطات</string>
@@ -53,7 +52,6 @@
     <string name="vods">فيديوهات</string>
     <string name="no_elements_added_notice">لم يُعثر على %s</string>
     <string name="settings_activity_title">الاعدادات</string>
-    <string name="action_settings">إعدادات</string>
     <string name="hours_short">س</string>
     <string name="minutes_short">د</string>
     <string name="enabled">مفعّل</string>

@@ -106,7 +106,6 @@
     <string name="options">Параметры</string>
     <string name="menu_options">Параметры</string>
     <string name="menu_sleep">Таймер сна</string>
-    <string name="menu_profile">Профиль</string>
     <string name="menu_external">Использовать внешний плеер</string>
     <string name="streamerInfo_description">Описание не найдено</string>
     <string name="streamerInfo_highlights_tab">Клипы</string>
@@ -123,7 +122,6 @@
     <string name="content_desc_twitchProfileBanner_imageView">Указанный пользователем баннер профиля</string>
     <string name="subscription_card_displayName">Имя</string>
     <string name="settings_activity_title">Настройки</string>
-    <string name="action_settings">Настройки</string>
     <string name="hours_short">ч</string>
     <string name="minutes_short">м</string>
     <string name="enabled">Включено</string>

@@ -108,7 +108,6 @@
     <string name="options">Opcje</string>
     <string name="menu_options">Opcje</string>
     <string name="menu_sleep">Wyłącznik czasowy</string>
-    <string name="menu_profile">Profil</string>
     <string name="menu_external">Użyj zewnętrznego odtwarzacza</string>
     <string name="streamerInfo_description">Nie znaleziono opisu</string>
     <string name="streamerInfo_highlights_tab">Highlights\'y</string>
@@ -125,7 +124,6 @@
     <string name="content_desc_twitchProfileBanner_imageView">Baner profilu wybrany przez użytkownika</string>
     <string name="subscription_card_displayName">Nazwa</string>
     <string name="settings_activity_title">Ustawienia</string>
-    <string name="action_settings">Ustawienia</string>
     <string name="hours_short">h</string>
     <string name="minutes_short">m</string>
     <string name="enabled">Włączone</string>

@@ -18,7 +18,6 @@
     <string name="options">Seçenekler</string>
     <string name="menu_options">Seçenekler</string>
     <string name="menu_sleep">Uyku zamanlayıcısı</string>
-    <string name="menu_profile">Profil</string>
     <string name="menu_external">Harici oynatıcı kullan</string>
     <string name="streamerInfo_description">Açıklama bulunamadı</string>
     <string name="streamerInfo_highlights_tab">Öne Çıkanlar</string>
@@ -35,7 +34,6 @@
     <string name="yesterday">Dün</string>
     <string name="today">Bugün</string>
     <string name="settings_activity_title">Ayarlar</string>
-    <string name="action_settings">Ayarlar</string>
     <string name="hours_short">s</string>
     <string name="enabled">Etkin</string>
     <string name="resume">SÜRDÜR</string>

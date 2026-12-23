@@ -52,21 +52,6 @@
         app:layout_constraintBottom_toBottomOf="parent">
 
         <ImageView
-            android:id="@+id/settings_icon"
-            android:layout_width="@dimen/toolbar_icon_size"
-            android:layout_height="@dimen/toolbar_icon_size"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentLeft="true"
-            android:layout_centerVertical="true"
-            android:contentDescription="@string/action_settings"
-            android:paddingLeft="@dimen/toolbar_icon_padding"
-            android:paddingTop="@dimen/toolbar_icon_padding"
-            android:paddingRight="@dimen/toolbar_icon_padding"
-            android:paddingBottom="@dimen/toolbar_icon_padding"
-            android:src="@drawable/ic_settings"
-            app:tint="@android:color/white" />
-
-        <ImageView
             android:id="@+id/fullscreen_icon"
             android:layout_width="@dimen/toolbar_icon_size"
             android:layout_height="@dimen/toolbar_icon_size"
@@ -86,10 +71,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="4dp"
-            android:layout_marginLeft="4dp"
-            android:layout_toEndOf="@id/settings_icon"
-            android:layout_toRightOf="@id/settings_icon"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
             android:background="@drawable/badge_dark"
             android:paddingLeft="8dp"
             android:paddingTop="4dp"
@@ -139,8 +124,8 @@
             android:layout_centerInParent="true"
             android:layout_toStartOf="@id/fullscreen_icon"
             android:layout_toLeftOf="@id/fullscreen_icon"
-            android:layout_toEndOf="@id/settings_icon"
-            android:layout_toRightOf="@id/settings_icon"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -189,14 +174,18 @@
         android:id="@+id/chromecast_text"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_below="@id/play_pause_wrapper"
+        android:layout_marginTop="8dp"
         android:gravity="center"
+        android:shadowColor="@color/black"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="5"
         android:textColor="@color/white"
         android:textSize="@dimen/stream_chromecasting_msg_size"
         android:visibility="invisible"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/play_pause_wrapper" />
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/main_toolbar"

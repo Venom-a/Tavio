@@ -93,6 +93,8 @@ open class StartUpActivity : ThemeActivity() {
                     singleStack.pop()
                     val data = singleStack.peek()
                     navigate(data.first, data.second, backStack = false)
+                } else if (miniPlayer.playsInBackground) {
+                    moveTaskToBack(true) // Closing the app would end the sound
                 } else if (!miniPlayer.enterPictureInPicture()) {
                     finish()
                 }

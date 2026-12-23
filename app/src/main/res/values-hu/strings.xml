@@ -21,7 +21,6 @@
     <string name="streamerInfo_highlights_tab">Kiemelt</string>
     <string name="streamerInfo_description">Nem található leírás</string>
     <string name="menu_external">Külső lejátszó használata</string>
-    <string name="menu_profile">Profil</string>
     <string name="menu_sleep">Alvási időzítő</string>
     <string name="menu_share">Megosztás</string>
     <string name="options">Opciók</string>
@@ -125,7 +124,6 @@
     <string name="router_vod_error">VOD betöltése nem sikerült.</string>
     <string name="router_nonexistent_user">Ez a felhasználó nem létezik.</string>
     <string name="router_channel_error">Csatorna betöltése nem sikerült.</string>
-    <string name="action_settings">Beállítások</string>
     <string name="yesterday">Tegnap</string>
     <string name="title_activity_streamer_info">Csatorna</string>
     <string name="menu_options">Opciók</string>

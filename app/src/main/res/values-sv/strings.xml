@@ -25,7 +25,6 @@
     <string name="settings_stream_player_summary">Aktuell tittarsiffra, spelarens beteende</string>
     <string name="preview_game_viewers">1337 tittare</string>
     <string name="preview_stream_game_and_viewers">1337 tittare - Spelets titel</string>
-    <string name="action_settings">Inställningar</string>
     <string name="settings_activity_title">Inställningar</string>
     <string name="navigation_drawer_settings_title">Inställningar</string>
     <string name="navigation_drawer_search_title">Sök</string>
@@ -68,7 +67,6 @@
     <string name="chat_only">Bara chatt</string>
     <string name="audio_only">Bara ljud</string>
     <string name="menu_external">Använd extern spelare</string>
-    <string name="menu_profile">Profil</string>
     <string name="streamerInfo_description">Ingen beskrivning hittades</string>
     <string name="streamerInfo_highlights_tab">Höjdpunkter</string>
     <string name="streamerInfo_broadcasts_tab">Sändningar</string>

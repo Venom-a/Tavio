@@ -8,7 +8,6 @@
     <string name="today">ଆଜି</string>
     <string name="yesterday">ଗତକାଲି</string>
     <string name="streamerInfo_desc_tab">ଵର୍ଣ୍ଣନା</string>
-    <string name="menu_profile">ପ୍ରୋଫାଇଲ୍</string>
     <string name="menu_options">ଵିକଳ୍ପ</string>
     <string name="options">ଵିକଳ୍ପ</string>
     <string name="audio_only">କେଵଳ ଅଡ଼ିଓ</string>
@@ -28,7 +27,6 @@
     <string name="black_theme_name">କଳା</string>
     <string name="night_theme_name">ରାତ୍ରି</string>
     <string name="done">ହେଲା</string>
-    <string name="action_settings">ସେଟିଂ</string>
     <string name="available_qualities">ଗୁଣଵତ୍ତା ସେଟିଂ</string>
     <string name="stream_fullscreen">ପୂର୍ଣ୍ଣସ୍କ୍ରୀନ୍</string>
     <string name="preview_stream_display_name">ନାମ</string>

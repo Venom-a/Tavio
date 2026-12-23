@@ -14,7 +14,6 @@
     <string name="retry">மீண்டும் முயற்சிக்கவும்</string>
     <string name="minutes_short">மீ</string>
     <string name="hours_short">ம</string>
-    <string name="action_settings">அமைப்புகள்</string>
     <string name="settings_activity_title">அமைப்புகள்</string>
     <string name="subscription_card_displayName">பெயர்</string>
     <string name="content_desc_twitchProfileBanner_imageView">பயனரின் குறிப்பிட்ட சுயவிவர பேனர்</string>
@@ -33,7 +32,6 @@
     <string name="streamerInfo_chat_tab">அரட்டை</string>
     <string name="streamerInfo_description">எந்த விளக்கமும் கிடைக்கவில்லை</string>
     <string name="menu_external">வெளிப்புற பிளேயரைப் பயன்படுத்தவும்</string>
-    <string name="menu_profile">சுயவிவரம்</string>
     <string name="menu_sleep">தூக்க நேரங்குறிகருவி</string>
     <string name="menu_share">பங்கு</string>
     <string name="menu_options">விருப்பங்கள்</string>

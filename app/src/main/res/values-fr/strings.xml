@@ -8,7 +8,6 @@
     <string name="enabled">Activé</string>
     <string name="minutes_short">min</string>
     <string name="hours_short">h</string>
-    <string name="action_settings">Paramètres</string>
     <string name="settings_activity_title">Paramètres</string>
     <string name="subscription_card_displayName">Nom</string>
     <string name="content_desc_twitchProfileBanner_imageView">La bannière du profil définie par l\'utilisateur</string>
@@ -28,7 +27,6 @@
     <!-- UniformMainActivity -->
     <!-- LiveStreamActivity -->
     <string name="menu_external">Utiliser un lecteur externe</string>
-    <string name="menu_profile">Profil</string>
     <string name="menu_sleep">Minuterie d\'arrêt programmé</string>
     <string name="menu_options">Options</string>
     <string name="options">Options</string>

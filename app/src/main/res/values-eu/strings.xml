@@ -108,7 +108,6 @@
     <string name="audio_only">Audioa bakarrik</string>
     <string name="options">Aukerak</string>
     <string name="menu_options">Aukerak</string>
-    <string name="menu_profile">Profila</string>
     <string name="streamerInfo_description">Ez da deskribapenik aurkitu</string>
     <string name="streamerInfo_highlights_tab">Nabarmenduak</string>
     <string name="streamerInfo_broadcasts_tab">Jarioak</string>
@@ -121,7 +120,6 @@
     <string name="vods">Bideoak</string>
     <string name="subscription_card_displayName">Izena</string>
     <string name="settings_activity_title">Ezarpenak</string>
-    <string name="action_settings">Ezarpenak</string>
     <string name="hours_short">o</string>
     <string name="minutes_short">m</string>
     <string name="enabled">Aktibatuta</string>

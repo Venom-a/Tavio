@@ -9,6 +9,7 @@
     <attr name="secondaryTextColor" format="color" />
     <attr name="disabledTextColor" format="color" />
     <attr name="backgroundColor" format="color" />
+    <attr name="chatMenuColor" format="color" />
     <!-- Accent shade that stays readable as text on the background -->
     <attr name="accentTextColor" format="color" />
     <!-- Accent shade that stays visible on top of colorPrimary(Dark) -->

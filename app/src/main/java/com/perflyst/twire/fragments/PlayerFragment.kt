@@ -10,6 +10,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
@@ -49,6 +50,7 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaItem.LiveConfiguration
@@ -64,9 +66,6 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerControlView
 import androidx.media3.ui.PlayerView
 import androidx.media3.ui.PlayerView.ControllerVisibilityListener
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.balysv.materialripple.MaterialRippleLayout
 import com.bumptech.glide.Glide
 import com.bumptech.glide.signature.ObjectKey
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -77,25 +76,20 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.perflyst.twire.PlaybackService
 import com.perflyst.twire.R
-import com.perflyst.twire.activities.ChannelFragment
 import com.perflyst.twire.activities.PlayingVideo
 import com.perflyst.twire.activities.StartUpActivity
 import com.perflyst.twire.activities.stream.VideoFragment
-import com.perflyst.twire.adapters.PanelAdapter
 import com.perflyst.twire.adblock.AdBlock
 import com.perflyst.twire.adblock.AdBlocker
 import com.perflyst.twire.adblock.StreamSessions
 import com.perflyst.twire.chat.ChatManager
 import com.perflyst.twire.databinding.FragmentStreamBinding
 import com.perflyst.twire.databinding.QualityItemBinding
-import com.perflyst.twire.databinding.StreamProfilePreviewBinding
 import com.perflyst.twire.databinding.StreamSettingsBinding
 import com.perflyst.twire.misc.ResizeHeightAnimation
 import com.perflyst.twire.misc.ResizeWidthAnimation
 import com.perflyst.twire.misc.Utils
-import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.misc.popBackStack
-import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.model.Quality
 import com.perflyst.twire.model.SleepTimer
 import com.perflyst.twire.model.SleepTimer.SleepTimerDelegate
@@ -115,7 +109,6 @@ import com.perflyst.twire.service.Settings.streamPlayerRuntime
 import com.perflyst.twire.service.Settings.streamPlayerShowNavigationBar
 import com.perflyst.twire.service.Settings.streamPlayerShowViewerCount
 import com.perflyst.twire.service.Settings.streamPlayerType
-import com.perflyst.twire.tasks.GetPanelsTask
 import com.perflyst.twire.tasks.GetStreamURL
 import com.perflyst.twire.tasks.GetStreamViewersTask
 import com.perflyst.twire.utils.Constants
@@ -137,7 +130,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     Player.Listener {
     private val fetchViewCountHandler = Handler()
     private val vodHandler = Handler()
-    private val qualityOptions = HashMap<String, TextView>()
+    private val qualityOptions = HashMap<String, CheckedTextView>()
     private val fetchViewCountDelay = 1000 * 60 // A minute
 
     @JvmField
@@ -174,7 +167,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     private lateinit var mPlayPauseWrapper: ConstraintLayout
     private lateinit var mPauseIcon: ImageView
     private lateinit var mPlayIcon: ImageView
-    private lateinit var mQualityButton: ImageView
     private lateinit var mFullScreenButton: ImageView
     private lateinit var mPreview: ImageView
     private lateinit var mShowChatButton: ImageView
@@ -185,13 +177,12 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     private var snackbar: Snackbar? = null
     private lateinit var mBufferingView: ProgressView
     private lateinit var mQualityBottomSheet: BottomSheetDialog
-    private lateinit var mProfileBottomSheet: BottomSheetDialog
     private lateinit var mAudioOnlySelector: CheckedTextView
     private lateinit var mMuteSelector: CheckedTextView
     private lateinit var mChatOnlySelector: CheckedTextView
     private lateinit var rootView: ViewGroup
-    private var optionsMenuItem: MenuItem? = null
     private lateinit var mQualityWrapper: LinearLayout
+    private lateinit var mQualityList: LinearLayout
     private lateinit var mOverlay: View
     private lateinit var controlView: PlayerControlView
     private lateinit var orientationListener: OrientationEventListener
@@ -258,7 +249,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         mPlayIcon = mVideoView.findViewById(R.id.ic_play)
         mPauseIcon = mVideoView.findViewById(R.id.ic_pause)
         mPreview = mVideoView.findViewById(R.id.preview)
-        mQualityButton = mVideoView.findViewById(R.id.settings_icon)
         mFullScreenButton = mVideoView.findViewById(R.id.fullscreen_icon)
         mShowChatButton = mVideoView.findViewById(R.id.show_chat_button)
         castingTextView = mVideoView.findViewById(R.id.chromecast_text)
@@ -273,7 +263,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
         setupToolbar()
         setupSpinner()
-        setupProfileBottomSheet()
         setupLandscapeChat()
         setupShowChatButton()
 
@@ -283,16 +272,15 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
         mFullScreenButton.setOnClickListener { v: View? -> toggleFullscreen() }
         mPlayPauseWrapper.setOnClickListener { v: View? ->
-            player!!.setPlayWhenReady(
-                !player!!.getPlayWhenReady()
-            )
+            player?.let { it.playWhenReady = !it.playWhenReady }
         }
 
         onPlayerReady.clear() // These were meant for the previous view
+        isAudioOnlyModeEnabled = savedInstanceState?.getBoolean("audioOnly") ?: false
         if (!continueFromMiniPlayer()) {
             initializePlayer {
                 if (autoPlay || vodId != null) {
-                    startStreamWithQuality(prefStreamQuality)
+                    startStreamWithQuality(wantedQuality)
                 }
             }
         }
@@ -402,6 +390,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                     mVideoInterface.setPadding(0, 0, 0, 0)
                 }
             }.applyToView(view)
+
+        if (isAudioOnlyModeEnabled) showAudioOnlyView()
     }
 
     @RequiresApi(api = Build.VERSION_CODES.S)
@@ -416,6 +406,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         super.onSaveInstanceState(outState)
 
         outState.putBoolean("chatOnlyViewVisible", chatOnlyViewVisible)
+        outState.putBoolean("audioOnly", isAudioOnlyModeEnabled)
     }
 
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
@@ -430,6 +421,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     private val onPlayerReady = ArrayList<Runnable>()
 
     private fun initializePlayer(callback: Runnable) {
+        if (chatOnlyViewVisible) return
+
         if (player != null) {
             callback.run()
             return
@@ -454,6 +447,15 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                     if (view == null || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                         controllerFuture = null
                         onPlayerReady.clear()
+                        result.release()
+                        return
+                    }
+
+                    // The user only wants the chat since then
+                    if (chatOnlyViewVisible) {
+                        controllerFuture = null
+                        onPlayerReady.clear()
+                        result.clearMediaItems()
                         result.release()
                         return
                     }
@@ -486,6 +488,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             controller.setPlaybackSpeed(playbackSpeed)
             PlaybackService.sendSkipSilenceUpdate(controller)
         }
+        updatePIPParameters()
     }
 
     /**
@@ -494,6 +497,11 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
      */
     private fun restoreMediaItem(controller: MediaController) {
         val item = currentMediaItem ?: return
+        // The sound kept playing in the background, so don't interrupt it
+        if (this.isAudioOnlyModeEnabled && controller.playWhenReady && controller.mediaItemCount > 0 &&
+            (controller.playbackState == Player.STATE_READY || controller.playbackState == Player.STATE_BUFFERING)
+        ) return
+
         val vodId = vodId
         if (vodId == null) {
             controller.setMediaItem(item, false)
@@ -521,6 +529,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         currentMediaItem = video.mediaItem
         qualityURLs = video.qualities
         hasPaused = false // It never stopped, so there is nothing to continue on return
+        isAudioOnlyModeEnabled = video.audioOnly
         attachPlayer(video.player)
 
         mPreview.setVisibility(View.INVISIBLE)
@@ -531,7 +540,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         requireView().keepScreenOn = video.player.playWhenReady
         if (video.player.playbackState == Player.STATE_IDLE) video.player.prepare()
         if (vodId != null) vodRunnable.run()
-        updatePIPParameters()
         return true
     }
 
@@ -547,7 +555,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         val qualities = qualityURLs ?: return false
         val page = parentFragment ?: return false
         val miniPlayer = (activity as? StartUpActivity)?.miniPlayer ?: return false
-        if (!player.playWhenReady || this.isAudioOnlyModeEnabled || castingViewVisible) return false
+        if (!player.playWhenReady || chatOnlyViewVisible || castingViewVisible) return false
 
         player.removeListener(this)
         vodHandler.removeCallbacks(vodRunnable)
@@ -558,12 +566,24 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
         miniPlayer.show(
             PlayingVideo(
-                videoKey, page.javaClass, page.requireArguments(), player, future, mediaItem, qualities
+                videoKey, page.javaClass, page.requireArguments(), player, future, mediaItem, qualities,
+                this.isAudioOnlyModeEnabled
             )
         )
         return true
     }
 
+    /** Lets go of the player and also ends what it is playing */
+    private fun stopPlayer() {
+        player?.let {
+            it.clearMediaItems()
+            // The player is shared, so the next video must not start muted
+            AdBlocker.setVolume(it, 1f)
+        }
+        releasePlayer()
+    }
+
+    /** Lets go of the player, which can keep playing in the background */
     private fun releasePlayer() {
         if (player == null) return
         MediaController.releaseFuture(controllerFuture!!)
@@ -573,8 +593,9 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         updatePIPParameters()
     }
 
-    val playWhenReady: Boolean
-        get() = player?.playWhenReady ?: false
+    /** Without a picture there is nothing to show in a small window: the sound plays on by itself */
+    val canEnterPictureInPicture: Boolean
+        get() = player?.playWhenReady == true && !this.isAudioOnlyModeEnabled
 
     /* Player.Listener implementation */
     override fun onEvents(player: Player, events: Player.Events) {
@@ -640,7 +661,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     }
 
     fun updatePIPParameters() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        // Once this page is gone, these settings belong to whatever is shown instead
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || view == null) return
 
         val videoRect = Rect()
         mVideoView.videoSurfaceView!!.getGlobalVisibleRect(videoRect)
@@ -650,7 +672,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             .setSourceRectHint(videoRect)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            builder.setAutoEnterEnabled(player?.getPlayWhenReady() ?: false)
+            builder.setAutoEnterEnabled(canEnterPictureInPicture)
         }
 
         mActivity.setPictureInPictureParams(builder.build())
@@ -662,8 +684,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         if (canGoBack && moveToMiniPlayer()) return
 
         mVideoView.setVisibility(View.INVISIBLE)
-        player?.clearMediaItems()
-        releasePlayer()
+        stopPlayer()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -723,8 +744,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         hasPaused = true
 
         mQualityBottomSheet.dismiss()
-
-        mProfileBottomSheet.dismiss()
 
         ChatManager.instance?.setPreviousProgress()
     }
@@ -824,18 +843,10 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         startActivity(Intent.createChooser(sharingIntent, "Share via"))
     }
 
-    private fun profileButtonClicked() {
-        mProfileBottomSheet.show()
-    }
-
     private fun sleepButtonClicked() {
         if (sleepTimer == null) {
             sleepTimer = SleepTimer(object : SleepTimerDelegate {
                 override fun onTimesUp() {
-                    // If in audio-only mode, just disable the view without restarting the stream
-                    if (isAudioOnlyModeEnabled) {
-                        disableAudioOnlyView()
-                    }
                     // Pause the current player
                     if (player != null) {
                         player?.pause()
@@ -898,13 +909,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         super.onCreateOptionsMenu(menu, inflater)
         inflater.inflate(R.menu.menu_stream, menu)
-        optionsMenuItem = menu.findItem(R.id.menu_item_options)
-        optionsMenuItem!!.isVisible = chatOnlyViewVisible
-        optionsMenuItem!!.setOnMenuItemClickListener { menuItem: MenuItem? ->
-            mQualityButton.performClick()
-            true
-        }
-
         menu.findItem(R.id.menu_item_playback).isVisible = vodId != null
     }
 
@@ -916,23 +920,13 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
         val itemId = item.itemId
         when (itemId) {
-            R.id.menu_item_sleep -> {
-                sleepButtonClicked()
+            R.id.menu_item_options -> {
+                mQualityBottomSheet.show()
                 return true
             }
 
             R.id.menu_item_share -> {
                 shareButtonClicked()
-                return true
-            }
-
-            R.id.menu_item_profile -> {
-                profileButtonClicked()
-                return true
-            }
-
-            R.id.menu_item_external -> {
-                playWithExternalPlayer()
                 return true
             }
 
@@ -1247,7 +1241,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                 }
 
                 playUrl(qualityURLs!![quality]!!.url)
-                showQualities()
+                if (!this.isAudioOnlyModeEnabled) showQualities()
                 updateSelectedQuality(quality)
                 showPauseIcon()
                 Timber.d("Starting Stream With a quality on $quality for ${mUserInfo!!.displayName}")
@@ -1274,9 +1268,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                     updateQualitySelections(url)
                     qualityURLs = url
 
-                    if (!this.isAudioOnlyModeEnabled) {
-                        startStreamWithQuality(prefStreamQuality)
-                    }
+                    startStreamWithQuality(wantedQuality)
                 } else {
                     playbackFailed()
                 }
@@ -1388,14 +1380,16 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     }
 
     private fun playWithExternalPlayer() {
-        if (currentMediaItem!!.localConfiguration == null) {
+        // The settings can be opened before the stream is loaded
+        val uri = currentMediaItem?.localConfiguration?.uri
+        if (uri == null) {
             Toast.makeText(context, R.string.error_external_playback_failed, Toast.LENGTH_LONG)
                 .show()
             return
         }
 
         val intent = Intent(Intent.ACTION_VIEW)
-        intent.setDataAndType(currentMediaItem!!.localConfiguration!!.uri, "video/*")
+        intent.setDataAndType(uri, "video/*")
         startActivity(Intent.createChooser(intent, getString(R.string.stream_external_play_using)))
     }
 
@@ -1405,33 +1399,18 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     private fun updateSelectedQuality(quality: String?) {
         //TODO: Bad design
         if (quality == null) {
-            resetQualityViewBackground(null)
+            checkQualityView(null)
         } else {
-            resetQualityViewBackground(qualityOptions[quality])
+            checkQualityView(qualityOptions[quality])
         }
     }
 
     /**
-     * Resets the background color of all the select quality views in the bottom dialog
+     * Puts the check mark next to the selected quality only
      */
-    private fun resetQualityViewBackground(selected: TextView?) {
+    private fun checkQualityView(selected: CheckedTextView?) {
         for (v in qualityOptions.values) {
-            if (v == selected) {
-                v.setBackgroundColor(
-                    Service.getColorAttribute(
-                        R.attr.navigationDrawerHighlighted,
-                        R.color.grey_300,
-                        requireContext()
-                    )
-                )
-            } else {
-                v.setBackgroundColor(
-                    ContextCompat.getColor(
-                        requireContext(),
-                        com.balysv.materialripple.R.color.transparent
-                    )
-                )
-            }
+            v.isChecked = v == selected
         }
     }
 
@@ -1439,109 +1418,41 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
      * Adds the available qualities for a stream to the spinner menu
      */
     private fun updateQualitySelections(availableQualities: MutableMap<String, Quality>) {
-        for (view in qualityOptions.values) {
-            mQualityWrapper.removeView(view.parent as MaterialRippleLayout?)
-        }
+        mQualityList.removeAllViews()
+        qualityOptions.clear()
 
         for (entry in availableQualities.entries) {
             val quality: Quality = entry.value
             val qualityKey: String = entry.key
-            if (qualityKey == "audio_only") continue
+            if (qualityKey == QUALITY_AUDIO_ONLY) continue
 
-            val binding = QualityItemBinding.inflate(layoutInflater)
-            val layout = binding.root
-            val textView = layout.getChildAt(0) as TextView
+            val textView = QualityItemBinding.inflate(layoutInflater, mQualityList, false).root
             textView.text =
                 if (quality.name == "Auto") getString(R.string.quality_auto) else quality.name
 
             setQualityOnClick(textView, qualityKey)
             qualityOptions[qualityKey] = textView
-            mQualityWrapper.addView(layout)
+            mQualityList.addView(textView)
         }
     }
 
     /**
      * Sets an OnClickListener on a select quality view (From bottom dialog).
-     * The Listener starts the stream with a new quality setting and updates the background for the select quality views in the bottom dialog
+     * The Listener starts the stream with a new quality setting and moves the check mark in the bottom dialog
      */
-    private fun setQualityOnClick(qualityView: TextView, quality: String) {
+    private fun setQualityOnClick(qualityView: CheckedTextView, quality: String) {
         qualityView.setOnClickListener { v: View? ->
             // don´t set audio only mode as default
-            if (quality != "audio_only") {
+            if (quality != QUALITY_AUDIO_ONLY) {
                 prefStreamQuality = quality
             }
             // don`t allow to change the Quality when using audio only Mode
             if (!this.isAudioOnlyModeEnabled) {
                 startStreamWithQuality(quality)
-                resetQualityViewBackground(qualityView)
+                checkQualityView(qualityView)
                 mQualityBottomSheet.dismiss()
             }
         }
-    }
-
-    private fun getDefaultBottomSheetBehaviour(bottomSheetView: View): BottomSheetBehavior<View?> {
-        val behavior = BottomSheetBehavior.from(bottomSheetView.parent as View)
-        behavior.peekHeight = requireActivity().resources.displayMetrics.heightPixels / 3
-        return behavior
-    }
-
-    private fun setupProfileBottomSheet() {
-        val profileBinding = StreamProfilePreviewBinding.inflate(layoutInflater)
-        val v = profileBinding.root
-        mProfileBottomSheet = BottomSheetDialog(requireContext())
-        mProfileBottomSheet.setContentView(v)
-        val behavior = getDefaultBottomSheetBehaviour(v)
-
-        mProfileBottomSheet.setOnDismissListener { dialogInterface: DialogInterface? ->
-            behavior.setState(
-                BottomSheetBehavior.STATE_COLLAPSED
-            )
-        }
-
-        val mNameView = profileBinding.twitchName
-        val mFollowers = profileBinding.txtFollowers
-        val mFullProfileButton = profileBinding.fullProfileIcon
-        val mPanelsRecyclerView = profileBinding.panelRecyclerview
-
-        mNameView.text = mUserInfo!!.displayName
-
-        Execute.background(
-            { Service.getStreamerInfoFromUserId(mUserInfo!!.userId) },
-            { channelInfo: ChannelInfo? ->
-                if (channelInfo == null) return@background
-                channelInfo.getFollowers({ followers: Int? ->
-                    Utils.setNumber(
-                        mFollowers,
-                        followers!!.toLong()
-                    )
-                }, 0)
-            })
-
-        mFullProfileButton.setOnClickListener { view: View? ->
-            mProfileBottomSheet.dismiss()
-            val args = Bundle()
-            args.putParcelable(getString(R.string.channel_info_intent_object), mUserInfo)
-            navigate(ChannelFragment::class.java, args)
-        }
-
-        setupPanels(mPanelsRecyclerView)
-    }
-
-    private fun setupPanels(recyclerView: RecyclerView) {
-        val mPanelAdapter = PanelAdapter(requireActivity())
-        recyclerView.setLayoutManager(
-            LinearLayoutManager(
-                context,
-                RecyclerView.VERTICAL,
-                false
-            )
-        )
-        recyclerView.setAdapter(mPanelAdapter)
-
-        val mTask = GetPanelsTask(mUserInfo!!.login)
-        Execute.background(
-            mTask
-        ) { panels -> mPanelAdapter.addPanels(panels) }
     }
 
     /**
@@ -1549,14 +1460,18 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
      * Automatically hides the text of the selected Quality
      */
     private fun setupSpinner() {
-        mQualityButton.setOnClickListener { v: View? -> mQualityBottomSheet.show() }
-
         val streamSettingsBinding = StreamSettingsBinding.inflate(layoutInflater)
         mQualityBottomSheet = BottomSheetDialog(requireContext())
         mQualityBottomSheet.setContentView(streamSettingsBinding.root)
 
-        val behavior: BottomSheetBehavior<*> =
-            getDefaultBottomSheetBehaviour(streamSettingsBinding.root)
+        // The dialog's own background would show behind the round corners
+        val sheet = streamSettingsBinding.root.parent as View
+        sheet.setBackgroundColor(Color.TRANSPARENT)
+
+        val behavior = BottomSheetBehavior.from(sheet)
+        // Shows all the options at once, in either orientation
+        val screen = resources.displayMetrics
+        behavior.peekHeight = maxOf(screen.widthPixels, screen.heightPixels)
 
         mQualityBottomSheet.setOnDismissListener { dialogInterface: DialogInterface? ->
             behavior.setState(
@@ -1565,6 +1480,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         }
 
         mQualityWrapper = streamSettingsBinding.qualityWrapper
+        mQualityList = streamSettingsBinding.qualityList
         mAudioOnlySelector = streamSettingsBinding.audioOnlySelector
         mMuteSelector = streamSettingsBinding.muteSelector
         mChatOnlySelector = streamSettingsBinding.chatOnlySelector
@@ -1592,54 +1508,76 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             mQualityBottomSheet.dismiss()
             setChatOnlyView(!chatOnlyViewVisible)
         }
-    }
 
-    private fun initAudioOnlyView() {
-        if (!this.isAudioOnlyModeEnabled) {
-            this.isAudioOnlyModeEnabled = true
-            mVideoView.setVisibility(View.INVISIBLE)
-            mBufferingView.start()
-            //mBufferingView.setVisibility(View.GONE);
-            castingTextView.visibility = View.VISIBLE
-            castingTextView.setText(R.string.stream_audio_only_active)
+        streamSettingsBinding.sleepTimerButton.setOnClickListener {
+            mQualityBottomSheet.dismiss()
+            sleepButtonClicked()
+        }
 
-            showVideoInterface()
-            updateSelectedQuality(null)
-            startStreamWithQuality("audio_only")
-            hideQualities()
+        streamSettingsBinding.externalPlayerButton.setOnClickListener {
+            mQualityBottomSheet.dismiss()
+            playWithExternalPlayer()
         }
     }
 
+    /** The quality to load, now that the picture may not be wanted */
+    private val wantedQuality: String?
+        get() = if (this.isAudioOnlyModeEnabled) QUALITY_AUDIO_ONLY else prefStreamQuality
+
+    /**
+     * Shows the preview in place of the video. The controls stay, as they are the way out of this mode.
+     */
+    private fun showAudioOnlyView() {
+        mAudioOnlySelector.isChecked = true
+        mVideoView.videoSurfaceView?.visibility = View.INVISIBLE
+        mPreview.visibility = View.VISIBLE
+        castingTextView.visibility = View.VISIBLE
+        castingTextView.setText(R.string.stream_audio_only_active)
+
+        updateSelectedQuality(null)
+        hideQualities()
+
+        mVideoView.controllerShowTimeoutMs = 0 // Never hide them by themselves
+        mVideoView.showController()
+        showVideoInterface()
+        updatePIPParameters()
+    }
+
+    /** The preview is hidden again as soon as there is a picture */
     private fun disableAudioOnlyView() {
         if (this.isAudioOnlyModeEnabled) {
             this.isAudioOnlyModeEnabled = false
             mAudioOnlySelector.isChecked = false
-            mVideoView.setVisibility(View.VISIBLE)
+            mVideoView.videoSurfaceView?.visibility = View.VISIBLE
             mBufferingView.visibility = View.VISIBLE
-            Service.bringToBack(mPreview)
             castingTextView.visibility = View.INVISIBLE
 
             showQualities()
+            mVideoView.controllerShowTimeoutMs = PlayerControlView.DEFAULT_SHOW_TIMEOUT_MS
             showVideoInterface()
+            updatePIPParameters()
         }
     }
 
     private fun audioOnlyClicked() {
-        mAudioOnlySelector.isChecked = !mAudioOnlySelector.isChecked
-        if (mAudioOnlySelector.isChecked) {
-            initAudioOnlyView()
-        } else {
+        if (this.isAudioOnlyModeEnabled) {
             stopAudioOnly()
+            return
         }
+
+        this.isAudioOnlyModeEnabled = true
+        if (chatOnlyViewVisible) {
+            setChatOnlyView(false) // This starts the sound as well
+        } else {
+            initializePlayer { startStreamWithQuality(wantedQuality) }
+        }
+        showAudioOnlyView()
     }
 
     private fun muteClicked() {
+        val player = player ?: return
         mMuteSelector.isChecked = !mMuteSelector.isChecked
-        if (mMuteSelector.isChecked) {
-            AdBlocker.setVolume(player!!, 0f)
-        } else {
-            AdBlocker.setVolume(player!!, 1f)
-        }
+        AdBlocker.setVolume(player, if (mMuteSelector.isChecked) 0f else 1f)
     }
 
     private fun stopAudioOnly() {
@@ -1654,10 +1592,6 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             // resume the stream
             player!!.play()
         }
-    }
-
-    private fun stopAudioOnlyNoServiceCall() {
-        disableAudioOnlyView()
     }
 
     private fun setChatOnlyView(enabled: Boolean) {
@@ -1701,8 +1635,10 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             )
         )
 
-        releasePlayer()
-        if (optionsMenuItem != null) optionsMenuItem!!.isVisible = true
+        // Only the chat is left, so nothing should play here, in the mini player or in the background
+        disableAudioOnlyView()
+        stopPlayer()
+        mMuteSelector.isVisible = false
 
         updateSelectedQuality(null)
         hideQualities()
@@ -1727,13 +1663,13 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             )
         )
 
+        mMuteSelector.isVisible = true
+
         if (!castingViewVisible) {
             initializePlayer {
-                startStreamWithQuality(prefStreamQuality)
+                startStreamWithQuality(wantedQuality)
             }
         }
-
-        optionsMenuItem!!.isVisible = false
     }
 
     override fun onPictureInPictureModeChanged(enabled: Boolean) {
@@ -1819,6 +1755,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
     companion object {
         private const val SHOW_TIMEOUT = 3000
+        private const val QUALITY_AUDIO_ONLY = "audio_only"
 
         private var rightInset = 0
         private var pipDisabling = false // Tracks the PIP disabling animation.
