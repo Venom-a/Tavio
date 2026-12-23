@@ -39,6 +39,18 @@ Tavio is a Twitch stream player and browser for Android phones and tablets. Watc
 
 ## Download
 
+**With F-Droid**, which also installs new versions for you:
+
+1. Open [this link](https://fdroid.link/#https://venom-a.github.io/Tavio/fdroid/repo?fingerprint=CE7E793AEC71B1825C7B2CA4DD74C363918AB756B331A600151A416A32150837) on your phone, or add this address in F-Droid under **Settings → Repositories**:
+   ```
+   https://venom-a.github.io/Tavio/fdroid/repo?fingerprint=CE7E793AEC71B1825C7B2CA4DD74C363918AB756B331A600151A416A32150837
+   ```
+2. Search for Tavio and install it.
+
+This is Tavio's own repository, so F-Droid only finds the app after you add it.
+
+**Without F-Droid:**
+
 1. Open the [latest release](https://github.com/Venom-a/Tavio/releases/latest).
 2. Download the file ending in `.apk`.
 3. Open it on your phone and allow the install.
