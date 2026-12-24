@@ -1,0 +1,231 @@
+{
+  "repo": {
+    "timestamp": 1798140450000,
+    "version": 20002,
+    "name": "Tavio",
+    "icon": "icon.png",
+    "address": "https://venom-a.github.io/Tavio/fdroid/repo",
+    "description": "The official repository of Tavio, an open source Twitch client for Android. Every version comes from https://github.com/Venom-a/Tavio/releases"
+  },
+  "requests": {
+    "install": [],
+    "uninstall": []
+  },
+  "apps": [
+    {
+      "allowedAPKSigningKeys": [
+        "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837"
+      ],
+      "antiFeatures": [
+        "NonFreeNet"
+      ],
+      "authorName": "Venom-a",
+      "categories": [
+        "Internet",
+        "Multimedia"
+      ],
+      "changelog": "https://github.com/Venom-a/Tavio/releases",
+      "suggestedVersionName": "1.4.1",
+      "suggestedVersionCode": "547",
+      "donate": "https://ko-fi.com/venom21",
+      "license": "GPL-3.0-only",
+      "name": "Tavio",
+      "sourceCode": "https://github.com/Venom-a/Tavio",
+      "webSite": "https://github.com/Venom-a/Tavio",
+      "added": 1798123861000,
+      "packageName": "io.github.venom_a.tavio",
+      "lastUpdated": 1798140449000,
+      "localized": {
+        "en-US": {
+          "description": "Tavio is a free, open source Twitch client for Android. Watch live streams, past broadcasts and clips in a lightweight Twitch player, and chat with your Twitch account.\n\nWatch\n- Live streams, VODs, highlights and clips\n- Mini player and picture-in-picture\n- Audio-only mode, background playback and a sleep timer\n- Playback speed and silence skipping\n- Ad block that looks for a copy of the live stream without ads, or hides the ad\n\nChat\n- 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes\n- Replies, mentions and badges\n- Earlier messages when you open a live chat\n- Chat replay for past broadcasts\n\nFind streams\n- See which of your followed channels are live\n- Search streams, streamers and categories\n- Dark and light themes\n\nTavio needs a Twitch account. It is based on Twire and is not affiliated with Twitch.\n",
+          "icon": "icon_7PEkvjUHeWn6I1NGP2xXDdU7Y3A5lU980N-P6Giz8fg=.png",
+          "name": "Tavio",
+          "phoneScreenshots": [
+            "1_stream_and_chat.jpg",
+            "2_following.jpg",
+            "3_mini_player.jpg",
+            "4_search.jpg",
+            "5_channels.jpg"
+          ],
+          "summary": "Open source Twitch client for Android with 7TV, BTTV and FFZ emotes",
+          "whatsNew": "- Tap the \"Replying to\" line above a chat message to scroll to the original message\n- The menu with Reply, Mention and Duplicate message now opens when you hold a message, not when you tap it\n- The chat stands still while your finger is on it\n"
+        }
+      }
+    }
+  ],
+  "packages": {
+    "io.github.venom_a.tavio": [
+      {
+        "added": 1798140449000,
+        "apkName": "Tavio-1.4.1.apk",
+        "features": [
+          "android.hardware.wifi"
+        ],
+        "hash": "593ad4dbc95002599f7676da84ad8ee60f4c526f22b10073709fc0e55d2a4f8e",
+        "hashType": "sha256",
+        "minSdkVersion": 21,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "io.github.venom_a.tavio",
+        "sig": "ba7ebec46643ba6ab5f50d05dfd17b5b",
+        "signer": "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837",
+        "size": 16115344,
+        "targetSdkVersion": 35,
+        "uses-permission": [
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 547,
+        "versionName": "1.4.1"
+      },
+      {
+        "added": 1798135440000,
+        "apkName": "Tavio-1.4.0.apk",
+        "features": [
+          "android.hardware.wifi"
+        ],
+        "hash": "4225ea0605ecb7853d8383d7bd416a280af0e68776ef1bd6ed48ab71c4343fd2",
+        "hashType": "sha256",
+        "minSdkVersion": 21,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "io.github.venom_a.tavio",
+        "sig": "ba7ebec46643ba6ab5f50d05dfd17b5b",
+        "signer": "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837",
+        "size": 16112294,
+        "targetSdkVersion": 35,
+        "uses-permission": [
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 546,
+        "versionName": "1.4.0"
+      },
+      {
+        "added": 1798123861000,
+        "apkName": "Tavio-1.3.0.apk",
+        "features": [
+          "android.hardware.wifi"
+        ],
+        "hash": "cb15206eafdab9d290d1d6617a0f36b810a50cafb0197888be4c890d9f74aff3",
+        "hashType": "sha256",
+        "minSdkVersion": 21,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "io.github.venom_a.tavio",
+        "sig": "ba7ebec46643ba6ab5f50d05dfd17b5b",
+        "signer": "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837",
+        "size": 16108744,
+        "targetSdkVersion": 35,
+        "uses-permission": [
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_WIFI_STATE",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 545,
+        "versionName": "1.3.0"
+      }
+    ]
+  }
+}

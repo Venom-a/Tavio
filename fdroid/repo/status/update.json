@@ -1,0 +1,37 @@
+{
+  "/etc/issue.net": "Ubuntu 26.04.1 LTS",
+  "antiFeatures": {
+    "NonFreeNet": {
+      "apps": [
+        "io.github.venom_a.tavio"
+      ]
+    }
+  },
+  "apksigner": "/usr/local/lib/android/sdk/build-tools/37.0.0/apksigner",
+  "archivePolicy0": [],
+  "commandLine": [
+    "/home/runner/work/_temp/fdroid/bin/fdroid update",
+    "--pretty"
+  ],
+  "disabled": [],
+  "endTimestamp": 1798140453926,
+  "failedBuilds": {},
+  "jarsigner": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/jarsigner",
+  "keytool": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/keytool",
+  "needsUpdate": [],
+  "noPackages": [],
+  "noUpdateCheck": [
+    "io.github.venom_a.tavio"
+  ],
+  "stages": {
+    "delete_disabled_builds": 1798140447003,
+    "index.make repo": 1798140450680,
+    "prepare_apps repo": 1798140449674,
+    "process_apks": 1798140447003,
+    "read_added_date_from_all_apks": 1798140449674,
+    "remove_apks": 1798140449673,
+    "scan_repo_files": 1798140449673
+  },
+  "startTimestamp": 1798140446000,
+  "subcommand": "update"
+}

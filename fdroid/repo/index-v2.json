@@ -1,0 +1,293 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "Tavio"
+    },
+    "description": {
+      "en-US": "The official repository of Tavio, an open source Twitch client for Android. Every version comes from https://github.com/Venom-a/Tavio/releases"
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "efd0a5ddd5e4a498f458979c6ae5d4672582224b1eb0e0afb4f89b739aaf0b20",
+        "size": 3077
+      }
+    },
+    "address": "https://venom-a.github.io/Tavio/fdroid/repo",
+    "timestamp": 1798140450000,
+    "categories": {
+      "Internet": {
+        "name": {
+          "en-US": "Internet"
+        }
+      },
+      "Multimedia": {
+        "name": {
+          "en-US": "Multimedia"
+        }
+      }
+    }
+  },
+  "packages": {
+    "io.github.venom_a.tavio": {
+      "metadata": {
+        "added": 1798123861000,
+        "categories": [
+          "Internet",
+          "Multimedia"
+        ],
+        "changelog": "https://github.com/Venom-a/Tavio/releases",
+        "lastUpdated": 1798140449000,
+        "license": "GPL-3.0-only",
+        "sourceCode": "https://github.com/Venom-a/Tavio",
+        "webSite": "https://github.com/Venom-a/Tavio",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/io.github.venom_a.tavio/en-US/phoneScreenshots/1_stream_and_chat.jpg",
+                "sha256": "656afbe48bc9e2a15b49318f06c9e5bf09172007d0b8ce370cce9f664219b3a4",
+                "size": 170895
+              },
+              {
+                "name": "/io.github.venom_a.tavio/en-US/phoneScreenshots/2_following.jpg",
+                "sha256": "d1abdb75d09acc8142aabb11f37884db6d61852924ff792148ab1d2330dc1f4e",
+                "size": 189482
+              },
+              {
+                "name": "/io.github.venom_a.tavio/en-US/phoneScreenshots/3_mini_player.jpg",
+                "sha256": "95ac86b4204b6a61c2ceb3f10bbf71d5d809bf9c77654a6cbed29046c8c19f2f",
+                "size": 211184
+              },
+              {
+                "name": "/io.github.venom_a.tavio/en-US/phoneScreenshots/4_search.jpg",
+                "sha256": "7a012f0231db6151aecfddd5af5fd3c176cbe7c73b63fec595800149468c2ac5",
+                "size": 149191
+              },
+              {
+                "name": "/io.github.venom_a.tavio/en-US/phoneScreenshots/5_channels.jpg",
+                "sha256": "0bbd2573192800f43fcc0876e4d7644de4e8a5daef93aa03cc35efd5dffd8166",
+                "size": 169857
+              }
+            ]
+          }
+        },
+        "authorName": "Venom-a",
+        "name": {
+          "en-US": "Tavio"
+        },
+        "summary": {
+          "en-US": "Open source Twitch client for Android with 7TV, BTTV and FFZ emotes"
+        },
+        "description": {
+          "en-US": "Tavio is a free, open source Twitch client for Android. Watch live streams, past broadcasts and clips in a lightweight Twitch player, and chat with your Twitch account.\n\nWatch\n- Live streams, VODs, highlights and clips\n- Mini player and picture-in-picture\n- Audio-only mode, background playback and a sleep timer\n- Playback speed and silence skipping\n- Ad block that looks for a copy of the live stream without ads, or hides the ad\n\nChat\n- 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes\n- Replies, mentions and badges\n- Earlier messages when you open a live chat\n- Chat replay for past broadcasts\n\nFind streams\n- See which of your followed channels are live\n- Search streams, streamers and categories\n- Dark and light themes\n\nTavio needs a Twitch account. It is based on Twire and is not affiliated with Twitch.\n"
+        },
+        "donate": [
+          "https://ko-fi.com/venom21"
+        ],
+        "icon": {
+          "en-US": {
+            "name": "/io.github.venom_a.tavio/en-US/icon_7PEkvjUHeWn6I1NGP2xXDdU7Y3A5lU980N-P6Giz8fg=.png",
+            "sha256": "ecf124be35077969fa2353463f6c570dd53b637039954f7cd0df8fe868b3f1f8",
+            "size": 2221
+          }
+        },
+        "preferredSigner": "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837"
+      },
+      "versions": {
+        "593ad4dbc95002599f7676da84ad8ee60f4c526f22b10073709fc0e55d2a4f8e": {
+          "added": 1798140449000,
+          "file": {
+            "name": "/Tavio-1.4.1.apk",
+            "sha256": "593ad4dbc95002599f7676da84ad8ee60f4c526f22b10073709fc0e55d2a4f8e",
+            "size": 16115344
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "1.4.1",
+            "versionCode": 547,
+            "features": [
+              {
+                "name": "android.hardware.wifi"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 21,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "antiFeatures": {
+            "NonFreeNet": {
+              "en-US": "Needs Twitch, which is not free software."
+            }
+          },
+          "whatsNew": {
+            "en-US": "- Tap the \"Replying to\" line above a chat message to scroll to the original message\n- The menu with Reply, Mention and Duplicate message now opens when you hold a message, not when you tap it\n- The chat stands still while your finger is on it\n"
+          }
+        },
+        "4225ea0605ecb7853d8383d7bd416a280af0e68776ef1bd6ed48ab71c4343fd2": {
+          "added": 1798135440000,
+          "file": {
+            "name": "/Tavio-1.4.0.apk",
+            "sha256": "4225ea0605ecb7853d8383d7bd416a280af0e68776ef1bd6ed48ab71c4343fd2",
+            "size": 16112294
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "1.4.0",
+            "versionCode": 546,
+            "features": [
+              {
+                "name": "android.hardware.wifi"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 21,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "antiFeatures": {
+            "NonFreeNet": {
+              "en-US": "Needs Twitch, which is not free software."
+            }
+          }
+        },
+        "cb15206eafdab9d290d1d6617a0f36b810a50cafb0197888be4c890d9f74aff3": {
+          "added": 1798123861000,
+          "file": {
+            "name": "/Tavio-1.3.0.apk",
+            "sha256": "cb15206eafdab9d290d1d6617a0f36b810a50cafb0197888be4c890d9f74aff3",
+            "size": 16108744
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "1.3.0",
+            "versionCode": 545,
+            "features": [
+              {
+                "name": "android.hardware.wifi"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 21,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "ce7e793aec71b1825c7b2ca4dd74c363918ab756b331a600151a416a32150837"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "antiFeatures": {
+            "NonFreeNet": {
+              "en-US": "Needs Twitch, which is not free software."
+            }
+          }
+        }
+      }
+    }
+  }
+}

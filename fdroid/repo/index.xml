@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fdroid>
+	<repo icon="icon.png" name="Tavio" pubkey="308204c5308202ada003020102020800bfec443360ab83300d06092a864886f70d01010c05003010310e300c06035504031305546176696f3020170d3236313232333136313535335a180f32313236313132393136313535335a3010310e300c06035504031305546176696f30820222300d06092a864886f70d01010105000382020f003082020a0282020100af173feafe7d4d8b74b888dc8036be0c8e7914d8ac6e4271b7a607fd22264a4caeba457e0c6b88c183e9fad9e467529995a3d53f8340389f87590f839cce89de60ba8be45243b93760927b19b166cc0a0d89ac5fee709086bde2550ba9be69b814b304d56f2f34c014572af0fb3b48e1f006be7cc92d55f36591c00d8cf7e64b27807aefdf8d1971c7cad9df8a09a448602726e6f3dc4a93b04f6c5460519e1de4bf95d0e447ccbb4629b82aba8396ccd2e77201a3b4548057a4ed574ec3910316dbb8229052e4d24bda78b286716c2dd39ac75f8edeb04aa3d6153450107739b15c6209f8955df96305475284b1ed79fe3eb602547acee7f2cbe40e5168db95b471716ef010c4258c0881edc4a6c489e38f90a10f2fd7cb5798c5c9dac55f434f4d1c3600a69d4ab823a7131844789a2a5d02f6a86bc1cb2d7cddd9e736677c084b4906ee7e109af0043c528931f8be3d6e73be5d6747ebc92dc9cfbd87d36bb8d0844032c86fafe01763456db2f3e257a437e408b138c76936d4d4ce83375fc7aa257fa88c08d25ed9a3cfbd510b6383e04aa791d886fc9133f1c55e775aa32ea489ed80991001f04cdae98c4ce311431ed56dc648d738a084e61dd1c3504f84db6c03250b9fb48efc27362d8352d458b41a348f90302a134a26fc1cdb433a2b31fde9c980f670a15d2d4300bac41a6a903d26bf147e8f37bc32d1f735b1690203010001a321301f301d0603551d0e04160414220641b965fad1adfe94712490fde0d2fbc6fb66300d06092a864886f70d01010c05000382020100295a847cbd69a8b535305930c6f1670d3c2d50028205d4db7e4593962d750deddbda870485d22902ad9b441815433e2ae7507aacf7b9fefc86532f75994e792d150f40bcd8e950b9ed8fcc2c57efcf334feb0dfe5248f320068d101d432ea0eafe25c9effbacb2df35fedff15c47bebe2708039dd72d64896fe4f0a6d99c386feed47ed88616fabd708efece2802b5155512eaa834d976b208fec491bd5541b1b0944ad199c0e33744731b154a75ece77993d4dd443e37c9e0b36bc10a1f32a85063500713646203b8c1b3e44ab3b59b38a2e95c29c1aaf589c3dc4270fe427ddd3f8c969a8424cde7ee8e6ba03df84d1a8fb4025a2082f159b6b9a34eb1896787ac01d4dbc7d332a57e43da2e37825909f185635b79ac34478b05f096ee5ced70ab7c6c35678cce9883cb0ff7855bf3770fe00e5af2184f9dcb139473ed3002ed5b2f0dd2858de96f668ff99df435e947ae48bb86e24529b64b8ed93748f8d2783e61b4ba318e9380f9c51c1474081d76782a62997a803f4d1ef95a468e02b43ce47c021fecf332465d965de79acc142aed16430a4f58121c2d1c3dbfb11ec12f8c559ebd6a0ea59e3365dc164b5874dc1816326a1e8f1701f37acc5bdb575190e020fbceb631c668d25860cd9b11c91eb800aa17c33bbf0990d4ce4a6cfdb70d3bd3e0e331784334e5e89710ec7675ebceb068c9af282a2435fa644c354094" timestamp="1798140450" url="https://venom-a.github.io/Tavio/fdroid/repo" version="20002">
+		<description>The official repository of Tavio, an open source Twitch client for Android. Every version comes from https://github.com/Venom-a/Tavio/releases</description>
+	</repo>
+	<application id="io.github.venom_a.tavio">
+		<id>io.github.venom_a.tavio</id>
+		<added>2026-12-24</added>
+		<lastupdated>2026-12-24</lastupdated>
+		<name>Tavio</name>
+		<summary>Open source Twitch client for Android with 7TV, BTTV and FFZ emotes</summary>
+		<desc>Tavio is a free, open source Twitch client for Android. Watch live streams, past broadcasts and clips in a lightweight Twitch player, and chat with your Twitch account.
+
+Watch
+- Live streams, VODs, highlights and clips
+- Mini player and picture-in-picture
+- Audio-only mode, background playback and a sleep timer
+- Playback speed and silence skipping
+- Ad block that looks for a copy of the live stream without ads, or hides the ad
+
+Chat
+- 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes
+- Replies, mentions and badges
+- Earlier messages when you open a live chat
+- Chat replay for past broadcasts
+
+Find streams
+- See which of your followed channels are live
+- Search streams, streamers and categories
+- Dark and light themes
+
+Tavio needs a Twitch account. It is based on Twire and is not affiliated with Twitch.
+</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Internet,Multimedia</categories>
+		<category>Internet</category>
+		<web>https://github.com/Venom-a/Tavio</web>
+		<source>https://github.com/Venom-a/Tavio</source>
+		<tracker></tracker>
+		<changelog>https://github.com/Venom-a/Tavio/releases</changelog>
+		<author>Venom-a</author>
+		<donate>https://ko-fi.com/venom21</donate>
+		<marketversion>1.4.1</marketversion>
+		<marketvercode>547</marketvercode>
+		<antifeatures>NonFreeNet</antifeatures>
+		<package>
+			<version>1.4.1</version>
+			<versioncode>547</versioncode>
+			<apkname>Tavio-1.4.1.apk</apkname>
+			<hash type="sha256">593ad4dbc95002599f7676da84ad8ee60f4c526f22b10073709fc0e55d2a4f8e</hash>
+			<size>16115344</size>
+			<sdkver>21</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-24</added>
+			<sig>ba7ebec46643ba6ab5f50d05dfd17b5b</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE,io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.wifi</features>
+		</package>
+		<package>
+			<version>1.4.0</version>
+			<versioncode>546</versioncode>
+			<apkname>Tavio-1.4.0.apk</apkname>
+			<hash type="sha256">4225ea0605ecb7853d8383d7bd416a280af0e68776ef1bd6ed48ab71c4343fd2</hash>
+			<size>16112294</size>
+			<sdkver>21</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-24</added>
+			<sig>ba7ebec46643ba6ab5f50d05dfd17b5b</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE,io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.wifi</features>
+		</package>
+		<package>
+			<version>1.3.0</version>
+			<versioncode>545</versioncode>
+			<apkname>Tavio-1.3.0.apk</apkname>
+			<hash type="sha256">cb15206eafdab9d290d1d6617a0f36b810a50cafb0197888be4c890d9f74aff3</hash>
+			<size>16108744</size>
+			<sdkver>21</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-24</added>
+			<sig>ba7ebec46643ba6ab5f50d05dfd17b5b</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE,io.github.venom_a.tavio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.wifi</features>
+		</package>
+	</application>
+</fdroid>
