@@ -74,11 +74,12 @@ internal object IrcMessageReader {
     }
 
     private fun readReply(event: IRCMessageEvent): ChatReply? {
-        if (tag(event, "reply-parent-msg-id").isEmpty()) return null
+        val id = tag(event, "reply-parent-msg-id")
+        if (id.isEmpty()) return null
 
         val name = tag(event, "reply-parent-display-name")
             .ifEmpty { tag(event, "reply-parent-user-login") }
-        return ChatReply(name, tag(event, "reply-parent-msg-body"))
+        return ChatReply(id, name, tag(event, "reply-parent-msg-body"))
     }
 
     private fun findReplyMention(event: IRCMessageEvent, text: String): String {

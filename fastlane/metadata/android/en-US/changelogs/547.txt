@@ -1,0 +1,3 @@
+- Tap the "Replying to" line above a chat message to scroll to the original message
+- The menu with Reply, Mention and Duplicate message now opens when you hold a message, not when you tap it
+- The chat stands still while your finger is on it

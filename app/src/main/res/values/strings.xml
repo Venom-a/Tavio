@@ -327,6 +327,7 @@
 
 
     <string name="chat_replying_to">Replying to @%1$s: %2$s</string>
+    <string name="chat_reply_original_missing">The original message is no longer in the chat</string>
     <string name="chat_reply_cancel">Cancel the reply</string>
     <string name="chat_message_option_reply">Reply</string>
     <string name="chat_message_option_mention">Mention</string>

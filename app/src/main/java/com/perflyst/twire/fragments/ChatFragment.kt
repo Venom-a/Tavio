@@ -917,7 +917,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
             false
         )
         val replyTo = replyTo
-        if (replyTo != null) chatMessage.reply = ChatReply(replyTo.name, replyTo.message)
+        if (replyTo != null) chatMessage.reply = ChatReply(replyTo.id, replyTo.name, replyTo.message)
 
         // Send before touching the UI, so a failure further down can't swallow the message.
         if (!chatManager.sendMessage(message, replyTo?.id)) return
@@ -967,7 +967,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         }
     }
 
-    override fun onMessageClicked(messageView: View, message: ChatMessage) {
+    override fun onMessageLongClicked(messageView: View, message: ChatMessage): Boolean {
         val binding = ChatMessageOptionsBinding.inflate(LayoutInflater.from(requireContext()))
 
         // Twitch gives no id for the messages that were sent from here, and its own can't be answered
@@ -976,7 +976,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         binding.textMention.isVisible = vodID == null
         binding.textDuplicateMessage.isVisible = vodID == null
         // The chat of a broadcast can't be answered, so there is nothing to choose
-        if (binding.root.children.none { it.isVisible }) return
+        if (binding.root.children.none { it.isVisible }) return false
 
         val menu = createMessageMenu(binding.root)
 
@@ -1006,6 +1006,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
             mChatAdapter.select(null)
         }
         showMessageMenu(menu, messageView)
+        return true
     }
 
     private fun createMessageMenu(content: View): PopupWindow {

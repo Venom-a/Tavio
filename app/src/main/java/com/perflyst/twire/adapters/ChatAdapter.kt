@@ -16,6 +16,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.toColorInt
@@ -29,6 +30,7 @@ import com.perflyst.twire.databinding.ChatMessageBinding
 import com.perflyst.twire.misc.GlideImageSpan
 import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.model.ChatMessage
+import com.perflyst.twire.model.ChatReply
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.emoteSize
 import com.perflyst.twire.service.Settings.isDarkTheme
@@ -52,12 +54,20 @@ class ChatAdapter(
     /** The message whose menu is open */
     private var selectedMessage: ChatMessage? = null
 
+    /** The message that was just scrolled to from a reply */
+    private var originalMessage: ChatMessage? = null
+    private val forgetOriginal = Runnable {
+        highlightOriginal(null)
+        followChat()
+    }
+
     /** Whether the chat was at its newest message when the menu opened */
     private var followedChat = false
 
     init {
         textSize =
             context.resources.getDimension(R.dimen.chat_message_text_size) * this.textScale
+        mRecyclerView.onTouchEnd = ::followChat
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContactViewHolder {
@@ -149,14 +159,20 @@ class ChatAdapter(
                 holder.reply.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * REPLY_TEXT_SCALE)
                 holder.reply.text =
                     context.getString(R.string.chat_replying_to, reply.name, reply.message)
+                holder.reply.setOnClickListener { showOriginal(reply) }
             }
 
             holder.message.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize)
             holder.message.text = builder
             holder.message.movementMethod = LinkMovementMethod.getInstance()
-            val onClick = View.OnClickListener { mCallback.onMessageClicked(holder.itemView, message) }
-            holder.message.setOnClickListener(onClick)
-            holder.reply.setOnClickListener(onClick)
+            val onLongClick = View.OnLongClickListener {
+                val isHandled = mCallback.onMessageLongClicked(holder.itemView, message)
+                // Letting go must not open a link in the message, nor may the chat still be dragged
+                if (isHandled) mRecyclerView.endTouch()
+                isHandled
+            }
+            holder.message.setOnLongClickListener(onLongClick)
+            holder.reply.setOnLongClickListener(onLongClick)
         } catch (e: Exception) {
             //In case twitch doesn't comply to their own API.
             Timber.e(e, "Failed to show Message")
@@ -178,7 +194,7 @@ class ChatAdapter(
     private fun updateBackground(holder: ContactViewHolder, message: ChatMessage) {
         val view = holder.itemView
         when {
-            message === selectedMessage -> view.setBackgroundColor(
+            message === selectedMessage || message === originalMessage -> view.setBackgroundColor(
                 ContextCompat.getColor(context, R.color.chat_message_selected)
             )
 
@@ -214,6 +230,29 @@ class ChatAdapter(
             checkSize()
             mRecyclerView.scrollToPosition(messages.size - 1)
         }
+    }
+
+    /**
+     * Scrolls to the message that a reply answers, and highlights it for a moment
+     */
+    private fun showOriginal(reply: ChatReply) {
+        val position = reply.findOriginal(messages)
+        if (position < 0) {
+            Toast.makeText(context, R.string.chat_reply_original_missing, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        highlightOriginal(messages[position])
+        mRecyclerView.removeCallbacks(forgetOriginal)
+        mRecyclerView.postDelayed(forgetOriginal, ORIGINAL_HIGHLIGHT_MILLIS)
+        mRecyclerView.showMessage(position)
+    }
+
+    private fun highlightOriginal(message: ChatMessage?) {
+        val previous = originalMessage
+        originalMessage = message
+        notifySelectionChanged(previous)
+        notifySelectionChanged(message)
     }
 
     private fun notifySelectionChanged(message: ChatMessage?) {
@@ -317,13 +356,32 @@ class ChatAdapter(
         }
 
     /**
+     * Whether the chat moves along with new messages.
+     * It stands still under a finger, or a message would move away before its menu opens,
+     * and while it shows the message that a reply answers.
+     */
+    private val isFollowing: Boolean
+        get() = selectedMessage == null && originalMessage == null &&
+                !mRecyclerView.isTouched && !mRecyclerView.isScrolled
+
+    /** Shows the messages that arrived while the chat stood still */
+    private fun followChat() {
+        if (!isFollowing || messages.isEmpty()) return
+        // Scrolling to a message would stop a swipe that is still moving the chat
+        if (mRecyclerView.scrollState != RecyclerView.SCROLL_STATE_IDLE) return
+
+        checkSize()
+        mRecyclerView.scrollToPosition(messages.size - 1)
+    }
+
+    /**
      * Add a message and make sure it is in view
      */
     fun add(message: ChatMessage) {
         messages.add(message)
 
         notifyItemInserted(messages.size - 1)
-        if (selectedMessage == null && !mRecyclerView.isScrolled) {
+        if (isFollowing) {
             checkSize()
             mRecyclerView.scrollToPosition(messages.size - 1)
         }
@@ -346,10 +404,10 @@ class ChatAdapter(
         )
         if (missing.isEmpty()) return
 
-        val isFollowing = selectedMessage == null && !mRecyclerView.isScrolled
+        val wasFollowing = isFollowing
         messages.addAll(position, missing)
         notifyItemRangeInserted(position, missing.size)
-        if (isFollowing) {
+        if (wasFollowing) {
             checkSize()
             mRecyclerView.scrollToPosition(messages.size - 1)
         }
@@ -389,7 +447,8 @@ class ChatAdapter(
     }
 
     interface ChatAdapterCallback {
-        fun onMessageClicked(messageView: View, message: ChatMessage)
+        /** Returns whether there was something to choose for the message */
+        fun onMessageLongClicked(messageView: View, message: ChatMessage): Boolean
     }
 
     class ContactViewHolder(binding: ChatMessageBinding) :
@@ -403,6 +462,8 @@ class ChatAdapter(
         private const val CHAT_IMAGE_ZOOM = 1.25f
 
         private const val REPLY_TEXT_SCALE = 0.9f
+
+        private const val ORIGINAL_HIGHLIGHT_MILLIS = 2500L
 
         /** Tells that only the highlight of a message has to be redrawn */
         private val SELECTION_CHANGED = Any()

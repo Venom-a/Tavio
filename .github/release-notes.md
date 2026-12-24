@@ -1,13 +1,13 @@
-Tavio 1.4.0 no longer starts with an empty chat: when you open a live stream in this open source Twitch client for Android, the last messages are already there.
+Tavio 1.4.1 makes the chat of this open source Twitch client for Android easier to use: jump from a reply to the message it answers, and open the message menu with a long press.
 
 **New**
-- Live chats load up to 100 earlier messages, with their emotes, badges and replies. Coming back to the app also fills in what you missed.
+- Tap the "Replying to" line above a chat message to scroll to the original message, which is highlighted for a moment
 
-**Fixed**
-- The player buttons and the channel info show again for a few seconds when you open a live stream, broadcast or clip
+**Changed**
+- The menu with Reply, Mention and Duplicate message now opens when you hold a message, no longer when you tap it
+- The chat stands still while your finger is on it, so a message doesn't move away in a fast chat
 
 **Good to know**
-- Twitch only sends new messages, so the earlier ones come from [recent-messages](https://recent-messages.robotty.de/), a free service that other Twitch chat apps use too. Tavio sends it the name of the channel you open, and nothing about your Twitch account.
-- The service only keeps chats that someone recently asked for, so a small channel can still start empty the first time.
+- An original message that is too old to still be loaded in the chat can't be shown. Tavio tells you when that happens.
 
 **Install:** download the `.apk` below and open it on your phone (Android 5.0 or newer).
