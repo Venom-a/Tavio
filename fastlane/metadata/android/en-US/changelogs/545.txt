@@ -1,0 +1,5 @@
+- More room for the chat: the channel info shows only with the player buttons
+- Past broadcasts and clips have the same channel info
+- Tap the picture or name on a stream card to open the channel
+- The mini player shows its buttons only after a tap
+- Fixed: titles no longer cover the clock while scrolling

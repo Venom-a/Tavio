@@ -4,13 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
 import com.github.twitch4j.helix.domain.Clip
 import com.perflyst.twire.R
 import com.perflyst.twire.activities.ChannelFragment
 import com.perflyst.twire.databinding.ActivityVodBinding
+import com.perflyst.twire.databinding.ViewStreamInfoBinding
 import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.utils.Constants
 import org.parceler.Parcels
@@ -19,18 +19,14 @@ class ClipFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::infla
     private var clip: Clip? = null
     private var channel: ChannelInfo? = null
     private var clipsFragment: Fragment? = null
-    private lateinit var mTitleView: TextView
-    private lateinit var mViewsView: TextView
+
+    override val infoBar: ViewStreamInfoBinding get() = binding.streamInfo
 
     override val videoContainerResource: Int get() = R.id.video_fragment_container
 
     override val streamArguments: Bundle
         get() {
-            if (clip == null) {
-                val intent = requireArguments()
-                clip = Parcels.unwrap(intent.getParcelable(Constants.KEY_CLIP))
-                channel = intent.getParcelable(getString(R.string.channel_info_intent_object))
-            }
+            loadClip()
 
             val args = Bundle()
             args.putParcelable(Constants.KEY_CLIP, Parcels.wrap(clip))
@@ -52,9 +48,6 @@ class ClipFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::infla
             }
         }
 
-        mTitleView = binding.title
-        mViewsView = binding.views
-
         setClipData()
     }
 
@@ -64,10 +57,17 @@ class ClipFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::infla
     }
 
     private fun setClipData() {
-        if (clip != null) {
-            mTitleView.text = clip!!.title
-            mViewsView.text = getString(R.string.vod_views, clip!!.viewCount)
-        }
+        loadClip()
+        val clip = clip ?: return
+        showInfo(channel, clip.title, getString(R.string.vod_views, clip.viewCount))
+    }
+
+    private fun loadClip() {
+        if (clip != null) return
+
+        val intent = requireArguments()
+        clip = Parcels.unwrap(intent.getParcelable(Constants.KEY_CLIP))
+        channel = intent.getParcelable(getString(R.string.channel_info_intent_object))
     }
 
     fun startNewClip(clip: Clip?) {

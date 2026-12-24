@@ -12,9 +12,11 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityManager
 import android.widget.FrameLayout
 import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
+import androidx.core.content.getSystemService
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModel
@@ -70,6 +72,9 @@ class MiniPlayerState : ViewModel() {
     }
 }
 
+private const val BUTTONS_VISIBLE_MS = 3000L
+private const val BUTTONS_FADE_MS = 150L
+
 /**
  * The small video that keeps playing in the corner after the user leaves its page
  */
@@ -88,6 +93,12 @@ class MiniPlayer(
 
     private val isAudioOnly: Boolean get() = state.video?.audioOnly == true
 
+    private val hideButtons = Runnable {
+        val buttons = binding.miniPlayerButtons
+        buttons.animate().alpha(0f).setDuration(BUTTONS_FADE_MS)
+            .withEndAction { buttons.isVisible = false }
+    }
+
     /** Without a picture there is nothing to show in a small window: the sound plays on by itself */
     private val canEnterPictureInPicture: Boolean get() = isPlaying && !isAudioOnly
 
@@ -96,9 +107,12 @@ class MiniPlayer(
 
     init {
         binding.miniPlayerOpen.setOnClickListener { open() }
-        binding.miniPlayerControls.setOnClickListener { open() }
+        binding.miniPlayerControls.setOnClickListener { onTapped() }
         binding.miniPlayerClose.setOnClickListener { close() }
-        binding.miniPlayerPlayPause.setOnClickListener { togglePlayback() }
+        binding.miniPlayerPlayPause.setOnClickListener {
+            togglePlayback()
+            showButtons() // Counts as a new tap, so they stay a bit longer
+        }
         setupDragging()
         AdBlocker.coverAds(binding.miniPlayerVideo, activity)
         // The small window of the system grows out of this one, so it has to know where it is
@@ -120,6 +134,7 @@ class MiniPlayer(
         player.addListener(this)
         binding.miniPlayerVideo.player = player
         binding.root.isVisible = true
+        resetButtons()
         showPreview()
         updateControls()
         updatePipParams()
@@ -138,6 +153,7 @@ class MiniPlayer(
 
     /** Lets go of the video without stopping it */
     fun detach() {
+        binding.root.removeCallbacks(hideButtons)
         state.video?.player?.removeListener(this)
         binding.miniPlayerVideo.player = null
     }
@@ -168,6 +184,44 @@ class MiniPlayer(
         updatePipParams()
         video.stop()
     }
+
+    /* Buttons */
+
+    private fun onTapped() {
+        when {
+            // Nobody can see them come and go, so there the tap does what it is announced to do
+            usesScreenReader -> open()
+            binding.miniPlayerButtons.isVisible -> {
+                binding.root.removeCallbacks(hideButtons)
+                hideButtons.run()
+            }
+
+            else -> showButtons()
+        }
+    }
+
+    private fun showButtons() {
+        val buttons = binding.miniPlayerButtons
+        buttons.animate().cancel()
+        if (!buttons.isVisible) buttons.alpha = 0f
+        buttons.isVisible = true
+        buttons.animate().alpha(1f).setDuration(BUTTONS_FADE_MS).withEndAction(null)
+
+        binding.root.removeCallbacks(hideButtons)
+        if (!usesScreenReader) binding.root.postDelayed(hideButtons, BUTTONS_VISIBLE_MS)
+    }
+
+    /** Back to only the video. With a screen reader the buttons stay, or it couldn't find them. */
+    private fun resetButtons() {
+        val buttons = binding.miniPlayerButtons
+        binding.root.removeCallbacks(hideButtons)
+        buttons.animate().cancel()
+        buttons.alpha = 1f
+        buttons.isVisible = usesScreenReader
+    }
+
+    private val usesScreenReader: Boolean
+        get() = activity.getSystemService<AccessibilityManager>()?.isTouchExplorationEnabled == true
 
     private fun open() {
         val video = state.video ?: return
@@ -340,6 +394,7 @@ class MiniPlayer(
 
         fillsWindow = enabled
         binding.miniPlayerControls.isVisible = !enabled
+        resetButtons()
         updateLayout()
     }
 

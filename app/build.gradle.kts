@@ -20,8 +20,8 @@ android {
         targetSdk = 35
         // Raise both for every release: GitHub publishes a new version when versionName changes, and
         // phones only install an update when versionCode is not lower than before
-        versionCode = 544
-        versionName = "1.2.0"
+        versionCode = 545
+        versionName = "1.3.0"
 
         vectorDrawables.useSupportLibrary = true
 

@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.cardview.widget.CardView
+import androidx.core.os.bundleOf
 import androidx.fragment.app.FragmentActivity
 import com.bumptech.glide.Glide
 import com.perflyst.twire.R
@@ -19,6 +20,7 @@ import com.perflyst.twire.adapters.MainActivityAdapter.ElementsViewHolder
 import com.perflyst.twire.misc.Utils
 import com.perflyst.twire.misc.navigate
 import com.perflyst.twire.model.StreamInfo
+import com.perflyst.twire.model.UserInfo
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.appearanceStreamStyle
 import com.perflyst.twire.utils.Execute
@@ -33,6 +35,7 @@ class StreamViewHolder(v: View) : ElementsViewHolder(v) {
     val vTitle: TextView = v.findViewById(R.id.stream_title)
     val vGame: TextView = v.findViewById(R.id.stream_game_and_viewers)
     val vViewers: TextView = v.findViewById(R.id.stream_viewers)
+    val vChannel: View = v.findViewById(R.id.stream_channel)
     val vAvatar: ImageView = v.findViewById(R.id.stream_avatar)
     val vOnlineSince: TextView = v.findViewById(R.id.stream_online_since)
     val sharedPadding: View = v.findViewById(R.id.shared_padding)
@@ -65,7 +68,18 @@ class StreamsAdapter(recyclerView: AutoSpanRecyclerView, private val activity: F
 
 
     override fun getElementsViewHolder(view: View): StreamViewHolder {
-        return StreamViewHolder(view)
+        val viewHolder = StreamViewHolder(view)
+        viewHolder.vChannel.setOnClickListener {
+            (viewHolder.boundElement as? StreamInfo)?.let { openChannel(it.userInfo) }
+        }
+        return viewHolder
+    }
+
+    private fun openChannel(channel: UserInfo) {
+        activity.navigate(
+            ChannelFragment::class.java,
+            bundleOf(context.getString(R.string.channel_info_intent_object) to channel)
+        )
     }
 
     @SuppressLint("NewApi")

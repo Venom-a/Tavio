@@ -300,7 +300,9 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             } else {
                 hideVideoInterface()
             }
+            playerFragmentCallback?.onControlsVisibilityChanged(visibility == View.VISIBLE)
         })
+        playerFragmentCallback?.onControlsVisibilityChanged(mVideoView.isControllerFullyVisible)
 
         // Use ExoPlayer's overlay frame to intercept click events and pass them along
         mOverlay.setOnClickListener { view: View? -> mVideoView.performClick() }
@@ -694,6 +696,7 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         mFullScreenButton.setImageResource(if (isLandscape) R.drawable.ic_fullscreen_exit else R.drawable.ic_fullscreen)
 
         checkShowChatButtonVisibility()
+        updateTitleVisibility()
         updateUI()
     }
 
@@ -1142,6 +1145,11 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
          * Checks if the video interface is fully showing
          */
         get() = mVideoInterface.alpha == 1f
+
+    /** Starts the time until the controls hide again from the beginning, if they are visible */
+    fun keepControlsVisible() {
+        if (view != null && mVideoView.isControllerFullyVisible) mVideoView.showController()
+    }
 
     /**
      * Hides the video control interface with animations
@@ -1603,6 +1611,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         if (chatOnlyViewVisible) initChatOnlyView()
         else disableChatOnlyView()
 
+        updateTitleVisibility()
+
         controlView.setShowTimeoutMs(if (chatOnlyViewVisible) -1 else SHOW_TIMEOUT)
         controlView.show()
 
@@ -1704,8 +1714,16 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
             )
         }
         mTitleText.text = builder
+        updateTitleVisibility()
         actionBar.title = ""
         actionBar.setDisplayHomeAsUpEnabled(true)
+    }
+
+    /**
+     * In portrait there is a bar below the video that says the same, see VideoFragment
+     */
+    private fun updateTitleVisibility() {
+        mTitleText.isVisible = isLandscape || chatOnlyViewVisible
     }
 
     /**
@@ -1751,6 +1769,8 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         fun onSeek()
 
         fun refreshLayout()
+
+        fun onControlsVisibilityChanged(visible: Boolean) {}
     }
 
     companion object {

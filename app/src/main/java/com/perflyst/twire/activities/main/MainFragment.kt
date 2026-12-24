@@ -12,6 +12,7 @@ import androidx.core.view.insets.GradientProtection
 import androidx.core.view.insets.Protection
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.RecyclerView
@@ -127,6 +128,7 @@ abstract class MainFragment<E> :
         mToolbarShadow.bringToFront()
         mToolbarShadow.setAlpha(0f)
         mTitleView.bringToFront()
+        binding.clockBackground.bringToFront() // The header scrolls away behind it
 
         // Set up the RecyclerView
         mRecyclerView.setBehaviour(constructSpanBehaviour())
@@ -177,6 +179,12 @@ abstract class MainFragment<E> :
         Insetter.builder()
             .marginTop(WindowInsetsCompat.Type.systemBars(), false)
             .applyToView(binding.iconContainer)
+
+        Insetter.builder()
+            .setOnApplyInsetsListener { view: View, windowInsets: WindowInsetsCompat, _: ViewState ->
+                val height = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).top
+                view.updateLayoutParams { this.height = height }
+            }.applyToView(binding.clockBackground)
 
         binding.listProtection.setProtections(
             listOf<Protection?>(

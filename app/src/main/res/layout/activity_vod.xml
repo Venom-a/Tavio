@@ -22,52 +22,29 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <LinearLayout
-        android:id="@+id/video_info"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/video_fragment_container"
-        android:background="?attr/backgroundColor"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:paddingLeft="@dimen/activity_horizontal_margin"
-            android:paddingTop="10dp"
-            android:paddingRight="@dimen/activity_horizontal_margin"
-            android:textAppearance="@style/text_title"
-            android:textColor="?attr/textColor" />
-
-        <TextView
-            android:id="@+id/views"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingLeft="@dimen/activity_horizontal_margin"
-            android:paddingRight="@dimen/activity_horizontal_margin"
-            android:paddingBottom="8dp"
-            android:textAppearance="@style/text_title"
-            android:textColor="?attr/secondaryTextColor"
-            android:textSize="16sp" />
-    </LinearLayout>
-
     <FrameLayout
         android:id="@+id/chat_placement_wrapper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/video_info" />
+        android:layout_below="@id/video_fragment_container" />
 
     <!-- Covers the chat while it is visible, so it must also keep the touches to itself -->
     <FrameLayout
         android:id="@+id/additional_vods_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/video_info"
+        android:layout_below="@id/video_fragment_container"
         android:background="?android:attr/colorBackground"
         android:clickable="true"
         android:focusable="false" />
+
+    <!-- Lies over the top of the chat while the controls of the player are visible -->
+    <include
+        android:id="@+id/stream_info"
+        layout="@layout/view_stream_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/video_fragment_container"
+        android:visibility="gone" />
 
 </RelativeLayout>

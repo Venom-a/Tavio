@@ -4,11 +4,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.fragment.app.setFragmentResult
 import com.perflyst.twire.R
 import com.perflyst.twire.databinding.ActivityVodBinding
+import com.perflyst.twire.databinding.ViewStreamInfoBinding
 import com.perflyst.twire.model.VideoOnDemand
 
 class VODFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::inflate) {
@@ -18,8 +18,8 @@ class VODFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::inflat
                 requireArguments().getParcelable(getString(R.string.intent_vod))
             return field
         }
-    private lateinit var mTitleView: TextView
-    private lateinit var mViewsView: TextView
+
+    override val infoBar: ViewStreamInfoBinding get() = binding.streamInfo
 
     override val videoContainerResource: Int get() = R.id.video_fragment_container
 
@@ -34,9 +34,6 @@ class VODFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::inflat
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        mTitleView = binding.title
-        mViewsView = binding.views
-
         // Only clips list other videos below the player, here that space is for the chat
         binding.additionalVodsContainer.isVisible = false
 
@@ -49,10 +46,13 @@ class VODFragment : VideoFragment<ActivityVodBinding>(ActivityVodBinding::inflat
     }
 
     private fun setVodData() {
-        if (mVod != null) {
-            mTitleView.text = mVod!!.videoTitle
-            mViewsView.text = getString(R.string.vod_views, mVod!!.views)
-        }
+        val vod = mVod ?: return
+        val details = listOf(vod.gameTitle, getString(R.string.vod_views, vod.views))
+        showInfo(
+            vod.channelInfo,
+            vod.videoTitle,
+            details.filterNot { it.isNullOrBlank() }.joinToString(" • ")
+        )
     }
 
     companion object {

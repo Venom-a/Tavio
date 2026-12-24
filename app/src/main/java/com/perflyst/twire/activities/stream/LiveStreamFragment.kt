@@ -2,30 +2,20 @@ package com.perflyst.twire.activities.stream
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.perflyst.twire.R
-import com.perflyst.twire.activities.ChannelFragment
 import com.perflyst.twire.adapters.MentionAdapter
 import com.perflyst.twire.adapters.MentionAdapter.MentionAdapterDelegate
 import com.perflyst.twire.databinding.ActivityStreamBinding
-import com.perflyst.twire.databinding.ViewStreamTagBinding
+import com.perflyst.twire.databinding.ViewStreamInfoBinding
 import com.perflyst.twire.misc.Utils
-import com.perflyst.twire.misc.navigate
-import com.perflyst.twire.model.ChannelInfo
 import com.perflyst.twire.model.StreamInfo
 import com.perflyst.twire.model.UserInfo
-import com.perflyst.twire.service.Service
-import com.perflyst.twire.utils.Execute
 import timber.log.Timber
 
 /**
@@ -35,8 +25,7 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
     private lateinit var mMentionRecyclerView: RecyclerView
     private lateinit var mMentionAdapter: MentionAdapter
     private lateinit var mMentionContainer: View
-    private val streamInfoVisibilityListener =
-        OnGlobalLayoutListener { updateStreamInfoVisibility() }
+    override val infoBar: ViewStreamInfoBinding get() = binding.streamInfo
 
     override val videoContainerResource: Int get() = R.id.video_fragment_container
 
@@ -72,79 +61,17 @@ class LiveStreamFragment : VideoFragment<ActivityStreamBinding>(ActivityStreamBi
         mMentionRecyclerView = binding.mentionRecyclerview
         setupMentionSuggestionRecyclerView()
 
-        setupStreamInfo()
-        view.viewTreeObserver.addOnGlobalLayoutListener(streamInfoVisibilityListener)
+        showStreamInfo()
     }
 
-    override fun onDestroyView() {
-        requireView().viewTreeObserver.removeOnGlobalLayoutListener(streamInfoVisibilityListener)
-        super.onDestroyView()
-    }
-
-    override fun updateOrientation() {
-        super.updateOrientation()
-        updateStreamInfoVisibility()
-    }
-
-    /**
-     * The info bar is only shown in portrait, and makes room for the chat while the user is typing
-     */
-    private fun updateStreamInfoVisibility() {
-        val root = view ?: return
-        val isPortrait =
-            resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
-        val isTyping = ViewCompat.getRootWindowInsets(root)
-            ?.isVisible(WindowInsetsCompat.Type.ime()) == true
-        val shouldShow = isPortrait && !isTyping
-
-        val streamInfo = binding.streamInfo.root
-        if (streamInfo.isVisible != shouldShow) streamInfo.isVisible = shouldShow
-    }
-
-    /**
-     * Fills the bar between the player and the chat with who is streaming and what they are playing
-     */
-    private fun setupStreamInfo() {
+    private fun showStreamInfo() {
         val args = requireArguments()
-        val userInfo =
-            args.getParcelable<UserInfo?>(getString(R.string.intent_key_streamer_info)) ?: return
-        val title = args.getString(getString(R.string.stream_fragment_title))
-        val game = args.getString(getString(R.string.intent_key_stream_game))
-
-        val streamInfo = binding.streamInfo
-        streamInfo.streamInfoName.text = userInfo.displayName
-        streamInfo.streamInfoTitle.text = title
-        streamInfo.streamInfoTitle.isVisible = !title.isNullOrBlank()
-        streamInfo.streamInfoGame.text = game
-        streamInfo.streamInfoGame.isVisible = !game.isNullOrBlank()
-
-        val tags = args.getStringArrayList(getString(R.string.intent_key_stream_tags)).orEmpty()
-        streamInfo.streamInfoTagsScroll.isVisible = tags.isNotEmpty()
-        for (tag in tags) {
-            ViewStreamTagBinding.inflate(layoutInflater, streamInfo.streamInfoTags, true)
-                .root.text = tag
-        }
-
-        var channel: UserInfo = userInfo
-        streamInfo.root.setOnClickListener {
-            val channelArgs = Bundle()
-            channelArgs.putParcelable(getString(R.string.channel_info_intent_object), channel)
-            navigate(ChannelFragment::class.java, channelArgs)
-        }
-
-        Execute.background({
-            Service.getStreamerInfoFromUserId(userInfo.userId)
-        }, { channelInfo: ChannelInfo? ->
-            // The user may have left the stream in the meantime
-            if (channelInfo == null || view == null) return@background
-
-            channel = channelInfo
-
-            Glide.with(this)
-                .load(channelInfo.logoURL?.toString())
-                .placeholder(R.drawable.ic_profile_template_300p)
-                .into(streamInfo.streamInfoAvatar)
-        })
+        showInfo(
+            args.getParcelable(getString(R.string.intent_key_streamer_info)),
+            args.getString(getString(R.string.stream_fragment_title)),
+            args.getString(getString(R.string.intent_key_stream_game)),
+            args.getStringArrayList(getString(R.string.intent_key_stream_tags)).orEmpty()
+        )
     }
 
     override fun onStop() {

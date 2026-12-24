@@ -87,15 +87,18 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingLeft="@dimen/card_text_padding_horizontal"
-            android:paddingTop="10dp"
             android:paddingRight="@dimen/card_text_padding_horizontal"
             android:paddingBottom="16dp">
 
+            <!-- Opens the channel, while the rest of the card opens the stream -->
             <LinearLayout
-                android:layout_width="match_parent"
+                android:id="@+id/stream_channel"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingTop="10dp">
 
                 <androidx.constraintlayout.utils.widget.ImageFilterView
                     android:id="@+id/stream_avatar"
@@ -109,11 +112,10 @@
 
                 <TextView
                     android:id="@+id/displayName"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_marginLeft="10dp"
-                    android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="@string/preview_stream_display_name"

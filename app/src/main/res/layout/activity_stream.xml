@@ -25,18 +25,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
+    <!-- Lies over the top of the chat while the controls of the player are visible -->
     <include
         android:id="@+id/stream_info"
         layout="@layout/view_stream_info"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/video_fragment_container" />
+        android:layout_below="@id/video_fragment_container"
+        android:visibility="gone" />
 
     <FrameLayout
         android:id="@+id/chat_placement_wrapper"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/stream_info" />
+        android:layout_below="@id/video_fragment_container" />
 
     <RelativeLayout
         android:id="@+id/mention_container"

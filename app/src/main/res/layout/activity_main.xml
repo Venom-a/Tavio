@@ -196,4 +196,13 @@
         android:layout_marginTop="120dp"
         android:visibility="gone" />
 
+
+    <!-- Solid background for the clock, so that the header can scroll away behind it.
+         Its height is set in MainFragment. -->
+    <View
+        android:id="@+id/clock_background"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_alignParentTop="true"
+        android:background="?attr/colorPrimary" />
 </RelativeLayout>
