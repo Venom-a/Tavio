@@ -14,6 +14,14 @@
 
 Tavio is a Twitch stream player and browser for Android phones and tablets. Watch live streams, past broadcasts (VODs) and clips, and chat with your Twitch account.
 
+<p align="center">
+  <img width="19%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_stream_and_chat.jpg" alt="Live Twitch stream with chat, emotes and the reply menu">
+  <img width="19%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_following.jpg" alt="Followed channels that are live">
+  <img width="19%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_mini_player.jpg" alt="Mini player that keeps playing while you browse">
+  <img width="19%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_search.jpg" alt="Search for Twitch streamers">
+  <img width="19%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_channels.jpg" alt="List of followed streamers">
+</p>
+
 ## Features
 
 **Watch**

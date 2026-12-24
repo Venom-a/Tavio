@@ -32,10 +32,9 @@ done
 cp "$TAVIO_KEYSTORE" "$WORK/keystore.jks"
 chmod 600 "$WORK/keystore.jks" "$WORK/config.yml"
 
-# The same texts as in other stores. The screenshots there are still those of Twire.
+# The same texts and screenshots as in other stores
 mkdir -p "$WORK/metadata/$APP"
 cp -r "$PROJECT/fastlane/metadata/android/en-US" "$WORK/metadata/$APP/"
-rm -rf "$WORK/metadata/$APP/en-US/images/phoneScreenshots"
 cp "$PROJECT/fastlane/metadata/android/en-US/images/icon.png" "$WORK/icon.png"
 
 # Shows the text in changelogs/<versionCode>.txt as what's new
