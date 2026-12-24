@@ -55,7 +55,7 @@ This is Tavio's own repository, so F-Droid only finds the app after you add it.
 2. Download the file ending in `.apk`.
 3. Open it on your phone and allow the install.
 
-New versions install over older ones. Only 1.0.1 and older have to be replaced: install the new version, log in and delete the old one. You need Android 5.0 or newer and a Twitch account.
+New versions install over older ones. You need Android 5.0 or newer and a Twitch account.
 
 ## Questions
 
