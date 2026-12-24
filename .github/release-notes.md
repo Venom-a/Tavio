@@ -1,15 +1,13 @@
-Tavio 1.3.0 gives the chat more room and keeps the picture free: channel info and buttons in this open source Twitch client for Android now only show when you need them.
+Tavio 1.4.0 no longer starts with an empty chat: when you open a live stream in this open source Twitch client for Android, the last messages are already there.
 
 **New**
-- The channel info below the video comes and goes with the player buttons, so the chat has the whole space the rest of the time
-- Past broadcasts and clips have the same channel info as live streams
-- Tapping the picture or name of a streamer on a stream card opens the channel
-
-**Better**
-- The mini player shows only the video. Tap it for the buttons, and use the full screen button to open the stream
-- The name and title no longer show twice while you watch in portrait
+- Live chats load up to 100 earlier messages, with their emotes, badges and replies. Coming back to the app also fills in what you missed.
 
 **Fixed**
-- The titles on Home and Channels no longer cover the clock of the phone while scrolling
+- The player buttons and the channel info show again for a few seconds when you open a live stream, broadcast or clip
+
+**Good to know**
+- Twitch only sends new messages, so the earlier ones come from [recent-messages](https://recent-messages.robotty.de/), a free service that other Twitch chat apps use too. Tavio sends it the name of the channel you open, and nothing about your Twitch account.
+- The service only keeps chats that someone recently asked for, so a small channel can still start empty the first time.
 
 **Install:** download the `.apk` below and open it on your phone (Android 5.0 or newer).

@@ -1,0 +1,2 @@
+- Live chats now load up to 100 earlier messages. They come from the free recent-messages service (recent-messages.robotty.de), which gets the name of the channel you open.
+- Fixed: the player buttons and channel info show again for a few seconds when you open a stream, broadcast or clip

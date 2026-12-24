@@ -225,6 +225,7 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
             }
         }
 
+        val lastMessage = mChatAdapter.lastMessage
         chatManager = ChatManager(mUserInfo!!, vodID, vodOffset ?: 0, object : ChatCallback {
             val isFragmentActive: Boolean
                 // Still "added" while another page is on top, but without anything to show it in
@@ -232,6 +233,10 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
 
             override fun onMessage(message: ChatMessage) {
                 if (this.isFragmentActive) addMessage(message)
+            }
+
+            override fun onHistory(messages: List<ChatMessage>) {
+                if (this.isFragmentActive) mChatAdapter.addHistory(messages, lastMessage)
             }
 
             override fun onClear(target: String?) {

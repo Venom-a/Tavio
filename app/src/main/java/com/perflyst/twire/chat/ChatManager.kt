@@ -26,6 +26,7 @@ import com.perflyst.twire.model.UserInfo
 import com.perflyst.twire.service.Service
 import com.perflyst.twire.service.Settings.chatAccountConnect
 import com.perflyst.twire.service.Settings.chatEnableSSL
+import com.perflyst.twire.service.Settings.generalTwitchDisplayName
 import com.perflyst.twire.service.Settings.isLoggedIn
 import com.perflyst.twire.utils.Execute
 import org.json.JSONException
@@ -178,7 +179,20 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
         // registered were missed. Report where it is now.
         onState(twitchChat!!.state)
 
-        if (isStopping) twitchChat!!.close()
+        if (isStopping) {
+            twitchChat!!.close()
+            return
+        }
+
+        loadHistory()
+    }
+
+    /** Only after joining, so that no message is lost between the earlier and the new ones */
+    private fun loadHistory() {
+        val history = ChatHistory.load(channel.login).mapNotNull { readMessage(it) }
+        if (history.isEmpty()) return
+
+        Execute.ui { if (!isStopping) callback.onHistory(history) }
     }
 
     private class VODComment(val contentOffset: Double, val data: JSONObject)
@@ -383,7 +397,11 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
      */
     @EventSubscriber
     private fun handleMessage(event: IRCMessageEvent) {
-        val line = IrcMessageReader.read(event) ?: return
+        readMessage(event)?.let { onMessage(it) }
+    }
+
+    private fun readMessage(event: IRCMessageEvent): ChatMessage? {
+        val line = IrcMessageReader.read(event) ?: return null
 
         // A problem with an emote or badge must never hide the message itself
         val emotes: MutableMap<Int, Emote> = HashMap()
@@ -409,12 +427,16 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
         chatMessage.systemMessage = line.systemMessage
         chatMessage.reply = line.reply
 
-        if ((line.replyMention + line.text).contains("@${this.userDisplayName}", ignoreCase = true)) {
+        // Twitch only tells the name after joining, which can be later than the earlier messages
+        val ownName = userDisplayName ?: account?.let { generalTwitchDisplayName }
+        if (!ownName.isNullOrEmpty() &&
+            (line.replyMention + line.text).contains("@$ownName", ignoreCase = true)
+        ) {
             Timber.d("Highlighting message with mention: %s", line.text)
             chatMessage.isHighlight = true
         }
 
-        onMessage(chatMessage)
+        return chatMessage
     }
 
     // The callbacks change the list of messages on the screen, which only the UI thread may do
@@ -552,6 +574,9 @@ class ChatManager(aChannel: UserInfo, aVodId: String?, vodOffset: Int, aCallback
 
     interface ChatCallback {
         fun onMessage(message: ChatMessage)
+
+        /** Called at most once, with the messages from before the chat connected */
+        fun onHistory(messages: List<ChatMessage>)
 
         fun onClear(target: String?)
 

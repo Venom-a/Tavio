@@ -34,6 +34,7 @@ Tavio is a Twitch stream player and browser for Android phones and tablets. Watc
 **Chat**
 - 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes
 - Replies, mentions, badges, subscriptions and raids
+- Earlier messages when you open a live chat, from the free [recent-messages](https://recent-messages.robotty.de/) service
 - Chat replay for past broadcasts
 
 **Find streams**

@@ -24,6 +24,7 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.perflyst.twire.R
 import com.perflyst.twire.adapters.ChatAdapter.ContactViewHolder
+import com.perflyst.twire.chat.ChatHistory
 import com.perflyst.twire.databinding.ChatMessageBinding
 import com.perflyst.twire.misc.GlideImageSpan
 import com.perflyst.twire.misc.Utils
@@ -327,6 +328,31 @@ class ChatAdapter(
             mRecyclerView.scrollToPosition(messages.size - 1)
         }
         Timber.v("Adding Message %s", message.message)
+    }
+
+    val lastMessage: ChatMessage?
+        get() = messages.lastOrNull()
+
+    /**
+     * Adds messages from before the chat connected
+     *
+     * @param after The last message that was shown when it started to connect, if any
+     */
+    fun addHistory(history: List<ChatMessage>, after: ChatMessage?) {
+        // When it is no longer there, everything that is left came later
+        val position = messages.indexOfLast { it === after } + 1
+        val missing = ChatHistory.findMissing(
+            history, messages.subList(0, position), messages.subList(position, messages.size)
+        )
+        if (missing.isEmpty()) return
+
+        val isFollowing = selectedMessage == null && !mRecyclerView.isScrolled
+        messages.addAll(position, missing)
+        notifyItemRangeInserted(position, missing.size)
+        if (isFollowing) {
+            checkSize()
+            mRecyclerView.scrollToPosition(messages.size - 1)
+        }
     }
 
     fun clear() {

@@ -10,6 +10,7 @@ Watch
 Chat
 - 7TV, BetterTTV (BTTV) and FrankerFaceZ (FFZ) emotes
 - Replies, mentions and badges
+- Earlier messages when you open a live chat
 - Chat replay for past broadcasts
 
 Find streams

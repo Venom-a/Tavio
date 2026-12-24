@@ -185,6 +185,12 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
     private lateinit var mQualityList: LinearLayout
     private lateinit var mOverlay: View
     private lateinit var controlView: PlayerControlView
+
+    /**
+     * Whether to show the controls for a moment once the video starts loading. The PlayerView only
+     * does so itself if the player was paused, but it can still be playing from the last video.
+     */
+    private var showControlsOnStart = false
     private lateinit var orientationListener: OrientationEventListener
 
     private val vodRunnable: Runnable = object : Runnable {
@@ -277,7 +283,9 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
 
         onPlayerReady.clear() // These were meant for the previous view
         isAudioOnlyModeEnabled = savedInstanceState?.getBoolean("audioOnly") ?: false
-        if (!continueFromMiniPlayer()) {
+        val continues = continueFromMiniPlayer()
+        showControlsOnStart = !continues
+        if (!continues) {
             initializePlayer {
                 if (autoPlay || vodId != null) {
                     startStreamWithQuality(wantedQuality)
@@ -1385,6 +1393,11 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
         player!!.prepare()
 
         player!!.play()
+
+        if (showControlsOnStart) {
+            showControlsOnStart = false
+            mVideoView.showController()
+        }
     }
 
     private fun playWithExternalPlayer() {
