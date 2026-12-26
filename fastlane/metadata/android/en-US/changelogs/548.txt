@@ -1,0 +1,1 @@
+- Fixed: the keyboard no longer covers the whole screen when you write a chat message in full screen. The video and the chat stay visible above it (Android 11 or newer).

@@ -386,7 +386,13 @@ class PlayerFragment : BindingFragment<FragmentStreamBinding>(FragmentStreamBind
                 val isLandscape =
                     resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
                 if (isLandscape) {
-                    v!!.setPadding(0, 0, 0, 0)
+                    // Fit the whole video above the keyboard while the user is typing. The chat
+                    // does the same, and also leaves older versions of Android as they are.
+                    val keyboard =
+                        if (Build.VERSION.SDK_INT >= 30)
+                            windowInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+                        else 0
+                    v!!.setPadding(0, 0, 0, keyboard)
 
                     // set control padding
                     var left = 0

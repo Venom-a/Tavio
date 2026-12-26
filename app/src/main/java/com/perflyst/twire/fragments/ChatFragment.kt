@@ -700,6 +700,14 @@ class ChatFragment : BindingFragment<FragmentChatBinding>(FragmentChatBinding::i
         mChatInputLayout.bringToFront()
         chatInputDivider.bringToFront()
 
+        // In landscape keyboards otherwise cover the whole screen with a text field of their own,
+        // hiding the video and the chat. Older versions of Android need that text field, because
+        // the chat isn't moved above the keyboard there (see handleImeAsPadding).
+        if (Build.VERSION.SDK_INT >= 30) {
+            mSendText.imeOptions = mSendText.imeOptions or
+                    EditorInfo.IME_FLAG_NO_FULLSCREEN or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+        }
+
         mSendButton.setOnClickListener { v: View? -> sendMessage() }
         // The focus listener below only fires on a focus *change*: tapping an already focused
         // input while the emote keyboard is up would open the IME without leaving EMOTE.
